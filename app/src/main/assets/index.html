@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DARK NEXUS AI - AI Girlfriend & Assistant</title>
+    <title>RIMJHIM AI - Assistant</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-950 text-white font-sans h-screen flex flex-col justify-between overflow-hidden">
+<body class="bg-slate-950 text-white font-sans h-screen flex flex-col justify-between overflow-hidden select-none">
 
     <!-- Top Bar -->
-    <header class="bg-slate-900/80 backdrop-blur-md p-4 flex justify-between items-center border-b border-slate-800">
+    <header class="bg-slate-900/90 backdrop-blur-md p-4 flex justify-between items-center border-b border-slate-800">
         <div class="flex items-center space-x-3">
             <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center animate-pulse">
                 <i class="fa-solid fa-heart-pulse text-white"></i>
@@ -29,7 +29,6 @@
 
     <!-- Main Visual / Live Call Area -->
     <main class="flex-1 flex flex-col items-center justify-center p-6 relative">
-        <!-- Glowing Avatar -->
         <div class="relative flex items-center justify-center">
             <div class="absolute w-48 h-48 bg-pink-500/20 rounded-full animate-ping"></div>
             <div class="absolute w-64 h-64 bg-purple-500/10 rounded-full animate-pulse"></div>
@@ -41,25 +40,25 @@
         </div>
 
         <div class="mt-8 text-center">
-            <p id="status-text" class="text-lg font-medium text-slate-300">কথা বলতে প্রস্তুত... বলুন!</p>
-            <p class="text-xs text-slate-500 mt-1">Gemini & Groq API সংযুক্ত</p>
+            <p id="status-text" class="text-lg font-medium text-slate-300">কথা বলতে প্রস্তুত... কল করুন!</p>
+            <p class="text-xs text-slate-500 mt-1">Gemini & Groq API Ready</p>
         </div>
 
         <!-- Quick Action Grid for Phone Control -->
         <div class="grid grid-cols-4 gap-3 mt-6 w-full max-w-sm">
-            <button onclick="executeCommand('')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
+            <button onclick="triggerAction('', 'টর্চ অন করা হচ্ছে')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
                 <i class="fa-solid fa-bolt text-yellow-400 mb-1"></i>
                 <span class="text-[10px] text-slate-400">টর্চ</span>
             </button>
-            <button onclick="executeCommand('')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
+            <button onclick="triggerAction('', 'ফেসবুক খোলা হচ্ছে')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
                 <i class="fa-brands fa-facebook text-blue-500 mb-1"></i>
                 <span class="text-[10px] text-slate-400">ফেসবুক</span>
             </button>
-            <button onclick="executeCommand('')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
+            <button onclick="triggerAction('', 'স্ক্রিনশট নেওয়া হয়েছে')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
                 <i class="fa-solid fa-camera text-pink-500 mb-1"></i>
                 <span class="text-[10px] text-slate-400">স্ক্রিনশট</span>
             </button>
-            <button onclick="executeCommand('')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
+            <button onclick="triggerAction('', 'হোম স্ক্রিনে যাচ্ছি')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
                 <i class="fa-solid fa-house text-green-500 mb-1"></i>
                 <span class="text-[10px] text-slate-400">হোম</span>
             </button>
@@ -81,7 +80,7 @@
         </div>
     </footer>
 
-    <!-- Settings Modal (All Permissions & API Keys) -->
+    <!-- Settings Modal -->
     <div id="settings-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-4">
@@ -90,7 +89,6 @@
             </div>
 
             <div class="space-y-4">
-                <!-- API Keys -->
                 <div>
                     <label class="block text-xs text-slate-400 mb-1">Gemini API Key</label>
                     <input type="password" id="gemini-key" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-pink-500">
@@ -102,11 +100,9 @@
 
                 <hr class="border-slate-800 my-2">
 
-                <!-- Permissions Section -->
                 <h3 class="text-sm font-semibold text-slate-300">সিস্টেম পারমিশনসমূহ</h3>
-                
                 <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
-                    <span class="text-sm">মাইক্রোফোন (অডিও কল)</span>
+                    <span class="text-sm">মাইক্রোফোন (লাইভ কল)</span>
                     <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
                 </div>
                 <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
@@ -115,10 +111,6 @@
                 </div>
                 <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
                     <span class="text-sm">অ্যাপস ওপেন ও স্ক্রোলিং</span>
-                    <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
-                </div>
-                <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
-                    <span class="text-sm">ক্যামেরা ও মিডিয়া আপলোড</span>
                     <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
                 </div>
 
@@ -141,12 +133,12 @@
                 callBtn.classList.add('from-red-600', 'to-pink-600');
                 callBtn.innerHTML = '<i class="fa-solid fa-phone-slash text-xl"></i>';
                 statusText.innerText = "কল চলছে... রিমঝিম শুনছে...";
-                speakBengali("বলো সোনা, আমি শুনছি। বলো তোমার ফোনে কী কাজ করতে হবে?");
+                speakBengali("বলো সোনা, আমি শুনছি। তোমার ফোনে আজ কী কাজ করতে হবে বলো?");
             } else {
                 callBtn.classList.remove('from-red-600', 'to-pink-600');
                 callBtn.classList.add('from-pink-500', 'to-red-500');
                 callBtn.innerHTML = '<i class="fa-solid fa-phone text-xl"></i>';
-                statusText.innerText = "কথা বলতে প্রস্তুত... বলুন!";
+                statusText.innerText = "কথা বলতে প্রস্তুত... কল করুন!";
                 speakBengali("কল কেটে দিলাম। পরে আবার কথা হবে!");
             }
         }
@@ -154,16 +146,16 @@
         function speakBengali(text) {
             if ('speechSynthesis' in window) {
                 const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'bn-BD'; // Bangladeshi Bengali Voice
-                utterance.rate = 1.1; // Fast response speed
+                utterance.lang = 'bn-BD'; 
+                utterance.rate = 1.1; 
                 window.speechSynthesis.speak(utterance);
             }
         }
 
-        function executeCommand(actionTag) {
-            console.log("Executing:", actionTag);
-            speakBengali("আচ্ছা, কাজটি করে দিচ্ছি।");
-            // Here phone action tags like  can be bridged to Android Native interface
+        function triggerAction(actionTag, msg) {
+            console.log(actionTag);
+            speakBengali(msg);
+            // If built with Android WebView, this can be passed to Java/Kotlin interface
         }
 
         function openSettings() {
@@ -184,7 +176,7 @@
         }
 
         function openChat() {
-            alert('টেキスト চ্যাট ফিচার খুব শীঘ্রই আসছে!');
+            alert('টেক্সট চ্যাট ফিচার খুব শীঘ্রই আসছে!');
         }
     </script>
 </body>
