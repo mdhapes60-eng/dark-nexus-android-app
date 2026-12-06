@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARK NEXUS AI - AI Girlfriend & Assistant</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-950 text-white font-sans h-screen flex flex-col justify-between overflow-hidden">
+
+    <!-- Top Bar -->
+    <header class="bg-slate-900/80 backdrop-blur-md p-4 flex justify-between items-center border-b border-slate-800">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center animate-pulse">
+                <i class="fa-solid fa-heart-pulse text-white"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg text-pink-400">রিমঝিম (Rimjhim)</h1>
+                <p class="text-xs text-slate-400">আপনার এআই গার্লফ্রেন্ড ও অ্যাসিস্ট্যান্ট</p>
+            </div>
+        </div>
+        <div class="flex space-x-3">
+            <button onclick="openSettings()" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 hover:bg-slate-700 transition">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Visual / Live Call Area -->
+    <main class="flex-1 flex flex-col items-center justify-center p-6 relative">
+        <!-- Glowing Avatar -->
+        <div class="relative flex items-center justify-center">
+            <div class="absolute w-48 h-48 bg-pink-500/20 rounded-full animate-ping"></div>
+            <div class="absolute w-64 h-64 bg-purple-500/10 rounded-full animate-pulse"></div>
+            <div class="w-36 h-36 rounded-full bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 p-1 shadow-2xl shadow-pink-500/50 relative z-10 flex items-center justify-center">
+                <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center overflow-hidden">
+                    <i class="fa-solid fa-microphone-lines text-5xl text-pink-400 animate-bounce"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <p id="status-text" class="text-lg font-medium text-slate-300">কথা বলতে প্রস্তুত... বলুন!</p>
+            <p class="text-xs text-slate-500 mt-1">Gemini & Groq API সংযুক্ত</p>
+        </div>
+
+        <!-- Quick Action Grid for Phone Control -->
+        <div class="grid grid-cols-4 gap-3 mt-6 w-full max-w-sm">
+            <button onclick="executeCommand('')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
+                <i class="fa-solid fa-bolt text-yellow-400 mb-1"></i>
+                <span class="text-[10px] text-slate-400">টর্চ</span>
+            </button>
+            <button onclick="executeCommand('')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
+                <i class="fa-brands fa-facebook text-blue-500 mb-1"></i>
+                <span class="text-[10px] text-slate-400">ফেসবুক</span>
+            </button>
+            <button onclick="executeCommand('')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
+                <i class="fa-solid fa-camera text-pink-500 mb-1"></i>
+                <span class="text-[10px] text-slate-400">স্ক্রিনশট</span>
+            </button>
+            <button onclick="executeCommand('')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
+                <i class="fa-solid fa-house text-green-500 mb-1"></i>
+                <span class="text-[10px] text-slate-400">হোম</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Bottom Audio Controls -->
+    <footer class="p-6 bg-slate-950 flex flex-col items-center">
+        <div class="flex items-center space-x-6">
+            <button onclick="toggleMute()" id="mute-btn" class="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-microphone-slash"></i>
+            </button>
+            <button onclick="toggleCall()" id="call-btn" class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-red-500 flex items-center justify-center text-white shadow-lg shadow-red-500/30 transform hover:scale-105 transition">
+                <i class="fa-solid fa-phone text-xl"></i>
+            </button>
+            <button onclick="openChat()" class="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-comment-dots"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Settings Modal (All Permissions & API Keys) -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-pink-400">সেটিংস ও পারমিশন</h2>
+                <button onclick="closeSettings()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- API Keys -->
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Gemini API Key</label>
+                    <input type="password" id="gemini-key" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-pink-500">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Groq API Key (Fast Inference)</label>
+                    <input type="password" id="groq-key" placeholder="gsk_..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-pink-500">
+                </div>
+
+                <hr class="border-slate-800 my-2">
+
+                <!-- Permissions Section -->
+                <h3 class="text-sm font-semibold text-slate-300">সিস্টেম পারমিশনসমূহ</h3>
+                
+                <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
+                    <span class="text-sm">মাইক্রোফোন (অডিও কল)</span>
+                    <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
+                </div>
+                <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
+                    <span class="text-sm">স্ক্রিন কন্ট্রোল ও অটোমেশন</span>
+                    <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
+                </div>
+                <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
+                    <span class="text-sm">অ্যাপস ওপেন ও স্ক্রোলিং</span>
+                    <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
+                </div>
+                <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
+                    <span class="text-sm">ক্যামেরা ও মিডিয়া আপলোড</span>
+                    <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
+                </div>
+
+                <button onclick="saveSettings()" class="w-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-medium py-3 rounded-xl mt-4 shadow-lg shadow-pink-500/20 hover:opacity-95 transition">সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let isCalling = false;
+
+        function toggleCall() {
+            isCalling = !isCalling;
+            const callBtn = document.getElementById('call-btn');
+            const statusText = document.getElementById('status-text');
+
+            if (isCalling) {
+                callBtn.classList.remove('from-pink-500', 'to-red-500');
+                callBtn.classList.add('from-red-600', 'to-pink-600');
+                callBtn.innerHTML = '<i class="fa-solid fa-phone-slash text-xl"></i>';
+                statusText.innerText = "কল চলছে... রিমঝিম শুনছে...";
+                speakBengali("বলো সোনা, আমি শুনছি। বলো তোমার ফোনে কী কাজ করতে হবে?");
+            } else {
+                callBtn.classList.remove('from-red-600', 'to-pink-600');
+                callBtn.classList.add('from-pink-500', 'to-red-500');
+                callBtn.innerHTML = '<i class="fa-solid fa-phone text-xl"></i>';
+                statusText.innerText = "কথা বলতে প্রস্তুত... বলুন!";
+                speakBengali("কল কেটে দিলাম। পরে আবার কথা হবে!");
+            }
+        }
+
+        function speakBengali(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'bn-BD'; // Bangladeshi Bengali Voice
+                utterance.rate = 1.1; // Fast response speed
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function executeCommand(actionTag) {
+            console.log("Executing:", actionTag);
+            speakBengali("আচ্ছা, কাজটি করে দিচ্ছি।");
+            // Here phone action tags like  can be bridged to Android Native interface
+        }
+
+        function openSettings() {
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            alert('সেটিংস সফলভাবে সংরক্ষিত হয়েছে!');
+            closeSettings();
+        }
+
+        function toggleMute() {
+            alert('মাইক্রোফোন মিউট করা হয়েছে।');
+        }
+
+        function openChat() {
+            alert('টেキスト চ্যাট ফিচার খুব শীঘ্রই আসছে!');
+        }
+    </script>
+</body>
+</html>
