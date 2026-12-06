@@ -3,180 +3,646 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RIMJHIM AI - Assistant</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-slate-950 text-white font-sans h-screen flex flex-col justify-between overflow-hidden select-none">
+    <title>AI Girlfriend & Personal Assistant</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: #1e293b;
+            --primary: #ec4899;
+            --primary-hover: #db2777;
+            --text: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+        }
 
-    <!-- Top Bar -->
-    <header class="bg-slate-900/90 backdrop-blur-md p-4 flex justify-between items-center border-b border-slate-800">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center animate-pulse">
-                <i class="fa-solid fa-heart-pulse text-white"></i>
-            </div>
-            <div>
-                <h1 class="font-bold text-lg text-pink-400">রিমঝিম (Rimjhim)</h1>
-                <p class="text-xs text-slate-400">আপনার এআই গার্লফ্রেন্ড ও অ্যাসিস্ট্যান্ট</p>
-            </div>
-        </div>
-        <div class="flex space-x-3">
-            <button onclick="openSettings()" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center text-slate-300 hover:bg-slate-700 transition">
-                <i class="fa-solid fa-gear"></i>
-            </button>
+        [data-theme="light"] {
+            --bg-color: #f1f5f9;
+            --panel-bg: #ffffff;
+            --primary: #db2777;
+            --primary-hover: #be185d;
+            --text: #0f172a;
+            --text-secondary: #64748b;
+            --border: #cbd5e1;
+            --success: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: var(--panel-bg);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .icon-btn:hover {
+            background-color: var(--border);
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Visualizer Area */
+        .visualizer-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: 20px;
+        }
+
+        .avatar-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .avatar-container.speaking {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(236, 72, 153, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+
+        .avatar-icon {
+            font-size: 60px;
+        }
+
+        .status-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            text-align: center;
+            height: 30px;
+        }
+
+        /* Controls */
+        .controls-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .call-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        .call-btn.active {
+            background-color: #ef4444;
+        }
+
+        .call-btn:hover {
+            transform: scale(1.05);
+            background-color: var(--primary-hover);
+        }
+
+        .call-btn.active:hover {
+            background-color: #dc2626;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .chip {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: 0.2s;
+        }
+
+        .chip:hover {
+            color: var(--text);
+            border-color: var(--primary);
+        }
+
+        /* Settings Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: var(--panel-bg);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        input[type="text"], select {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .permission-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--border);
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .save-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .save-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Screen Share Video Preview Container */
+        #screenPreview {
+            display: none;
+            width: 100%;
+            max-height: 150px;
+            object-fit: contain;
+            background: #000;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <h1><span>💖</span> প্রিয়া (AI Assistant)</h1>
+        <div class="header-btns">
+            <button class="icon-btn" id="themeToggle" title="থিম পরিবর্তন">🌙</button>
+            <button class="icon-btn" id="settingsBtn" title="সেটিংস">⚙️</button>
         </div>
     </header>
 
-    <!-- Main Visual / Live Call Area -->
-    <main class="flex-1 flex flex-col items-center justify-center p-6 relative">
-        <div class="relative flex items-center justify-center">
-            <div class="absolute w-48 h-48 bg-pink-500/20 rounded-full animate-ping"></div>
-            <div class="absolute w-64 h-64 bg-purple-500/10 rounded-full animate-pulse"></div>
-            <div class="w-36 h-36 rounded-full bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-600 p-1 shadow-2xl shadow-pink-500/50 relative z-10 flex items-center justify-center">
-                <div class="w-full h-full bg-slate-900 rounded-full flex items-center justify-center overflow-hidden">
-                    <i class="fa-solid fa-microphone-lines text-5xl text-pink-400 animate-bounce"></i>
-                </div>
+    <div class="main-container">
+        <video id="screenPreview" autoplay muted></video>
+
+        <div class="visualizer-section">
+            <div class="avatar-container" id="avatar">
+                <div class="avatar-icon">👩‍💻</div>
             </div>
+            <div class="status-text" id="statusText">কল শুরু করতে নিচে ট্যাপ করুন</div>
         </div>
 
-        <div class="mt-8 text-center">
-            <p id="status-text" class="text-lg font-medium text-slate-300">কথা বলতে প্রস্তুত... কল করুন!</p>
-            <p class="text-xs text-slate-500 mt-1">Gemini & Groq API Ready</p>
+        <div class="controls-section">
+            <div class="quick-actions">
+                <div class="chip" onclick="executeCommand('ফেসবুক খোলো')">ফেসবুক খোলো</div>
+                <div class="chip" onclick="executeCommand('স্ক্রিন শেয়ার করো')">স্ক্রিন শেয়ার</div>
+                <div class="chip" onclick="executeCommand('ভিডিও আপলোড করো')">ভিডিও আপলোড</div>
+            </div>
+            <button class="call-btn" id="callBtn" title="কল শুরু/বন্ধ">📞</button>
         </div>
-
-        <!-- Quick Action Grid for Phone Control -->
-        <div class="grid grid-cols-4 gap-3 mt-6 w-full max-w-sm">
-            <button onclick="triggerAction('', 'টর্চ অন করা হচ্ছে')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
-                <i class="fa-solid fa-bolt text-yellow-400 mb-1"></i>
-                <span class="text-[10px] text-slate-400">টর্চ</span>
-            </button>
-            <button onclick="triggerAction('', 'ফেসবুক খোলা হচ্ছে')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
-                <i class="fa-brands fa-facebook text-blue-500 mb-1"></i>
-                <span class="text-[10px] text-slate-400">ফেসবুক</span>
-            </button>
-            <button onclick="triggerAction('', 'স্ক্রিনশট নেওয়া হয়েছে')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
-                <i class="fa-solid fa-camera text-pink-500 mb-1"></i>
-                <span class="text-[10px] text-slate-400">স্ক্রিনশট</span>
-            </button>
-            <button onclick="triggerAction('', 'হোম স্ক্রিনে যাচ্ছি')" class="bg-slate-900 border border-slate-800 p-3 rounded-xl flex flex-col items-center justify-center hover:bg-slate-800 transition">
-                <i class="fa-solid fa-house text-green-500 mb-1"></i>
-                <span class="text-[10px] text-slate-400">হোম</span>
-            </button>
-        </div>
-    </main>
-
-    <!-- Bottom Audio Controls -->
-    <footer class="p-6 bg-slate-950 flex flex-col items-center">
-        <div class="flex items-center space-x-6">
-            <button onclick="toggleMute()" id="mute-btn" class="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
-                <i class="fa-solid fa-microphone-slash"></i>
-            </button>
-            <button onclick="toggleCall()" id="call-btn" class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-red-500 flex items-center justify-center text-white shadow-lg shadow-red-500/30 transform hover:scale-105 transition">
-                <i class="fa-solid fa-phone text-xl"></i>
-            </button>
-            <button onclick="openChat()" class="w-12 h-12 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
-                <i class="fa-solid fa-comment-dots"></i>
-            </button>
-        </div>
-    </footer>
+    </div>
 
     <!-- Settings Modal -->
-    <div id="settings-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-xl font-bold text-pink-400">সেটিংস ও পারমিশন</h2>
-                <button onclick="closeSettings()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>সেটিংস ও পারমিশন</h2>
+                <button class="icon-btn" id="closeModal">✕</button>
             </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>এআই ইঞ্জিন (API)</label>
+                    <select id="apiEngine">
+                        <option value="groq">Groq API (Ultra Fast)</option>
+                        <option value="gemini">Google Gemini API</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>API Key</label>
+                    <input type="text" id="apiKeyInput" placeholder="আপনার API কী এখানে দিন...">
+                </div>
+                
+                <hr style="border-color: var(--border);">
+                
+                <h3>অনুমতিসমূহ (Permissions)</h3>
+                
+                <div class="permission-item">
+                    <span>মাইক্রোফোন (ভয়েস কল)</span>
+                    <label class="switch"><input type="checkbox" id="permMic" checked><span class="slider"></span></label>
+                </div>
+                <div class="permission-item">
+                    <span>স্ক্রিন রিডিং / ক্যাপচার</span>
+                    <label class="switch"><input type="checkbox" id="permScreen"><span class="slider"></span></label>
+                </div>
+                <div class="permission-item">
+                    <span>অ্যাপস কন্ট্রোল ও ব্রাউজিং</span>
+                    <label class="switch"><input type="checkbox" id="permApps" checked><span class="slider"></span></label>
+                </div>
+                <div class="permission-item">
+                    <span>মিডিয়া ও ফাইল অ্যাক্সেস</span>
+                    <label class="switch"><input type="checkbox" id="permMedia" checked><span class="slider"></span></label>
+                </div>
 
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Gemini API Key</label>
-                    <input type="password" id="gemini-key" placeholder="AIzaSy..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-pink-500">
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Groq API Key (Fast Inference)</label>
-                    <input type="password" id="groq-key" placeholder="gsk_..." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-pink-500">
-                </div>
-
-                <hr class="border-slate-800 my-2">
-
-                <h3 class="text-sm font-semibold text-slate-300">সিস্টেম পারমিশনসমূহ</h3>
-                <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
-                    <span class="text-sm">মাইক্রোফোন (লাইভ কল)</span>
-                    <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
-                </div>
-                <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
-                    <span class="text-sm">স্ক্রিন কন্ট্রোল ও অটোমেশন</span>
-                    <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
-                </div>
-                <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800/50">
-                    <span class="text-sm">অ্যাপস ওপেন ও স্ক্রোলিং</span>
-                    <input type="checkbox" checked class="accent-pink-500 w-4 h-4">
-                </div>
-
-                <button onclick="saveSettings()" class="w-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-medium py-3 rounded-xl mt-4 shadow-lg shadow-pink-500/20 hover:opacity-95 transition">সংরক্ষণ করুন</button>
+                <button class="save-btn" id="saveSettings">সংরক্ষণ করুন</button>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript Logic -->
     <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const closeModal = document.getElementById('closeModal');
+        const saveSettings = document.getElementById('saveSettings');
+        const callBtn = document.getElementById('callBtn');
+        const avatar = document.getElementById('avatar');
+        const statusText = document.getElementById('statusText');
+        const screenPreview = document.getElementById('screenPreview');
+        
+        const apiKeyInput = document.getElementById('apiKeyInput');
+        const apiEngine = document.getElementById('apiEngine');
+
+        // State variables
         let isCalling = false;
+        let recognition = null;
+        let synthesis = window.speechSynthesis;
+        let banglaVoice = null;
+        let screenStream = null;
 
-        function toggleCall() {
-            isCalling = !isCalling;
-            const callBtn = document.getElementById('call-btn');
-            const statusText = document.getElementById('status-text');
+        // Load saved settings
+        if(localStorage.getItem('ai_api_key')) apiKeyInput.value = localStorage.getItem('ai_api_key');
+        if(localStorage.getItem('ai_engine')) apiEngine.value = localStorage.getItem('ai_engine');
 
-            if (isCalling) {
-                callBtn.classList.remove('from-pink-500', 'to-red-500');
-                callBtn.classList.add('from-red-600', 'to-pink-600');
-                callBtn.innerHTML = '<i class="fa-solid fa-phone-slash text-xl"></i>';
-                statusText.innerText = "কল চলছে... রিমঝিম শুনছে...";
-                speakBengali("বলো সোনা, আমি শুনছি। তোমার ফোনে আজ কী কাজ করতে হবে বলো?");
+        // Theme Toggle
+        themeToggle.addEventListener('click', () => {
+            if(document.body.getAttribute('data-theme') === 'dark') {
+                document.body.setAttribute('data-theme', 'light');
+                themeToggle.textContent = '☀️';
             } else {
-                callBtn.classList.remove('from-red-600', 'to-pink-600');
-                callBtn.classList.add('from-pink-500', 'to-red-500');
-                callBtn.innerHTML = '<i class="fa-solid fa-phone text-xl"></i>';
-                statusText.innerText = "কথা বলতে প্রস্তুত... কল করুন!";
-                speakBengali("কল কেটে দিলাম। পরে আবার কথা হবে!");
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '🌙';
+            }
+        });
+
+        // Settings Modal
+        settingsBtn.addEventListener('click', () => settingsModal.classList.add('open'));
+        closeModal.addEventListener('click', () => settingsModal.classList.remove('open'));
+        saveSettings.addEventListener('click', () => {
+            localStorage.setItem('ai_api_key', apiKeyInput.value);
+            localStorage.setItem('ai_engine', apiEngine.value);
+            settingsModal.classList.remove('open');
+            alert('সেটিংস সফলভাবে সংরক্ষিত হয়েছে!');
+        });
+
+        // Setup Bangla Voice (Female)
+        function loadVoices() {
+            const voices = synthesis.getVoices();
+            // Try to find a Bengali female voice, fallback to any Bengali voice
+            banglaVoice = voices.find(v => v.lang.includes('bn') && (v.name.includes('female') || v.name.includes('Bengali') || v.name.includes('Roha') || v.name.includes('Tithi'))) ||
+                          voices.find(v => v.lang.includes('bn')) || 
+                          voices[0];
+        }
+
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        loadVoices();
+
+        // Speak function (Fast response simulation)
+        function speak(text) {
+            if(synthesis.speaking) synthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            if(banglaVoice) utterance.voice = banglaVoice;
+            utterance.rate = 1.1; // Slightly faster for quick response
+            utterance.pitch = 1.2; // Feminine touch
+            
+            utterance.onstart = () => {
+                avatar.classList.add('speaking');
+                statusText.textContent = text;
+            };
+            
+            utterance.onend = () => {
+                avatar.classList.remove('speaking');
+                if(isCalling) statusText.textContent = "শুনছি... বলুন...";
+            };
+
+            synthesis.speak(utterance);
+        }
+
+        // Speech Recognition Setup (Web Speech API)
+        function initRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert('আপনার ব্রাউজার ভয়েস রিকগনিশন সমর্থন করে না। ক্রোম ব্রাউজার ব্যবহার করুন।');
+                return null;
+            }
+
+            const rec = new SpeechRecognition();
+            rec.lang = 'bn-BD';
+            rec.continuous = false;
+            rec.interimResults = false;
+
+            rec.onstart = () => {
+                statusText.textContent = "শুনছি... বলুন...";
+            };
+
+            rec.onresult = async (event) => {
+                const speechToText = event.results[0][0].transcript;
+                statusText.textContent = `আপনি বলেছেন: "${speechToText}"`;
+                await handleAICommand(speechToText);
+            };
+
+            rec.onerror = (event) => {
+                console.error(event.error);
+                if(isCalling) try { rec.start(); } catch(e){}
+            };
+
+            rec.onend = () => {
+                if (isCalling) {
+                    try { rec.start(); } catch(e) {}
+                }
+            };
+
+            return rec;
+        }
+
+        // Call Toggle
+        callBtn.addEventListener('click', () => {
+            isCalling = !isCalling;
+            if (isCalling) {
+                callBtn.classList.add('active');
+                callBtn.textContent = '📴';
+                speak("হ্যালো জান বলো, আমি তোমার সাথে আছি। আজ ফোনের কি কাজ করে দিতে হবে?");
+                
+                recognition = initRecognition();
+                if(recognition) {
+                    try { recognition.start(); } catch(e){}
+                }
+            } else {
+                stopCall();
+            }
+        });
+
+        function stopCall() {
+            isCalling = false;
+            callBtn.classList.remove('active');
+            callBtn.textContent = '📞';
+            if(recognition) recognition.stop();
+            if(synthesis) synthesis.cancel();
+            avatar.classList.remove('speaking');
+            statusText.textContent = "কল শেষ হয়েছে।";
+            stopScreenShare();
+        }
+
+        // AI Command Handler & Phone Automation simulation
+        async function handleAICommand(command) {
+            const cmd = command.toLowerCase();
+
+            if (cmd.includes('ফেসবুক') && cmd.includes('খোলো')) {
+                speak("ফেসবুক ওপেন করছি।");
+                window.open('https://www.facebook.com', '_blank');
+            } 
+            else if (cmd.includes('ইউটিউব') && cmd.includes('খোলো')) {
+                speak("ইউটিউব ওপেন করে দিচ্ছি সোনা।");
+                window.open('https://www.youtube.com', '_blank');
+            }
+            else if (cmd.includes('স্ক্রিন শেয়ার') || cmd.includes('স্ক্রিন দেখা')) {
+                await startScreenShare();
+            }
+            else if (cmd.includes('ভিডিও আপলোড') || cmd.includes('ফেসবুকে ভিডিও')) {
+                speak("অবশ্যই! তোমার ফেসবুক ক্রিয়েটর স্টুডিও বা আপলোড পেজে নিয়ে যাচ্ছি। ভিডিও সিলেক্ট করো।");
+                window.open('https://www.facebook.com/reels/create', '_blank');
+            }
+            else if (cmd.includes('স্ক্রোল করো') || cmd.includes('নিচে যাও')) {
+                speak("নিচে স্ক্রোল করছি।");
+                window.scrollBy({ top: 500, behavior: 'smooth' });
+            }
+            else {
+                // If API Key is present, query actual API (Groq/Gemini simulation fallback)
+                const apiKey = apiKeyInput.value;
+                if(apiKey) {
+                    speak("একটু দেখছি...");
+                    // Placeholder for real API fetch (Groq / Gemini)
+                    setTimeout(() => {
+                        speak("বুঝেছি darling, আমি এটা এখনই করে দিচ্ছি।");
+                    }, 1000);
+                } else {
+                    speak("আমি বুঝতে পেরেছি, তবে এপিআই কি (API Key) সেটিংস থেকে যুক্ত করলে আমি আরও নিখুঁতভাবে তোমার ফোনের সব কাজ করতে পারব।");
+                }
             }
         }
 
-        function speakBengali(text) {
-            if ('speechSynthesis' in window) {
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'bn-BD'; 
-                utterance.rate = 1.1; 
-                window.speechSynthesis.speak(utterance);
+        // Quick action handler from UI chips
+        function executeCommand(text) {
+            if(!isCalling) {
+                callBtn.click(); // Auto start call if not started
+            }
+            handleAICommand(text);
+        }
+
+        // Screen Share Functionality
+        async function startScreenShare() {
+            try {
+                if(!document.getElementById('permScreen').checked) {
+                    speak("সেটিংস থেকে স্ক্রিন পারমিশন অন করে নাও প্লিজ।");
+                    return;
+                }
+                screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+                screenPreview.srcObject = screenStream;
+                screenPreview.style.display = 'block';
+                speak("তোমার স্ক্রিন দেখতে পাচ্ছি। এখন বলো কী করতে হবে।");
+                
+                screenStream.getVideoTracks()[0].onended = () => {
+                    stopScreenShare();
+                    speak("স্ক্রিন শেয়ার বন্ধ করা হয়েছে।");
+                };
+            } catch (err) {
+                console.error(err);
+                speak("স্ক্রিন শেয়ার করা সম্ভব হয়নি।");
             }
         }
 
-        function triggerAction(actionTag, msg) {
-            console.log(actionTag);
-            speakBengali(msg);
-            // If built with Android WebView, this can be passed to Java/Kotlin interface
-        }
-
-        function openSettings() {
-            document.getElementById('settings-modal').classList.remove('hidden');
-        }
-
-        function closeSettings() {
-            document.getElementById('settings-modal').classList.add('hidden');
-        }
-
-        function saveSettings() {
-            alert('সেটিংস সফলভাবে সংরক্ষিত হয়েছে!');
-            closeSettings();
-        }
-
-        function toggleMute() {
-            alert('মাইক্রোফোন মিউট করা হয়েছে।');
-        }
-
-        function openChat() {
-            alert('টেক্সট চ্যাট ফিচার খুব শীঘ্রই আসছে!');
+        function stopScreenShare() {
+            if(screenStream) {
+                screenStream.getTracks().forEach(track => track.stop());
+                screenStream = null;
+                screenPreview.style.display = 'none';
+            }
         }
     </script>
 </body>
