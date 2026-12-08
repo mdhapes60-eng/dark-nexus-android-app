@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>মন ভালো করার জাদুকরী অ্যাপ - Dark Nexus AI</title>
+    <title>For My Love Pinky - Dark Nexus AI</title>
     <style>
         * {
             box-sizing: border-box;
@@ -12,212 +12,471 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             color: #fff;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 20px;
+            padding: 15px;
             overflow-x: hidden;
         }
-        .container {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 30px;
-            border-radius: 20px;
-            text-align: center;
-            max-width: 400px;
+
+        /* 3D Premium Splash / Intro Screen */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-        h1 {
-            font-size: 24px;
-            margin-bottom: 10px;
-            color: #ffeb3b;
-        }
-        p.subtitle {
-            font-size: 14px;
-            margin-bottom: 20px;
-            color: #e0e0e0;
-        }
-        .quote-box {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 15px;
-            border-radius: 10px;
-            min-height: 80px;
+            height: 100%;
+            background: radial-gradient(circle, #2c003e, #000);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
-            margin-bottom: 20px;
-            border-left: 4px solid #ffeb3b;
+            z-index: 9999;
+            transition: opacity 1s ease;
+            perspective: 1000px;
         }
-        .btn {
-            background: #ff4081;
+        .splash-content {
+            text-align: center;
+            transform-style: preserve-3d;
+            animation: float3D 3s ease-in-out infinite alternate;
+        }
+        @keyframes float3D {
+            0% { transform: translateY(0px) rotateX(10deg) rotateY(-10deg); }
+            100% { transform: translateY(-15px) rotateX(-10deg) rotateY(10deg); }
+        }
+        .splash-title {
+            font-size: 32px;
+            color: #ff758c;
+            text-shadow: 0 0 10px #ff758c, 0 0 20px #ff758c, 0 0 40px #ff7;
+            margin-bottom: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .splash-name {
+            font-size: 50px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffecd2, #fcb69f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 3px 3px 10px rgba(255, 117, 140, 0.5);
+            margin-bottom: 20px;
+            animation: pulseGlow 2s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { transform: scale(1); text-shadow: 0 0 15px rgba(255,117,140,0.6); }
+            100% { transform: scale(1.08); text-shadow: 0 0 30px rgba(255,255,255,0.9); }
+        }
+        .enter-btn {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
             color: white;
             border: none;
-            padding: 12px 20px;
-            border-radius: 25px;
-            font-size: 16px;
+            padding: 12px 35px;
+            font-size: 18px;
+            border-radius: 30px;
             cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.6);
+            font-weight: bold;
             transition: 0.3s;
-            width: 100%;
-            margin-top: 10px;
-            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
         }
-        .btn:active {
+        .enter-btn:active {
             transform: scale(0.95);
         }
-        .btn-sound {
-            background: #00bcd4;
-            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+
+        /* Main App UI */
+        .header {
+            text-align: center;
+            margin: 15px 0;
         }
-        .bubble-container {
-            margin-top: 20px;
+        .header h1 {
+            font-size: 22px;
+            color: #ff9a9e;
+        }
+        .header p {
+            font-size: 12px;
+            color: #aaa;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            display: none; /* Hidden until splash is closed */
+        }
+        .categories {
             display: flex;
-            gap: 10px;
-            justify-content: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
         }
-        .bubble {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
+        .categories::-webkit-scrollbar {
+            height: 4px;
+        }
+        .categories::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+        .cat-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 15px;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: #ff758c;
+            color: #fff;
+            font-weight: bold;
+            border-color: #ff758c;
+        }
+        .caption-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #ff758c;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 120px;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: 0.2s;
-            border: 2px solid rgba(255,255,255,0.5);
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 15px;
         }
-        .bubble:active {
-            transform: scale(0.8);
-            background: rgba(255, 235, 59, 0.6);
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        .action-btn {
+            flex: 1;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .action-btn:active {
+            transform: scale(0.96);
+        }
+        .copy-btn {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+        
+        /* Game Section */
+        .game-section {
+            margin-top: 20px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .game-canvas-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+            touch-action: none;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .game-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            gap: 10px;
+        }
+        .ctrl-btn {
+            flex: 1;
+            background: #ff4b2b;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .ctrl-btn:active {
+            background: #ff416c;
         }
         .footer {
-            margin-top: 20px;
+            margin-top: 10px;
             font-size: 11px;
-            color: #aaa;
+            color: #777;
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>✨ মন ভালো করার কর্নার ✨</h1>
-        <p class="subtitle">একটি ছোট প্রচেষ্টা, আপনার মুখে হাসি ফোটাতে!</p>
+    <!-- 3D Pinky Intro Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="splash-title">✨ Special Gift For ✨</div>
+            <div class="splash-name">PINKY ❤️</div>
+            <p style="color: #ddd; font-size: 14px; margin-bottom: 25px;">তোমার জন্য তৈরি করা ছোট্ট একটি ভালোবাসা</p>
+            <button class="enter-btn" onclick="openApp()">সারপ্রাইজ দেখুন 🎁</button>
+        </div>
+    </div>
 
-        <div class="quote-box" id="quoteDisplay">
-            "সব অন্ধকার রাতের পরেই একটি সুন্দর সকাল আসে। আপনার দিনও ভালো হবে ইনশাআল্লাহ!"
+    <!-- Main App Container -->
+    <div class="header">
+        <h1>💖 Pinky's Emotion Hub 💖</h1>
+        <p>A Gift From Naeem Vai's AI (Dark Nexus)</p>
+    </div>
+
+    <div class="app-container" id="mainApp">
+        <!-- Categories -->
+        <div class="categories">
+            <button class="cat-btn active" onclick="changeCategory('romantic')">🌹 রোমান্টিক</button>
+            <button class="cat-btn" onclick="changeCategory('love')">❤️ ভালোবাসার</button>
+            <button class="cat-btn" onclick="changeCategory('sad')">🌧️ দুঃখী</button>
+            <button class="cat-btn" onclick="changeCategory('motivation')">🔥 মোটিভেশনাল</button>
+            <button class="cat-btn" onclick="changeCategory('friendship')">🤝 বন্ধুত্ব</button>
         </div>
 
-        <button class="btn" onclick="getNewQuote()">💡 আরেকটি অনুপ্রেরণা নিন</button>
-        <button class="btn btn-sound" onclick="toggleRainSound()">🌧️ বৃষ্টির শব্দ শুনুন (Relax)</button>
-
-        <p style="margin-top: 20px; font-size: 13px;">স্ট্রেস কমাতে নিচের বুদবুদগুলো ফাটান:</p>
-        <div class="bubble-container">
-            <div class="bubble" onclick="popBubble()">pop</div>
-            <div class="bubble" onclick="popBubble()">pop</div>
-            <div class="bubble" onclick="popBubble()">pop</div>
-            <div class="bubble" onclick="popBubble()">pop</div>
+        <!-- Caption Box -->
+        <div class="caption-box" id="captionDisplay">
+            তোমার চোখের ওই কাজল রঙা গভীরে হারিয়ে যেতে ইচ্ছে করে সারাবেলা। 🌹
         </div>
 
-        <div class="footer">Created with ❤️ by Dark Nexus AI (Owner: নাঈম ভাই)</div>
+        <!-- Buttons -->
+        <div class="btn-group">
+            <button class="action-btn" onclick="nextCaption()">🔄 অন্য ক্যাপশন</button>
+            <button class="action-btn copy-btn" onclick="copyCaption()">📋 কপি করুন</button>
+        </div>
+
+        <!-- Mini Game: Catch the Heart -->
+        <div class="game-section">
+            <h3 style="font-size: 15px; color: #ff416c;">❤️ হার্ট ক্যাচিং গেম</h3>
+            <p style="font-size: 12px; color: #ccc; margin-bottom: 5px;">স্কোর: <span id="score">0</span></p>
+            <div class="game-canvas-container">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+            <div class="game-controls">
+                <button class="ctrl-btn" ontouchstart="moveBasket(-20)" onclick="moveBasket(-20)">◀ বামে</button>
+                <button class="ctrl-btn" ontouchstart="moveBasket(20)" onclick="moveBasket(20)">ডানে ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Dark Nexus AI v15.0 | Created for Pinky by Naeem Vai
     </div>
 
     <script>
-        // Web Audio API Sound Generator for Pop and Rain/Relax
+        // Web Audio API Sound System
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-        function playPopSound() {
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
-            
-            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-            
             osc.connect(gain);
             gain.connect(audioCtx.destination);
-            
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.1);
-        }
 
-        let isPlayingRain = false;
-        let rainInterval;
-
-        function toggleRainSound() {
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            
-            if (!isPlayingRain) {
-                isPlayingRain = true;
-                document.querySelector('.btn-sound').innerText = "⏹️ বৃষ্টির শব্দ বন্ধ করুন";
-                
-                // White noise generator for rain effect
-                rainInterval = setInterval(() => {
-                    const bufferSize = audioCtx.sampleRate * 0.5;
-                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-                    const output = buffer.getChannelData(0);
-                    for (let i = 0; i < bufferSize; i++) {
-                        output[i] = Math.random() * 2 - 1;
-                    }
-
-                    const whiteNoise = audioCtx.createBufferSource();
-                    whiteNoise.buffer = buffer;
-
-                    const filter = audioCtx.createBiquadFilter();
-                    filter.type = 'lowpass';
-                    filter.frequency.value = 800;
-
-                    const gain = audioCtx.createGain();
-                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-
-                    whiteNoise.connect(filter);
-                    filter.connect(gain);
-                    gain.connect(audioCtx.destination);
-
-                    whiteNoise.start();
-                }, 500);
-
-            } else {
-                isPlayingRain = false;
-                clearInterval(rainInterval);
-                document.querySelector('.btn-sound').innerText = "🌧️ বৃষ্টির শব্দ শুনুন (Relax)";
+            if (type === 'intro') {
+                // Magical Intro Sound
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(450, audioCtx.currentTime + 0.2);
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.4);
+                osc.frequency.setValueAtTime(750, audioCtx.currentTime + 0.6);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.2);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.2);
+            } else if (type === 'sad') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.8);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.8);
+            } else if (type === 'romantic' || type === 'love') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.2);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.4);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.6);
+            } else if (type === 'motivation') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(600, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'catch') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(500, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
             }
         }
 
-        const quotes = [
-            "পরাজিত তো সেই হয়, যে চেষ্টা করা ছেড়ে দেয়। আপনি পারবেন!",
-            "জীবনের প্রতিটি দিন হয়তো সমান যায় না, কিন্তু প্রতিটি দিন নতুন কিছু শেখায়।",
-            "হাসি হলো সবচেয়ে সুন্দর মেকআপ। একটু হেসে ফেলুন তো দেখি! 😊",
-            "আপনার ভেতরের শক্তি আপনার ধারণার চেয়েও অনেক বেশি শক্তিশালী।",
-            "মন খারাপ মানেই জীবন শেষ নয়, এটি একটু বিরতি নেওয়ার সময়।"
-        ];
-
-        function getNewQuote() {
-            playPopSound();
-            const randomIndex = Math.floor(Math.random() * quotes.length);
-            document.getElementById('quoteDisplay').innerText = `"${quotes[randomIndex]}"`;
-        }
-
-        function popBubble() {
-            playPopSound();
-            event.target.style.transform = "scale(0)";
+        function openApp() {
+            playSound('intro');
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
             setTimeout(() => {
-                event.target.style.transform = "scale(1)";
-            }, 300);
+                splash.style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                initGame();
+            }, 1000);
+        }
+
+        // Caption Database
+        const database = {
+            romantic: [
+                "তোমার চোখের ওই কাজল রঙা গভীরে হারিয়ে যেতে ইচ্ছে করে সারাবেলা, পিংকি। 🌹",
+                "হাজারো ভিড়ের মাঝেও আমার চোখ কেবল তোমাকেই খুঁজে ফেরে।",
+                "তুমি পাশে থাকলে মনে হয় পৃথিবীর সব সুখ আমার মুঠোয় বন্দী।",
+                "তোমার হাসিতেই আমার সকাল হয়, আর তোমাকেই ভেবে রাত নামে।"
+            ],
+            love: [
+                "ভালোবাসਾ কোনো সংজ্ঞা মানে না, ভালোবাসা মানে হলো পিংকি তোমার সাথে কাটানো প্রতিটা সুন্দর মুহূর্ত। ❤️",
+                "তোমাকে হারানোর ভয় যত বেশি, তোমাকে পাওয়ার সুখ তার চেয়েও হাজার গুণ বেশি।",
+                "তুমি আমার জীবনের সেই অধ্যায়, যা আমি বারবার পড়তে ভালোবাসি।",
+                "হাতটি শুধু ধরার জন্য নয়, সারাজীবন পিংকি তোমার পাশে থাকার জন্য ধরেছি।"
+            ],
+            sad: [
+                "মাঝে মাঝে তোমাকে মিস করলে বড্ড একা লাগে, পিংকি। 😔",
+                "অবহেলার শহরে অনুভূতিগুলো আজ বড় বেশি মূল্যহীন।",
+                "রাতের নীরবতা আর বুকভাঙ্গা দীর্ঘশ্বাস—এটাই এখন তোমাকে না পাওয়ার কষ্ট।"
+            ],
+            motivation: [
+                "হেরে যাওয়া মানে শেষ নয়, পিংকি! নতুন করে শুরু করার সুযোগ। 🔥",
+                "নিজের ওপর বিশ্বাস রাখো, অসম্ভব বলে এই পৃথিবীতে কিছু নেই!",
+                "কষ্ট যত গভীর হবে, তোমার ভেতরের মানুষটি তত বেশি শক্তিশালী হয়ে উঠবে।"
+            ],
+            friendship: [
+                "সুসময়ের বন্ধু তো অনেকেই হয়, কিন্তু পিংকি তুমি আমার সবসময়ের সেরা বন্ধু। 🤝",
+                "হাজারটা রিলেশনশিপের চেয়ে তোমার সাথে করা পাগলামিগুলোর মূল্য অনেক বেশি।"
+            ]
+        };
+
+        let currentCat = 'romantic';
+        let currentIndex = 0;
+
+        function changeCategory(cat) {
+            currentCat = cat;
+            currentIndex = 0;
+            
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            displayCurrentCaption();
+            playSound(cat);
+        }
+
+        function nextCaption() {
+            const list = database[currentCat];
+            currentIndex = (currentIndex + 1) % list.length;
+            displayCurrentCaption();
+            playSound(currentCat);
+        }
+
+        function displayCurrentCaption() {
+            document.getElementById('captionDisplay').innerText = database[currentCat][currentIndex];
+        }
+
+        function copyCaption() {
+            const text = document.getElementById('captionDisplay').innerText;
+            navigator.clipboard.writeText(text);
+            alert("ক্যাপশন কপি করা হয়েছে, পিংকি! ✅");
+        }
+
+        // Mini Game Logic
+        let canvas, ctx, basket, heart, score = 0, gameStarted = false;
+
+        function initGame() {
+            if (gameStarted) return;
+            gameStarted = true;
+
+            canvas = document.getElementById('gameCanvas');
+            ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 200;
+
+            basket = { x: canvas.width / 2 - 25, y: canvas.height - 25, width: 50, height: 15 };
+            heart = { x: Math.random() * (canvas.width - 20), y: 0, size: 15, speed: 2 };
+
+            updateGame();
+        }
+
+        function moveBasket(dir) {
+            if (!basket) return;
+            basket.x += dir;
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x > canvas.width - basket.width) basket.x = canvas.width - basket.width;
+        }
+
+        function updateGame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Basket
+            ctx.fillStyle = '#ff758c';
+            ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+
+            // Draw Heart
+            ctx.fillStyle = '#ff416c';
+            ctx.beginPath();
+            ctx.arc(heart.x, heart.y, heart.size, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Move Heart
+            heart.y += heart.speed;
+
+            // Collision Detection
+            if (heart.y >= basket.y && heart.x >= basket.x && heart.x <= basket.x + basket.width) {
+                score++;
+                playSound('catch');
+                document.getElementById('score').innerText = score;
+                resetHeart();
+            }
+
+            if (heart.y > canvas.height) {
+                resetHeart();
+            }
+
+            requestAnimationFrame(updateGame);
+        }
+
+        function resetHeart() {
+            heart.y = 0;
+            heart.x = Math.random() * (canvas.width - 20);
+            heart.speed = 2 + Math.random() * 2;
         }
     </script>
 </body>
