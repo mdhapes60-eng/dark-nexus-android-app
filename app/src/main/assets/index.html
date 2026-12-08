@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For My Love Pinky - Dark Nexus AI</title>
+    <title>Forever Pinky - Premium Love Hub</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
         body {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            background: radial-gradient(circle at center, #1a002c, #090014);
             color: #fff;
             min-height: 100vh;
             display: flex;
@@ -22,186 +23,242 @@
             overflow-x: hidden;
         }
 
-        /* 3D Premium Splash / Intro Screen */
+        /* Floating Background Hearts */
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .bg-heart {
+            position: absolute;
+            bottom: -20px;
+            background: rgba(255, 117, 140, 0.4);
+            width: 15px;
+            height: 15px;
+            transform: rotate(45deg);
+            animation: rise 6s infinite ease-in;
+        }
+        .bg-heart::before, .bg-heart::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 117, 140, 0.4);
+        }
+        .bg-heart::before { top: -7.5px; left: 0; }
+        .bg-heart::after { left: -7.5px; top: 0; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) rotate(45deg) scale(0.6); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(45deg) scale(1.2); opacity: 0; }
+        }
+
+        /* 3D Ultra Premium Splash Screen */
         #splash-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle, #2c003e, #000);
+            background: radial-gradient(circle, #3a0ca3, #03001e);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             z-index: 9999;
-            transition: opacity 1s ease;
+            transition: opacity 1.2s ease, transform 1.2s ease;
             perspective: 1000px;
         }
-        .splash-content {
+        .splash-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            padding: 40px 25px;
+            border-radius: 30px;
             text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(255, 105, 180, 0.4);
             transform-style: preserve-3d;
-            animation: float3D 3s ease-in-out infinite alternate;
+            animation: floatSplash 3s ease-in-out infinite alternate;
+            max-width: 350px;
+            width: 90%;
         }
-        @keyframes float3D {
-            0% { transform: translateY(0px) rotateX(10deg) rotateY(-10deg); }
-            100% { transform: translateY(-15px) rotateX(-10deg) rotateY(10deg); }
+        @keyframes floatSplash {
+            0% { transform: translateY(0px) rotateX(5deg) rotateY(-5deg); }
+            100% { transform: translateY(-10px) rotateX(-5deg) rotateY(5deg); }
         }
-        .splash-title {
-            font-size: 32px;
-            color: #ff758c;
-            text-shadow: 0 0 10px #ff758c, 0 0 20px #ff758c, 0 0 40px #ff7;
+        .splash-subtitle {
+            font-size: 14px;
+            color: #ffafcc;
+            letter-spacing: 3px;
+            text-transform: uppercase;
             margin-bottom: 10px;
-            font-weight: bold;
-            letter-spacing: 2px;
         }
         .splash-name {
-            font-size: 50px;
-            font-weight: 900;
-            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffecd2, #fcb69f);
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3, #ffecd2);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 3px 3px 10px rgba(255, 117, 140, 0.5);
-            margin-bottom: 20px;
-            animation: pulseGlow 2s infinite alternate;
+            text-shadow: 0 0 20px rgba(255, 117, 140, 0.8);
+            margin-bottom: 15px;
         }
-        @keyframes pulseGlow {
-            0% { transform: scale(1); text-shadow: 0 0 15px rgba(255,117,140,0.6); }
-            100% { transform: scale(1.08); text-shadow: 0 0 30px rgba(255,255,255,0.9); }
+        .splash-desc {
+            font-size: 13px;
+            color: #ddd;
+            margin-bottom: 25px;
+            line-height: 1.5;
         }
         .enter-btn {
-            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            background: linear-gradient(135deg, #f72585, #7209b7);
             color: white;
             border: none;
-            padding: 12px 35px;
-            font-size: 18px;
-            border-radius: 30px;
+            padding: 14px 35px;
+            font-size: 16px;
+            border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.6);
-            font-weight: bold;
+            box-shadow: 0 5px 25px rgba(247, 37, 133, 0.6);
+            font-weight: 600;
             transition: 0.3s;
+            width: 100%;
         }
         .enter-btn:active {
             transform: scale(0.95);
         }
 
         /* Main App UI */
-        .header {
-            text-align: center;
-            margin: 15px 0;
-        }
-        .header h1 {
-            font-size: 22px;
-            color: #ff9a9e;
-        }
-        .header p {
-            font-size: 12px;
-            color: #aaa;
-        }
         .app-container {
+            position: relative;
+            z-index: 2;
             width: 100%;
             max-width: 450px;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 24px;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            font-size: 11px;
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 20px;
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             margin-bottom: 20px;
-            display: none; /* Hidden until splash is closed */
         }
+
         .categories {
             display: flex;
             gap: 8px;
             overflow-x: auto;
-            padding-bottom: 10px;
+            padding-bottom: 8px;
             margin-bottom: 15px;
         }
-        .categories::-webkit-scrollbar {
-            height: 4px;
-        }
-        .categories::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.3);
-            border-radius: 4px;
-        }
+        .categories::-webkit-scrollbar { height: 3px; }
+        .categories::-webkit-scrollbar-thumb { background: #ff758c; border-radius: 3px; }
+
         .cat-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ddd;
             padding: 8px 14px;
-            border-radius: 15px;
-            font-size: 13px;
+            border-radius: 12px;
+            font-size: 12px;
             cursor: pointer;
             white-space: nowrap;
             transition: 0.3s;
         }
         .cat-btn.active, .cat-btn:hover {
-            background: #ff758c;
-            color: #fff;
-            font-weight: bold;
-            border-color: #ff758c;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: #white;
+            font-weight: 600;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
         }
+
         .caption-box {
             background: rgba(0, 0, 0, 0.3);
             border-left: 4px solid #ff758c;
             padding: 20px;
-            border-radius: 10px;
-            min-height: 120px;
+            border-radius: 12px;
+            min-height: 110px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            font-size: 16px;
-            line-height: 1.5;
+            font-size: 15px;
+            line-height: 1.6;
             margin-bottom: 15px;
+            color: #fce4ec;
         }
+
         .btn-group {
             display: flex;
             gap: 10px;
         }
         .action-btn {
             flex: 1;
-            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            background: linear-gradient(135deg, #ff758c, #ff416c);
             color: white;
             border: none;
             padding: 12px;
-            border-radius: 10px;
-            font-size: 14px;
+            border-radius: 12px;
+            font-size: 13px;
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 600;
             transition: 0.3s;
-        }
-        .action-btn:active {
-            transform: scale(0.96);
+            box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
         }
         .copy-btn {
-            background: linear-gradient(135deg, #11998e, #38ef7d);
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            box-shadow: 0 4px 15px rgba(0, 176, 155, 0.3);
         }
-        
+        .action-btn:active { transform: scale(0.96); }
+
         /* Game Section */
         .game-section {
-            margin-top: 20px;
             background: rgba(0,0,0,0.4);
-            border-radius: 15px;
+            border-radius: 16px;
             padding: 15px;
             text-align: center;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.08);
         }
         .game-canvas-container {
             position: relative;
             width: 100%;
-            height: 200px;
-            background: #111;
-            border-radius: 10px;
+            height: 180px;
+            background: #0d001a;
+            border-radius: 12px;
             overflow: hidden;
             margin-top: 10px;
             touch-action: none;
+            border: 1px solid rgba(255,255,255,0.1);
         }
-        canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
+        canvas { display: block; width: 100%; height: 100%; }
         .game-controls {
             display: flex;
             justify-content: space-between;
@@ -210,84 +267,100 @@
         }
         .ctrl-btn {
             flex: 1;
-            background: #ff4b2b;
+            background: rgba(255,255,255,0.1);
             color: white;
-            border: none;
+            border: 1px solid rgba(255,255,255,0.2);
             padding: 10px;
-            border-radius: 8px;
-            font-size: 16px;
+            border-radius: 10px;
+            font-size: 14px;
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 600;
         }
-        .ctrl-btn:active {
-            background: #ff416c;
-        }
+        .ctrl-btn:active { background: #ff758c; }
+
         .footer {
             margin-top: 10px;
-            font-size: 11px;
+            font-size: 10px;
             color: #777;
             text-align: center;
+            letter-spacing: 1px;
         }
     </style>
 </head>
 <body>
 
-    <!-- 3D Pinky Intro Splash Screen -->
+    <!-- Background Floating Hearts -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- 3D Premium Splash Screen -->
     <div id="splash-screen">
-        <div class="splash-content">
-            <div class="splash-title">✨ Special Gift For ✨</div>
+        <div class="splash-card">
+            <div class="splash-subtitle">✨ Exclusive Gift For ✨</div>
             <div class="splash-name">PINKY ❤️</div>
-            <p style="color: #ddd; font-size: 14px; margin-bottom: 25px;">তোমার জন্য তৈরি করা ছোট্ট একটি ভালোবাসা</p>
-            <button class="enter-btn" onclick="openApp()">সারপ্রাইজ দেখুন 🎁</button>
+            <div class="splash-desc">তোমার প্রতি আমার ভালোবাসা প্রকাশ করার ছোট্ট একটি ডিজিটাল মাধ্যম।</div>
+            <button class="enter-btn" onclick="openApp()">সারপ্রাইজ ওপেন করো 🎁</button>
         </div>
     </div>
 
     <!-- Main App Container -->
-    <div class="header">
-        <h1>💖 Pinky's Emotion Hub 💖</h1>
-        <p>A Gift From Naeem Vai's AI (Dark Nexus)</p>
-    </div>
-
     <div class="app-container" id="mainApp">
-        <!-- Categories -->
-        <div class="categories">
-            <button class="cat-btn active" onclick="changeCategory('romantic')">🌹 রোমান্টিক</button>
-            <button class="cat-btn" onclick="changeCategory('love')">❤️ ভালোবাসার</button>
-            <button class="cat-btn" onclick="changeCategory('sad')">🌧️ দুঃখী</button>
-            <button class="cat-btn" onclick="changeCategory('motivation')">🔥 মোটিভেশনাল</button>
-            <button class="cat-btn" onclick="changeCategory('friendship')">🤝 বন্ধুত্ব</button>
+        <div class="header">
+            <h1>💖 Pinky's Love Universe 💖</h1>
+            <p>Created with Love by Naeem Vai</p>
         </div>
 
-        <!-- Caption Box -->
-        <div class="caption-box" id="captionDisplay">
-            তোমার চোখের ওই কাজল রঙা গভীরে হারিয়ে যেতে ইচ্ছে করে সারাবেলা। 🌹
+        <div class="card">
+            <!-- Categories -->
+            <div class="categories">
+                <button class="cat-btn active" onclick="changeCategory('romantic')">🌹 রোমান্টিক</button>
+                <button class="cat-btn" onclick="changeCategory('love')">❤️ ভালোবাসা</button>
+                <button class="cat-btn" onclick="changeCategory('sad')">🌧️ দুঃখী</button>
+                <button class="cat-btn" onclick="changeCategory('motivation')">🔥 মোটিভেশনাল</button>
+                <button class="cat-btn" onclick="changeCategory('letter')">💌 লাভ লেটার</button>
+            </div>
+
+            <!-- Caption Box -->
+            <div class="caption-box" id="captionDisplay">
+                তোমার চোখের ওই কাজল রঙা গভীরে হারিয়ে যেতে ইচ্ছে করে সারাবেলা, পিংকি। 🌹
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-group">
+                <button class="action-btn" onclick="nextCaption()">🔄 নতুন ক্যাপশন</button>
+                <button class="action-btn copy-btn" onclick="copyCaption()">📋 কপি করুন</button>
+            </div>
         </div>
 
-        <!-- Buttons -->
-        <div class="btn-group">
-            <button class="action-btn" onclick="nextCaption()">🔄 অন্য ক্যাপশন</button>
-            <button class="action-btn copy-btn" onclick="copyCaption()">📋 কপি করুন</button>
-        </div>
-
-        <!-- Mini Game: Catch the Heart -->
-        <div class="game-section">
-            <h3 style="font-size: 15px; color: #ff416c;">❤️ হার্ট ক্যাচিং গেম</h3>
-            <p style="font-size: 12px; color: #ccc; margin-bottom: 5px;">স্কোর: <span id="score">0</span></p>
+        <!-- Mini Game -->
+        <div class="card game-section">
+            <h3 style="font-size: 14px; color: #ff758c; margin-bottom: 5px;">❤️ হার্ট ক্যাচিং গেম (পিংকি স্পেশাল)</h3>
+            <p style="font-size: 11px; color: #ccc; margin-bottom: 5px;">স্কোর: <span id="score">0</span></p>
             <div class="game-canvas-container">
                 <canvas id="gameCanvas"></canvas>
             </div>
             <div class="game-controls">
-                <button class="ctrl-btn" ontouchstart="moveBasket(-20)" onclick="moveBasket(-20)">◀ বামে</button>
-                <button class="ctrl-btn" ontouchstart="moveBasket(20)" onclick="moveBasket(20)">ডানে ▶</button>
+                <button class="ctrl-btn" ontouchstart="moveBasket(-25)" onclick="moveBasket(-25)">◀ বামে</button>
+                <button class="ctrl-btn" ontouchstart="moveBasket(25)" onclick="moveBasket(25)">ডানে ▶</button>
             </div>
+        </div>
+
+        <div class="footer">
+            DARK NEXUS AI v15.0 | MADE FOR PINKY
         </div>
     </div>
 
-    <div class="footer">
-        Dark Nexus AI v15.0 | Created for Pinky by Naeem Vai
-    </div>
-
     <script>
+        // Generate Background Floating Hearts
+        const bgHearts = document.getElementById('bgHearts');
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+            bgHearts.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 7000);
+        }, 400);
+
         // Web Audio API Sound System
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -299,44 +372,33 @@
             gain.connect(audioCtx.destination);
 
             if (type === 'intro') {
-                // Magical Intro Sound
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
-                osc.frequency.setValueAtTime(450, audioCtx.currentTime + 0.2);
-                osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.4);
-                osc.frequency.setValueAtTime(750, audioCtx.currentTime + 0.6);
+                osc.frequency.setValueAtTime(350, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime + 0.3);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.6);
                 gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.2);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.5);
                 osc.start();
-                osc.stop(audioCtx.currentTime + 1.2);
-            } else if (type === 'sad') {
+                osc.stop(audioCtx.currentTime + 1.5);
+            } else if (type === 'romantic' || type === 'love' || type === 'letter') {
                 osc.type = 'sine';
+                osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.25);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.7);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.7);
+            } else if (type === 'sad') {
+                osc.type = 'triangle';
                 osc.frequency.setValueAtTime(220, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.8);
+                osc.frequency.exponentialRampToValueAtTime(146.83, audioCtx.currentTime + 0.8);
                 gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
                 osc.start();
                 osc.stop(audioCtx.currentTime + 0.8);
-            } else if (type === 'romantic' || type === 'love') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-                osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.2);
-                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.4);
-                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.6);
-            } else if (type === 'motivation') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
-                osc.frequency.linearRampToValueAtTime(600, audioCtx.currentTime + 0.3);
-                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.3);
             } else if (type === 'catch') {
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(500, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.1);
                 gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
@@ -349,6 +411,7 @@
             playSound('intro');
             const splash = document.getElementById('splash-screen');
             splash.style.opacity = '0';
+            splash.style.transform = 'scale(1.2)';
             setTimeout(() => {
                 splash.style.display = 'none';
                 document.getElementById('mainApp').style.display = 'block';
@@ -356,18 +419,18 @@
             }, 1000);
         }
 
-        // Caption Database
+        // Expanded Database
         const database = {
             romantic: [
                 "তোমার চোখের ওই কাজল রঙা গভীরে হারিয়ে যেতে ইচ্ছে করে সারাবেলা, পিংকি। 🌹",
-                "হাজারো ভিড়ের মাঝেও আমার চোখ কেবল তোমাকেই খুঁজে ফেরে।",
-                "তুমি পাশে থাকলে মনে হয় পৃথিবীর সব সুখ আমার মুঠোয় বন্দী।",
+                "হাজারো ভিড়ের মাঝেও আমার চোখ কেবল তোমাকেই খুঁজে ফেরে, তুমি আমার একমাত্র ঠিকানা।",
+                "তুমি পাশে থাকলে পৃথিবীর সব ক্লান্তি নিমিষেই মিলিয়ে যায়, পিংকি।",
                 "তোমার হাসিতেই আমার সকাল হয়, আর তোমাকেই ভেবে রাত নামে।"
             ],
             love: [
-                "ভালোবাসਾ কোনো সংজ্ঞা মানে না, ভালোবাসা মানে হলো পিংকি তোমার সাথে কাটানো প্রতিটা সুন্দর মুহূর্ত। ❤️",
+                "ভালোবাসਾ মানে কোনো শর্ত নয়, ভালোবাসা হলো পিংকি তোমার সাথে কাটানো প্রতিটা মিষ্টি মুহূর্ত। ❤️",
                 "তোমাকে হারানোর ভয় যত বেশি, তোমাকে পাওয়ার সুখ তার চেয়েও হাজার গুণ বেশি।",
-                "তুমি আমার জীবনের সেই অধ্যায়, যা আমি বারবার পড়তে ভালোবাসি।",
+                "তুমি আমার জীবনের সেই সুন্দর অধ্যায়, যা আমি বারবার পড়তে ভালোবাসি।",
                 "হাতটি শুধু ধরার জন্য নয়, সারাজীবন পিংকি তোমার পাশে থাকার জন্য ধরেছি।"
             ],
             sad: [
@@ -376,13 +439,14 @@
                 "রাতের নীরবতা আর বুকভাঙ্গা দীর্ঘশ্বাস—এটাই এখন তোমাকে না পাওয়ার কষ্ট।"
             ],
             motivation: [
-                "হেরে যাওয়া মানে শেষ নয়, পিংকি! নতুন করে শুরু করার সুযোগ। 🔥",
+                "হেরে যাওয়া মানে শেষ নয়, পিংকি! নতুন করে ঘুরে দাঁড়ানোর নামই জীবন। 🔥",
                 "নিজের ওপর বিশ্বাস রাখো, অসম্ভব বলে এই পৃথিবীতে কিছু নেই!",
                 "কষ্ট যত গভীর হবে, তোমার ভেতরের মানুষটি তত বেশি শক্তিশালী হয়ে উঠবে।"
             ],
-            friendship: [
-                "সুসময়ের বন্ধু তো অনেকেই হয়, কিন্তু পিংকি তুমি আমার সবসময়ের সেরা বন্ধু। 🤝",
-                "হাজারটা রিলেশনশিপের চেয়ে তোমার সাথে করা পাগলামিগুলোর মূল্য অনেক বেশি।"
+            letter: [
+                "প্রিয় পিংকি, তুমি আমার জীবনের সবচেয়ে সুন্দর উপহার। নাঈম ভাই তোমাকে সারা জীবন এভাবেই আগলে রাখতে চায়। 💌",
+                "জানু, তুমি রাগ করলে আমার পৃথিবী থমকে যায়। তোমার হাসি মুখটাই আমার সবচেয়ে বেশি প্রিয়!",
+                "সারাজীবন এভাবেই হাত দুটি ধরে পাশে থেকো, পিংকি। আই লাভ ইউ সো মাচ! ❤️"
             ]
         };
 
@@ -427,10 +491,10 @@
             canvas = document.getElementById('gameCanvas');
             ctx = canvas.getContext('2d');
             canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = 200;
+            canvas.height = 180;
 
-            basket = { x: canvas.width / 2 - 25, y: canvas.height - 25, width: 50, height: 15 };
-            heart = { x: Math.random() * (canvas.width - 20), y: 0, size: 15, speed: 2 };
+            basket = { x: canvas.width / 2 - 25, y: canvas.height - 22, width: 50, height: 14 };
+            heart = { x: Math.random() * (canvas.width - 20), y: 0, size: 12, speed: 2.2 };
 
             updateGame();
         }
