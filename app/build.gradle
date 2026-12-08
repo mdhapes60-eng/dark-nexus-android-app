@@ -1,8 +1,8 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'com.aistudio.nexuschat587'
+    namespace 'com.aistudio.pinki'
     compileSdk 34
-    defaultConfig { applicationId "com.aistudio.nexuschat587"; minSdk 24; targetSdk 34; versionCode 1; versionName "1.0" }
+    defaultConfig { applicationId "com.aistudio.pinki"; minSdk 24; targetSdk 34; versionCode 1; versionName "1.0" }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies {}
