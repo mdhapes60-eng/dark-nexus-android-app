@@ -2,419 +2,568 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pinki's Infinite Love Universe ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Sacramento&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amena's Ultimate 3D Cyber Nexus v99999.0</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-deep: #05050a;
+            --neon-pink: #ff007f;
+            --neon-cyan: #00ffcc;
+            --neon-gold: #ffd700;
+            --neon-purple: #9d00ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
-            background: radial-gradient(circle at center, #1a0b2e, #3a1c71, #0f0c29);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-deep);
+            font-family: 'Hind Siliguri', 'Orbitron', sans-serif;
             color: #fff;
-            font-family: 'Hind Siliguri', sans-serif;
             overflow: hidden;
             height: 100vh;
-            perspective: 1000px;
-        }
-
-        /* 3D Floating Background Orbs */
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(50px);
-            z-index: -1;
-            animation: floatOrb 6s infinite alternate ease-in-out;
-        }
-        @keyframes floatOrb {
-            0% { transform: translateY(0) scale(1); }
-            100% { transform: translateY(-40px) scale(1.3); }
-        }
-
-        /* Cinematic Splash Screen */
-        #splash {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(15, 12, 41, 0.98), rgba(58, 28, 113, 0.98));
-            backdrop-filter: blur(25px);
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            z-index: 9999;
-            transition: all 1s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        #splash h1 {
-            font-family: 'Sacramento', cursive;
-            font-size: 4.8rem;
-            color: #ff6584;
-            text-shadow: 0 0 30px rgba(255, 101, 132, 0.9), 0 0 60px rgba(255, 101, 132, 0.5);
-            animation: glow 2s infinite alternate;
-            text-align: center;
-        }
-        #splash p { font-size: 1rem; margin-top: 10px; color: #dcd6f7; letter-spacing: 3px; }
-        .enter-btn {
-            margin-top: 40px;
-            padding: 16px 45px;
-            background: linear-gradient(135deg, #ff416c, #ff4b2b);
-            color: #fff;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.3rem;
-            font-weight: 700;
-            box-shadow: 0 10px 30px rgba(255, 65, 108, 0.6);
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .enter-btn:active { transform: scale(0.95); }
-
-        /* Main App Glassmorphism Container */
-        #app {
-            display: none;
-            height: 100vh;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 15px;
-            max-width: 480px;
-            margin: 0 auto;
         }
 
-        header {
-            text-align: center;
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-        header h2 { font-family: 'Sacramento', cursive; font-size: 3rem; color: #ff6584; text-shadow: 0 0 15px rgba(255,101,132,0.6); }
-        header p { font-size: 0.85rem; color: #a2a8d3; }
-
-        /* Sections */
-        .section { flex: 1; overflow-y: auto; padding: 10px 0; display: none; animation: fadeIn 0.4s ease; }
-        .section.active { display: flex; flex-direction: column; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* 3D Glass Cards */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 18px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            font-size: 1.05rem;
-            line-height: 1.6;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-
-        .infinite-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #7928ca, #ff0080);
-            color: white;
-            border: none;
-            border-radius: 15px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 5px 20px rgba(121, 40, 202, 0.5);
-            margin-bottom: 15px;
-            transition: 0.2s;
-        }
-        .infinite-btn:active { transform: scale(0.97); }
-
-        /* Advanced Game Area */
-        #game-container {
-            position: relative;
-            width: 100%;
-            height: 300px;
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 20px;
+        /* 3D Cyber Space Matrix Background */
+        .cyber-space {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #15002b 0%, #05050a 100%);
+            z-index: -1;
             overflow: hidden;
-            border: 2px solid rgba(255, 101, 132, 0.5);
-            box-shadow: inset 0 0 25px rgba(0,0,0,0.8);
         }
-        #basket {
+
+        .particle {
             position: absolute;
-            bottom: 10px;
-            left: 40%;
-            width: 75px;
-            height: 35px;
-            background: linear-gradient(135deg, #ff416c, #ff4b2b);
-            border-radius: 15px;
-            text-align: center;
-            line-height: 35px;
-            font-size: 1.4rem;
-            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.7);
-            transition: left 0.05s linear;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            animation: floatParticle 5s infinite linear;
+            box-shadow: 0 0 15px var(--neon-cyan);
         }
-        .falling-item {
+
+        @keyframes floatParticle {
+            0% { transform: translateY(105vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(2); opacity: 0; }
+        }
+
+        /* Main Container */
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            max-height: 920px;
+            background: rgba(12, 12, 28, 0.92);
+            backdrop-filter: blur(25px);
+            border: 3px solid var(--neon-pink);
+            box-shadow: 0 0 50px rgba(255, 0, 127, 0.4), inset 0 0 30px rgba(0, 255, 204, 0.2);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media(min-width: 481px) {
+            .app-container {
+                border-radius: 30px;
+                height: 94vh;
+            }
+        }
+
+        /* TV CRT Scanline Effect */
+        .crt-overlay {
             position: absolute;
-            top: -40px;
-            font-size: 28px;
-            filter: drop-shadow(0 0 10px rgba(255,255,255,0.7));
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.6;
         }
-        .game-controls {
+
+        /* Header */
+        .header {
+            padding: 18px 20px;
+            background: rgba(20, 15, 35, 0.85);
+            border-bottom: 2px solid var(--neon-cyan);
             display: flex;
             justify-content: space-between;
-            margin-top: 15px;
-            gap: 15px;
+            align-items: center;
+            z-index: 10;
         }
-        .ctrl-btn {
-            flex: 1;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 15px;
-            color: white;
-            font-size: 1.8rem;
-            border-radius: 15px;
-            outline: none;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            cursor: pointer;
-        }
-        .ctrl-btn:active { background: #ff416c; }
 
-        /* Bottom 3D Glass Navigation */
-        nav {
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 700;
+            box-shadow: 0 0 15px var(--neon-pink);
+            border: 2px solid #fff;
+        }
+
+        .user-info h2 {
+            font-size: 16px;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .user-info p {
+            font-size: 11px;
+            margin: 2px 0 0;
+            color: var(--neon-cyan);
+        }
+
+        .creator-tag {
+            font-size: 10px;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid var(--neon-gold);
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: var(--neon-gold);
+            font-weight: bold;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .content::-webkit-scrollbar { width: 5px; }
+        .content::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 10px; }
+
+        /* Dashboard Cards */
+        .card {
+            background: linear-gradient(135deg, rgba(30, 20, 50, 0.7), rgba(15, 10, 30, 0.9));
+            border: 2px solid rgba(0, 255, 204, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.4);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* Buttons & Controls */
+        .cyber-btn {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+            transition: all 0.2s;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .cyber-btn:active { transform: scale(0.96); }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background: rgba(15, 12, 30, 0.95);
+            border-top: 2px solid var(--neon-pink);
+            padding: 12px 15px;
             display: flex;
             justify-content: space-around;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 12px;
-            border-radius: 25px;
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        nav button {
-            background: none;
-            border: none;
-            color: #8d93ab;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-            padding: 5px 15px;
-            border-radius: 15px;
-        }
-        nav button.active {
-            color: #fff;
-            background: linear-gradient(135deg, #ff416c, #ff4b2b);
-            text-shadow: 0 0 10px rgba(255,255,255,0.8);
-            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+            align-items: center;
+            z-index: 10;
         }
 
-        @keyframes glow {
-            0% { text-shadow: 0 0 20px rgba(255,101,132,0.6); }
-            100% { text-shadow: 0 0 40px rgba(255,101,132,1), 0 0 80px rgba(255,101,132,0.5); }
+        .nav-item {
+            background: none;
+            border: none;
+            color: #8b9bb4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            font-family: 'Hind Siliguri', sans-serif;
+            transition: 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .nav-item span { font-size: 18px; }
+
+        /* Modal / Popups */
+        .modal {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 5, 10, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a0b2e, #0d0618);
+            border: 3px solid var(--neon-cyan);
+            border-radius: 25px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 40px rgba(0, 255, 204, 0.5);
+            text-align: center;
+            position: relative;
+            animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 20px;
+            background: none; border: none;
+            color: var(--neon-pink);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Quiz Options */
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quiz-opt-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 255, 204, 0.4);
+            padding: 12px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            font-family: 'Hind Siliguri', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt-btn:hover {
+            background: rgba(0, 255, 204, 0.2);
+            border-color: var(--neon-cyan);
         }
     </style>
 </head>
 <body>
 
-    <!-- 3D Orbs -->
-    <div class="orb" style="width: 250px; height: 250px; background: #ff416c; top: 10%; left: -10%;"></div>
-    <div class="orb" style="width: 300px; height: 300px; background: #7928ca; bottom: 5%; right: -10%;"></div>
+    <div class="crt-overlay"></div>
+    <div class="cyber-space" id="cyberSpace"></div>
 
-    <!-- Cinematic Splash Screen -->
-    <div id="splash">
-        <h1>Pinki's Universe</h1>
-        <p>CREATED WITH LOVE BY NAEEM VAI</p>
-        <button class="enter-btn" onclick="launchApp()">স্পেশাল সারপ্রাইজ খুলুন 💖</button>
-    </div>
-
-    <!-- Main App UI -->
-    <div id="app">
-        <header>
-            <h2>Queen Pinki</h2>
-            <p>নাঈম ভাইয়ের হৃদস্পন্দন ও রাজরানী</p>
-        </header>
-
-        <!-- Tab 1: Infinite Captions Feed -->
-        <div id="tab-home" class="section active">
-            <button class="infinite-btn" onclick="generateNewCaption()">✨ আরও একটি নতুন ক্যাপশন দেখুন 💖</button>
-            <div class="glass-card">
-                <h3 style="color: #ff6584; margin-bottom: 8px;" id="cap-title">✨ রাজকীয় অনুভূতি</h3>
-                <p id="cap-text">"পিংকি, তুমি শুধু আমার গার্লফ্রেন্ড না, তুমি আমার জীবনের সেরা একটা আশীর্বাদ। নাঈম ভাইয়ের পৃথিবীটা শুধুই তোমাকে ঘিরে আবর্তিত হয়!"</p>
-            </div>
-            <div class="glass-card" style="text-align: center; background: rgba(255,101,132,0.1);">
-                <p style="font-size: 0.9rem; color: #ffd369;">💡 টিপস: উপরের বাটনে যতবার ক্লিক করবেন, নাঈম ভাইয়ের পক্ষ থেকে পিংকির জন্য তত নতুন নতুন রোমান্টিক লাইন চলে আসবে!</p>
-            </div>
-        </div>
-
-        <!-- Tab 2: Advanced 3D Love Catching Game -->
-        <div id="tab-game" class="section" style="justify-content: center;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <span style="font-weight: 600; color: #ff6584;">লাভ কালেক্ট গেম v2</span>
-                <span style="font-size: 1.1rem; background: rgba(255,255,255,0.1); padding: 2px 12px; border-radius: 10px;">স্কোর: <span id="score">0</span></span>
-            </div>
-            <div id="game-container">
-                <div id="basket">🎁</div>
-            </div>
-            <div class="game-controls">
-                <button class="ctrl-btn" ontouchstart="moveLeft()" onclick="moveLeft()">◀</button>
-                <button class="ctrl-btn" ontouchstart="moveRight()" onclick="moveRight()">▶</button>
-            </div>
-        </div>
-
-        <!-- Tab 3: Creator & Audio Surprise Note -->
-        <div id="tab-note" class="section">
-            <div class="glass-card" style="text-align: center;">
-                <h2 style="font-family: 'Sacramento', cursive; font-size: 2.8rem; color: #ff6584; margin-bottom: 10px;">For My Pinki</h2>
-                <p style="line-height: 1.8;">পিংকি, নাঈম ভাই নিজে বিশেষ যত্ন নিয়ে তোমার জন্য এই মাস্টারপিস অ্যাপটি বানিয়ে দিয়েছে। এখানে হাজারটা ক্যাপশন আর সারপ্রাইজ মিউজিক রয়েছে শুধু তোমার মুখে হাসি ফোটানোর জন্য!</p>
-                <button class="infinite-btn" style="margin-top: 15px;" onclick="playVoiceSurprise()">🎵 স্পেশাল অডিও সারপ্রাইজ শুনুন</button>
-                <div style="margin-top: 20px; font-weight: 700; color: #ffd369; font-size: 1.1rem;">
-                    👑 Owner: নাঈম ভাই (পাথরঘাটা, বরগুনা)
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="user-profile">
+                <div class="avatar">👸</div>
+                <div class="user-info">
+                    <h2>প্রিন্সেস আমেনা</h2>
+                    <p>সাইবার নেক্সাস ভি৯৯৯</p>
                 </div>
             </div>
+            <div class="creator-tag">🛠️ নাঈম ভাইয়ের সৃষ্টি</div>
         </div>
 
-        <!-- Bottom Navigation -->
-        <nav>
-            <button onclick="switchTab('home', this)" class="active">🏡 ক্যাপশন</button>
-            <button onclick="switchTab('game', this)">🎮 লাভ গেম</button>
-            <button onclick="switchTab('note', this)">👑 সারপ্রাইজ</button>
-        </nav>
+        <!-- Content Body -->
+        <div class="content" id="mainContent">
+            <!-- Dynamic Home Dashboard -->
+            <div class="card">
+                <h3>👑 স্বাগতম আমেনা!</h3>
+                <p>তোমার জন্য নাঈম ভাই তৈরি করেছেন এই অসাধারণ থ্রিডি সাইবার ইউনিভার্স। এখানে রয়েছে ব্রেইন ক্যুইজ, গোল্ডেন ডিম এবং হাজারও ম্যাজিক ক্যাপশন!</p>
+                <button class="cyber-btn" onclick="openGameModal()">🎮 ক্যুইজ গেম খেলো</button>
+            </div>
+
+            <div class="card">
+                <h3>🎁 গোল্ডেন ডিম সারপ্রাইজ</h3>
+                <p>ডিম ভেঙে জিতে নাও ফুচকা, চকলেট আর দারুণ সব সারপ্রাইজ গিফট!</p>
+                <button class="cyber-btn" style="background: linear-gradient(45deg, #ffaa00, #ff4500);" onclick="openEggModal()">🥚 ডিম ভাঙুন</button>
+            </div>
+
+            <div class="card">
+                <h3>💬 হাজারো বাংলা ক্যাপশন</h3>
+                <p>সোশ্যাল মিডিয়ার জন্য সেরা সব স্টাইলিশ ও ভালোবাসার ক্যাপশন!</p>
+                <button class="cyber-btn" style="background: linear-gradient(45deg, #00ffcc, #0077ff); color:#000;" onclick="openCaptionModal()">✨ ক্যাপশন দেখুন</button>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav-bar">
+            <button class="nav-item active" onclick="switchTab('home')"><span>🏠</span>হোম</button>
+            <button class="nav-item" onclick="openGameModal()"><span>🧠</span>ক্যুইজ</button>
+            <button class="nav-item" onclick="openEggModal()"><span>🥚</span>ডিম গেম</button>
+            <button class="nav-item" onclick="openCaptionModal()"><span>💬</span>ক্যাপশন</button>
+        </div>
     </div>
 
+    <!-- Quiz Modal -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModals()">✖</button>
+            <h3 style="color:var(--neon-cyan); margin-top:0;">🧠 আমেনার ব্রেইন ক্যুইজ</h3>
+            <p id="quizQuestion" style="font-size:15px; margin: 15px 0; font-weight: bold;"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+            <p id="quizScore" style="margin-top:15px; color:var(--neon-gold); font-size:13px;"></p>
+        </div>
+    </div>
+
+    <!-- Egg Modal -->
+    <div class="modal" id="eggModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModals()">✖</button>
+            <h3 style="color:var(--neon-gold);">🥚 গোল্ডেন ডিম সারপ্রাইজ</h3>
+            <div id="eggBox" style="font-size: 70px; margin: 20px 0; cursor: pointer; transition: transform 0.2s;" onclick="crackEgg()">🥚</div>
+            <p id="eggResult" style="font-size: 15px; color: #fff;">ডিমটিতে ট্যাপ করে ভেঙে ফেলুন!</p>
+        </div>
+    </div>
+
+    <!-- Caption Modal -->
+    <div class="modal" id="captionModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModals()">✖</button>
+            <h3 style="color:var(--neon-cyan);">✨ ম্যাজিক বাংলা ক্যাপশন</h3>
+            <p id="captionText" style="font-size:15px; margin: 20px 0; font-style: italic; color:#ff99ff;"></p>
+            <button class="cyber-btn" onclick="generateCaption()">🔄 নতুন ক্যাপশন</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Game Logic -->
     <script>
-        // Web Audio API Sound Generator & Background Chiptune Music
+        // Matrix Particles Generator
+        const cyberSpace = document.getElementById('cyberSpace');
+        for (let i = 0; i < 35; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.width = p.style.height = (Math.random() * 4 + 2) + 'px';
+            p.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            p.style.animationDelay = (Math.random() * 2) + 's';
+            cyberSpace.appendChild(p);
+        }
+
+        // Web Audio API Sound Effects
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        let bgMusicInterval;
 
-        function playTone(freq, type, duration, delay = 0) {
-            setTimeout(() => {
-                if (audioCtx.state === 'suspended') { audioCtx.resume(); }
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.value = freq;
-                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            }, delay);
+        function playSound(type) {
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            let now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(300, now + 0.1);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'win') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.setValueAtTime(600, now + 0.1);
+                osc.frequency.setValueAtTime(800, now + 0.2);
+                gain.gain.setValueAtTime(0.4, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(200, now);
+                osc.frequency.setValueAtTime(100, now + 0.15);
+                gain.gain.setValueAtTime(0.4, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
         }
 
-        // Background Romantic Chiptune Melody Loop
-        function startBgMusic() {
-            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 880, 783.99];
-            let i = 0;
-            bgMusicInterval = setInterval(() => {
-                playTone(notes[i], 'sine', 0.5);
-                i = (i + 1) % notes.length;
-            }, 700);
-        }
-
-        function launchApp() {
-            playTone(880, 'sine', 0.8);
-            startBgMusic();
-            document.getElementById('splash').style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('splash').style.display = 'none';
-                const app = document.getElementById('app');
-                app.style.display = 'flex';
-            }, 800);
-            startGameLoop();
-        }
-
-        function switchTab(tabName, btn) {
-            playTone(600, 'triangle', 0.2);
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-            document.getElementById('tab-' + tabName).classList.add('active');
-            btn.classList.add('active');
-        }
-
-        // Infinite Dynamic Captions Data (Thousands of combinations)
-        const titles = [
-            "✨ রাজকীয় অনুভূতি", "🌹 অমর ভালোবাসা", "💫 প্রতিজ্ঞা", "💖 হৃদয়ের স্পন্দন", 
-            "🌸 মায়াবী হাসি", "🌙 চাঁদের জোছনা", "🔥 অন্তরের টান", "👑 রাজরানী পিংকি"
-        ];
-        const texts = [
-            "পিংকি, তুমি শুধু আমার গার্লফ্রেন্ড না, তুমি আমার জীবনের সেরা একটা আশীর্বাদ। নাঈম ভাইয়ের পৃথিবীটা শুধুই তোমাকে ঘিরে আবর্তিত হয়!",
-            "হাজারো তারার ভিড়ে চাঁদ যেমন একা, আমার এই ছোট্ট হৃদয়ে শুধু তোমারই রাজত্ব। সারাজীবন এভাবেই হাত ধরে পাশে থেকো, পিংকি!",
-            "পৃথিবী উল্টে গেলেও নাঈম ভাই কখনো তোমার হাত ছাড়বে না। তোমার ঐ মিষ্টি হাসিটাই আমার বাঁচার একমাত্র অনুপ্রেরণা।",
-            "তোমার চোখের এক পলক দেখলেই আমার সব ক্লান্তি দূর হয়ে যায়। তুমি আমার কাছে পৃথিবীর সবচেয়ে সুন্দর সৃষ্টি!",
-            "পাথরঘাটার বাতাসেও এখন শুধু তোমার নামের গুঞ্জন। নাঈম ভাই তোমাকেই সবথেকে বেশি ভালোবাসে!",
-            "কষ্টে হাসাতে, সুখে পাশে থাকতে—তুমিই আমার একমাত্র ঠিকানা, আমার প্রিয়তমা পিংকি।"
+        // Smart Quiz Database (Infinite Randomizer, No Repeat on Win)
+        const quizBank = [
+            { q: "কোন ফলটি কাঁচা থাকলে সবুজ, পাকলে লাল হয়?", options: ["আম", "টমেটো", "কলা", "পেঁপে"], ans: 1 },
+            { q: "আমাদের জাতীয় ফলের নাম কী?", options: ["আম", "কাঁঠাল", "লিচু", "জাম"], ans: 1 },
+            { q: "সবচেয়ে বুদ্ধিমান প্রাণী কোনটি?", options: ["কুকুর", "ডলফিন", "শিম্পাঞ্জি", "হাতি"], ans: 1 },
+            { q: "কোন গ্রহকে লাল গ্রহ বলা হয়?", options: ["শুক্র", "মঙ্গল", "বুধ", "শনি"], ans: 1 },
+            { q: "সূর্য কোন দিক থেকে ওঠে?", options: ["পশ্চিম", "উত্তর", "পূর্ব", "দক্ষিণ"], ans: 2 },
+            { q: "বাংলাদেশের দীর্ঘতম নদীর নাম কী?", options: ["পদ্মা", "যমুনা", "মেঘনা", "ব্রহ্মপুত্র"], ans: 2 },
+            { q: "মানুষের শরীরে মোট কয়টি হাত থাকে? (সহজ প্রশ্ন)", options: ["১টি", "২টি", "৩টি", "৪টি"], ans: 1 },
+            { q: "কোন রঙকে শান্তির প্রতীক বলা হয়?", options: ["লাল", "সাদা", "কালো", "হলুদ"], ans: 1 },
+            { q: "কোন পশু মরুভূমির জাহাজ নামে পরিচিত?", options: ["ঘোড়া", "হাঁস", "উট", "হাতি"], ans: 2 },
+            { q: "পানির রাসায়নিক সংকেত কী?", options: ["CO2", "H2O", "O2", "NaCl"], ans: 1 }
         ];
 
-        function generateNewCaption() {
-            playTone(700, 'sine', 0.3);
-            const randomTitle = titles[Math.floor(Math.random() * titles.length)];
-            const randomText = texts[Math.floor(Math.random() * texts.length)];
-            document.getElementById('cap-title').innerText = randomTitle;
-            document.getElementById('cap-text').innerText = `"${randomText}"`;
-        }
-
-        function playVoiceSurprise() {
-            playTone(523.25, 'sine', 0.3, 0);
-            playTone(659.25, 'sine', 0.3, 200);
-            playTone(783.99, 'sine', 0.3, 400);
-            playTone(1046.50, 'sine', 0.6, 600);
-            alert("💖 নাঈম ভাইয়ের স্পেশাল ভয়েস মেসেজ: 'পিংকি, আই লাভ ইউ সো মাচ! সারাজীবন এভাবেই আমার পাশে থেকো।' 💖");
-        }
-
-        // Advanced Game Logic
-        let basketX = 40;
-        const basket = document.getElementById('basket');
-        const gameContainer = document.getElementById('game-container');
+        let currentQuizIndex = 0;
         let score = 0;
+        let availableQuestions = [...quizBank];
 
-        function moveLeft() {
-            playTone(350, 'square', 0.1);
-            basketX = Math.max(0, basketX - 14);
-            basket.style.left = basketX + '%';
-        }
-        function moveRight() {
-            playTone(450, 'square', 0.1);
-            basketX = Math.min(80, basketX + 14);
-            basket.style.left = basketX + '%';
+        function openGameModal() {
+            playSound('click');
+            document.getElementById('quizModal').style.display = 'flex';
+            loadNextQuiz();
         }
 
-        function startGameLoop() {
-            setInterval(() => {
-                if(document.getElementById('tab-game').classList.contains('active')) {
-                    createFallingItem();
-                }
-            }, 750);
+        function loadNextQuiz() {
+            if (availableQuestions.length === 0) {
+                availableQuestions = [...quizBank]; // Reset if finished
+            }
+            // Pick a random question from available pool
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            currentQuiz = availableQuestions[randomIndex];
+            
+            // Store current index in main bank to splice if correct
+            currentQuizIndex = quizBank.indexOf(currentQuiz);
+
+            document.getElementById('quizQuestion').innerText = currentQuiz.q;
+            const optContainer = document.getElementById('quizOptions');
+            optContainer.innerHTML = '';
+
+            currentQuiz.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx, currentQuiz.ans);
+                optContainer.appendChild(btn);
+            });
+            document.getElementById('quizScore').innerText = `স্কোর: ${score} | বাকি ধাঁধা: ${availableQuestions.length}`;
         }
 
-        function createFallingItem() {
-            const item = document.createElement('div');
-            item.classList.add('falling-item');
-            item.innerHTML = ['❤️', '💖', '🎁', '✨', '🌹', '💎'][Math.floor(Math.random()*6)];
-            const randomX = Math.random() * (gameContainer.clientWidth - 40);
-            item.style.left = randomX + 'px';
-            item.style.top = '-40px';
-            gameContainer.appendChild(item);
-
-            let currentTop = -40;
-            let fallInterval = setInterval(() => {
-                currentTop += 4;
-                item.style.top = currentTop + 'px';
-
-                let basketRect = basket.getBoundingClientRect();
-                let itemRect = item.getBoundingClientRect();
-
-                if (currentTop > 230) {
-                    if (itemRect.left < basketRect.right && itemRect.right > basketRect.left && itemRect.bottom > basketRect.top) {
-                        score++;
-                        document.getElementById('score').innerText = score;
-                        playTone(880, 'sine', 0.2);
-                        item.remove();
-                        clearInterval(fallInterval);
-                    }
+        function checkAnswer(selected, correct) {
+            if (selected === correct) {
+                playSound('win');
+                score += 10;
+                alert("🎉 দারুণ! সঠিক উত্তর দিয়েছ আমেনা! এবার নতুন ধাঁধা আসছে।");
+                // Remove from available pool so it doesn't repeat immediately
+                const indexInAvailable = availableQuestions.indexOf(currentQuiz);
+                if (indexInAvailable > -1) {
+                    availableQuestions.splice(indexInAvailable, 1);
                 }
+            } else {
+                playSound('wrong');
+                alert("❌ ভুল উত্তর! এই ধাঁধাটি আবার একটু পরে আসবে, মনোযোগ দিয়ে আবার চেষ্টা করো!");
+            }
+            loadNextQuiz();
+        }
 
-                if (currentTop > 310) {
-                    item.remove();
-                    clearInterval(fallInterval);
-                }
-            }, 25);
+        // Egg Cracker Game
+        function openEggModal() {
+            playSound('click');
+            document.getElementById('eggModal').style.display = 'flex';
+            document.getElementById('eggBox').innerText = '🥚';
+            document.getElementById('eggResult').innerText = 'ডিমটিতে ট্যাপ করে ভেঙে ফেলুন!';
+        }
+
+        function crackEgg() {
+            playSound('win');
+            const surprises = [
+                "🎉 অভিনন্দন! আপনি জিতেছেন ১ প্লেট স্পেশাল ফুচকা!",
+                "🍫 বাহ! আপনার জন্য রয়েছে ক্যাডবেরি চকলেট!",
+                "🍦 দারুণ! ১ কাপ বিশাল আইসক্রিম আপনার জন্য!",
+                "👑 অভিনন্দন! আপনি আজকের সাইবার প্রিন্সেস খেতাব পেলেন!"
+            ];
+            const randomSurprise = surprises[Math.floor(Math.random() * surprises.length)];
+            document.getElementById('eggBox').innerText = '🐣✨';
+            document.getElementById('eggResult').innerText = randomSurprise;
+        }
+
+        // Caption Generator
+        const captions = [
+            "✨ হাসি সবসময় মুখে রেখো, কারণ জীবনটা খুব সুন্দর!",
+            "💫 নিজের স্বপ্নের পেছনে এতো জোরে ছোটো, যেন একদিন ইতিহাস হয়ে যাও।",
+            "🌸 ফুলের মতো পবিত্র মন নিয়ে প্রতিটি দিন শুরু করো।",
+            "🚀 সাইবার ওয়ার্ল্ডের রাজকন্যা আমি, আমার সৃষ্টি নাঈম ভাই!",
+            "🔥 অসম্ভব বলে কিছু নেই, চেষ্টা করলেই সব সম্ভব।"
+        ];
+
+        function openCaptionModal() {
+            playSound('click');
+            document.getElementById('captionModal').style.display = 'flex';
+            generateCaption();
+        }
+
+        function generateCaption() {
+            playSound('click');
+            const randomCap = captions[Math.floor(Math.random() * captions.length)];
+            document.getElementById('captionText').innerText = `"${randomCap}"`;
+        }
+
+        function closeModals() {
+            playSound('click');
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        }
+
+        function switchTab(tabName) {
+            playSound('click');
+            alert(tabName.toUpperCase() + " ট্যাবে স্বাগতম!");
         }
     </script>
 </body>
