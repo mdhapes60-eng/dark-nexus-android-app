@@ -1,393 +1,332 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>নাঈমের আল্টিমেট থ্রিডি প্রো ধাঁধা রাজ্য v19.0</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        body {
-            margin: 0;
-            padding: 0;
-            background: radial-gradient(circle at center, #1b1b3a, #030308);
-            color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            overflow: hidden;
-            perspective: 1000px;
-        }
-        .container {
-            width: 94%;
-            max-width: 480px;
-            background: rgba(15, 15, 35, 0.95);
-            border: 2.5px solid #00ffcc;
-            border-radius: 30px;
-            padding: 25px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 255, 204, 0.5);
-            text-align: center;
-            position: relative;
-            transform-style: preserve-3d;
-            animation: floatContainer 4s ease-in-out infinite;
-        }
-        @keyframes floatContainer {
-            0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
-            50% { transform: translateY(-10px) rotateX(3deg) rotateY(-2deg); }
-        }
-        h1 {
-            font-size: 23px;
-            color: #00ffcc;
-            margin-bottom: 5px;
-            text-shadow: 0 0 15px rgba(0,255,204,0.9);
-        }
-        .creator-tag {
-            font-size: 13px;
-            color: #ff007f;
-            margin-bottom: 15px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            text-shadow: 0 0 8px rgba(255,0,127,0.6);
-        }
-        .stats {
-            display: flex;
-            justify-content: space-around;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 12px;
-            border-radius: 15px;
-            margin-bottom: 18px;
-            font-size: 16px;
-            border: 1px solid rgba(255,255,255,0.15);
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
-        }
-        .riddle-box {
-            background: rgba(0, 255, 204, 0.05);
-            border-left: 6px solid #00ffcc;
-            border-right: 2px solid rgba(0,255,204,0.3);
-            padding: 18px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            font-size: 18px;
-            line-height: 1.6;
-            min-height: 110px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: left;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.4);
-            transform: translateZ(25px);
-            transition: all 0.4s ease;
-        }
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            margin-bottom: 15px;
-            transform: translateZ(15px);
-        }
-        button.option-btn {
-            background: linear-gradient(135deg, #2b5876, #4e4376);
-            border: 1px solid rgba(255,255,255,0.3);
-            color: white;
-            padding: 15px;
-            border-radius: 15px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 1px 2px rgba(255,255,255,0.3);
-            text-align: left;
-            padding-left: 20px;
-            position: relative;
-            overflow: hidden;
-            transform-style: preserve-3d;
-        }
-        button.option-btn:hover {
-            transform: translateY(-4px) scale(1.02) translateZ(10px);
-            border-color: #00ffcc;
-            box-shadow: 0 12px 25px rgba(0,255,204,0.4), inset 0 1px 3px rgba(255,255,255,0.5);
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-        }
-        button.option-btn:active {
-            transform: translateY(2px) scale(0.97);
-        }
-        .message {
-            font-size: 16px;
-            font-weight: bold;
-            min-height: 40px;
-            margin-bottom: 10px;
-            text-shadow: 0 0 8px rgba(0,0,0,0.8);
-            animation: popMsg 0.3s ease;
-        }
-        @keyframes popMsg {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .next-btn {
-            background: linear-gradient(135deg, #00ffcc, #00bfff);
-            color: #000;
-            border: none;
-            padding: 12px 35px;
-            font-size: 17px;
-            font-weight: bold;
-            border-radius: 30px;
-            cursor: pointer;
-            display: none;
-            box-shadow: 0 10px 25px rgba(0,255,204,0.6);
-            margin: 0 auto;
-            transition: all 0.3s ease;
-            transform: translateZ(35px);
-        }
-        .next-btn:hover {
-            transform: scale(1.08) translateZ(40px);
-            box-shadow: 0 15px 30px rgba(0,255,204,0.9);
-        }
-        .next-btn:active {
-            transform: scale(0.95);
-        }
-    </style>
+<meta charset="UTF-8">
+<title>বন্ধুকে থাপ্পর দিন! 🖐️😂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;user-select:none;}
+    body{
+        font-family:Arial,Helvetica,sans-serif;
+        background:#0d0d1a;
+        color:#fff;
+        overflow:hidden;
+    }
+    /* ---------- সেট‑আপ স্ক্রিন ---------- */
+    #setup{
+        position:fixed;top:0;left:0;width:100%;height:100%;
+        background:#0d0d1a;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:15px;z-index:100;
+    }
+    #setup input[type="text"]{
+        width:80%;max-width:300px;padding:10px;border-radius:8px;border:none;
+        font-size:1.1rem;text-align:center;
+    }
+    .file-label{
+        background:#ff416c;padding:10px 20px;border-radius:30px;cursor:pointer;
+        font-weight:bold;
+    }
+    #setup input[type="file"]{display:none;}
+    #setup button{
+        padding:12px 30px;border:none;border-radius:30px;
+        background:#00b09b;color:#fff;font-size:1.1rem;cursor:pointer;
+    }
+    /* ---------- গেম হেডার ---------- */
+    .header{
+        height:8vh;display:flex;justify-content:space-around;align-items:center;
+        background:rgba(0,0,0,0.4);font-size:1rem;
+    }
+    /* ---------- গেম এরিয়া ---------- */
+    #game-area{
+        position:relative;width:100vw;height:52vh;overflow:hidden;
+        background:#1a1a2e;
+    }
+    #friend{
+        position:absolute;width:110px;height:110px;
+        border-radius:50%;border:4px solid #ff4757;
+        background:#444;background-size:cover;background-position:center;
+        box-shadow:0 0 15px rgba(255,71,87,0.6);
+        cursor:pointer;
+        transition:transform .05s;
+    }
+    #hand{
+        position:absolute;display:none;font-size:90px;pointer-events:none;z-index:10;
+    }
+    /* ---------- কন্ট্রোল বাটনগুলো ---------- */
+    .controls{
+        height:38vh;display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:12px;background:rgba(0,0,0,0.3);
+    }
+    .btn{
+        width:80%;max-width:280px;padding:14px 0;border:none;
+        border-radius:40px;font-size:1.2rem;font-weight:bold;color:#fff;
+        cursor:pointer;transition:.1s;
+    }
+    #fun-slap{background:linear-gradient(45deg,#ff4b2b,#ff416c);}
+    #rage-slap{background:linear-gradient(45deg,#c471ed,#12c2e9);}
+    .btn:active{transform:scale(0.95);}
+    /* ---------- গেম‑ওভার স্ক্রিন ---------- */
+    #game-over{
+        position:fixed;top:0;left:0;width:100%;height:100%;
+        background:rgba(0,0,0,0.85);display:none;flex-direction:column;
+        align-items:center;justify-content:center;z-index:200;color:#ffeb3b;
+    }
+    #game-over h1{font-size:2.4rem;margin:5px;}
+    #game-over p{font-size:1.2rem;margin:4px;}
+    #restart{background:#ff416c;padding:12px 28px;border:none;border-radius:30px;
+        color:#fff;font-size:1.2rem;cursor:pointer;margin-top:15px;}
+    /* ---------- ফ্লোটিং টেক্সট ---------- */
+    .float{
+        position:absolute;font-size:22px;font-weight:bold;color:#ffeb3b;
+        text-shadow:0 0 6px #000;animation:float 0.8s forwards;pointer-events:none;
+    }
+    @keyframes float{
+        0%{opacity:1;transform:translateY(0) scale(1);}
+        100%{opacity:0;transform:translateY(-50px) scale(1.5);}
+    }
+    /* ---------- স্ক্রিন শেক ---------- */
+    .shake{animation:shake .2s;}
+    @keyframes shake{
+        0%{transform:translate(2px,2px) rotate(0deg);}
+        25%{transform:translate(-3px,0) rotate(-2deg);}
+        50%{transform:translate(2px,-2px) rotate(2deg);}
+        75%{transform:translate(-2px,2px) rotate(0deg);}
+        100%{transform:translate(0,0) rotate(0deg);}
+    }
+    /* ---------- সাউন্ড মিউট টগল ---------- */
+    #mute{
+        position:fixed;top:10px;right:10px;background:rgba(0,0,0,0.5);
+        padding:8px 12px;border-radius:8px;color:#fff;cursor:pointer;z-index:210;
+    }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>🌟 নাঈমের থ্রিডি প্রো ধাঁধা রাজ্য v19.0 🌟</h1>
-        <div class="creator-tag">পরিচালনায়: নাঈম ভাই (পাথরঘাটা, বরিশাল)</div>
-        
-        <div class="stats">
-            <span id="level-display">লেভেল: ১</span>
-            <span id="score-display">স্কোর: ০</span>
-        </div>
+<!-- ===================== SETUP SCREEN ===================== -->
+<div id="setup">
+    <h2 style="color:#ffeb3b;">🎯 বন্ধুর থাপ্পর মাস্টার 🖐️</h2>
+    <p>বন্ধুর নাম ও ছবি যুক্ত করে গেম শুরু করুন</p>
+    <input type="text" id="name-input" placeholder="বন্ধুর নাম লিখুন..." value="দুষ্টু বন্ধু">
+    <label class="file-label">
+        📷 ছবি আপলোড করুন
+        <input type="file" id="photo-input" accept="image/*">
+    </label>
+    <button id="start-game-btn">গেম শুরু করুন 🚀</button>
+</div>
 
-        <div class="riddle-box" id="riddle-text">
-            ধাঁধা লোড হচ্ছে...
-        </div>
+<!-- ===================== GAME UI ===================== -->
+<div class="header">
+    <div>নাম: <span id="display-name" style="color:#ffeb3b;">বন্ধুর</span></div>
+    <div>স্কোর: <span id="score">0</span></div>
+    <div>কম্বো: <span id="combo">0</span></div>
+    <div>সময়: <span id="timer">40</span>s</div>
+</div>
 
-        <div class="options-grid" id="options-container"></div>
+<div id="game-area">
+    <div id="friend"></div>
+    <div id="hand">🖐️</div>
+</div>
 
-        <div class="message" id="message-display"></div>
+<div class="controls">
+    <button class="btn" id="fun-slap">মজা‑থাপ্পর! 😆</button>
+    <button class="btn" id="rage-slap">রাগ‑থাপ্পর! 😡</button>
+</div>
 
-        <button class="next-btn" id="next-btn" onclick="nextLevel()">পরবর্তী ধাঁধা ➡️</button>
-    </div>
+<!-- গেম‑ওভার স্ক্রিন -->
+<div id="game-over">
+    <h1>গেম শেষ!</h1>
+    <p>আপনার স্কোর: <span id="final-score"></span></p>
+    <p>সর্বোচ্চ স্কোর: <span id="best-score"></span></p>
+    <button id="restart">আবার খেলুন</button>
+</div>
 
-    <script>
-        // Web Audio API Advanced 3D Sound Generator with Immersive Feedback
-        let audioCtx = null;
-        function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
+<!-- সাউন্ড মিউট টগল -->
+<div id="mute">🔊 মিউট</div>
+
+<!-- ===================== SCRIPT ===================== -->
+<script>
+/* ---------- ভেরিয়েবলস ---------- */
+const setupDiv   = document.getElementById('setup');
+const startBtn   = document.getElementById('start-game-btn');
+const nameInput  = document.getElementById('name-input');
+const photoInput = document.getElementById('photo-input');
+const displayNm  = document.getElementById('display-name');
+
+const friendDiv  = document.getElementById('friend');
+const handDiv    = document.getElementById('hand');
+const gameArea   = document.getElementById('game-area');
+
+const scoreEl    = document.getElementById('score');
+const comboEl    = document.getElementById('combo');
+const timerEl    = document.getElementById('timer');
+
+const funBtn     = document.getElementById('fun-slap');
+const rageBtn    = document.getElementById('rage-slap');
+
+const gameOverDiv= document.getElementById('game-over');
+const finalScore = document.getElementById('final-score');
+const bestScore  = document.getElementById('best-score');
+const restartBtn = document.getElementById('restart');
+
+const muteBtn    = document.getElementById('mute');
+
+/* ---------- সাউন্ডস ---------- */
+let muted = false;
+const slapSound   = new Audio('https://www.myinstants.com/media/sounds/slap.mp3');
+const rageSound   = new Audio('https://www.myinstants.com/media/sounds/impact-sound.mp3');
+
+/* ---------- গেম স্টেট ---------- */
+let score   = 0;
+let combo   = 0;
+let time    = 40;
+let timerId = null;
+
+/* ---------- হ্যান্ডেল ফাংশনস ---------- */
+function randomPos(){
+    const areaW = gameArea.clientWidth;
+    const areaH = gameArea.clientHeight;
+    const size  = friendDiv.offsetWidth;
+    const x = Math.random()*(areaW - size);
+    const y = Math.random()*(areaH - size);
+    return {x, y};
+}
+function moveFriend(){
+    const {x,y} = randomPos();
+    friendDiv.style.left = x+'px';
+    friendDiv.style.top  = y+'px';
+}
+function showFloating(text,x,y){
+    const span = document.createElement('div');
+    span.className='float';
+    span.style.left = x+'px';
+    span.style.top  = y+'px';
+    span.textContent = text;
+    document.body.appendChild(span);
+    setTimeout(()=>span.remove(),800);
+}
+function vibrate(){
+    if(navigator.vibrate) navigator.vibrate(100);
+}
+function playSound(sound){
+    if(!muted){
+        sound.currentTime=0;
+        sound.play();
+    }
+}
+function addScore(points, isRage){
+    score += points;
+    combo++;
+    scoreEl.textContent = score;
+    comboEl.textContent = combo;
+    // কম্বো বোনাস
+    if(combo%5===0){
+        score += points; // অতিরিক্ত পয়েন্ট
+        scoreEl.textContent = score;
+        showFloating('COMBO x2!',friendDiv.offsetLeft,friendDiv.offsetTop);
+    }
+    // রাগ‑থাপ্পর হলে স্ক্রিন শেক + ভিব্রেশন
+    if(isRage){
+        document.body.classList.add('shake');
+        setTimeout(()=>document.body.classList.remove('shake'),200);
+        vibrate();
+    }
+}
+function resetGame(){
+    score = 0; combo = 0; time = 40;
+    scoreEl.textContent = score;
+    comboEl.textContent = combo;
+    timerEl.textContent = time;
+    moveFriend();
+}
+function startTimer(){
+    timerId = setInterval(()=>{
+        time--;
+        timerEl.textContent = time;
+        if(time<=0){
+            clearInterval(timerId);
+            endGame();
         }
+    },1000);
+}
 
-        function playSound(type) {
-            initAudio();
-            if (!audioCtx) return;
-            let now = audioCtx.currentTime;
+/* ---------- গেম লজিক ---------- */
+function startGame(){
+    // নাম ও ছবি সেট
+    const friendName = nameInput.value.trim() || 'বন্ধু';
+    displayNm.textContent = friendName;
+    // ছবি (যদি আপলোড করা থাকে)
+    if(photoInput.files && photoInput.files[0]){
+        const reader = new FileReader();
+        reader.onload = e=>friendDiv.style.backgroundImage = `url(${e.target.result})`;
+        reader.readAsDataURL(photoInput.files[0]);
+    }else{
+        friendDiv.style.backgroundImage = 'none';
+    }
+    // UI পরিবর্তন
+    setupDiv.style.display='none';
+    resetGame();
+    moveFriend();
+    startTimer();
+}
+function endGame(){
+    finalScore.textContent = score;
+    const best = localStorage.getItem('friend_slap_best')||0;
+    if(score > best){
+        localStorage.setItem('friend_slap_best',score);
+        bestScore.textContent = score + ' (নতুন রেকর্ড!)';
+    }else{
+        bestScore.textContent = best;
+    }
+    gameOverDiv.style.display='flex';
+}
 
-            if (type === 'correct') {
-                // Majestic Success Sound
-                let osc = audioCtx.createOscillator();
-                let gain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+/* ---------- ইভেন্ট লিসেনারস ---------- */
+startBtn.addEventListener('click', startGame);
 
-                osc.frequency.setValueAtTime(523.25, now); // C5
-                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
-                osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
-                osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
+funBtn.addEventListener('click', ()=>{
+    // হাতের অ্যানিমেশন
+    const rect = friendDiv.getBoundingClientRect();
+    handDiv.style.left = (rect.left-30)+'px';
+    handDiv.style.top  = (rect.top-30)+'px';
+    handDiv.style.display='block';
+    setTimeout(()=>handDiv.style.display='none',200);
+    // সাউন্ড, পয়েন্ট, ফ্লোটিং টেক্সট
+    playSound(slapSound);
+    addScore(10,false);
+    showFloating('+10 😆',rect.left,rect.top);
+    moveFriend();
+});
+rageBtn.addEventListener('click', ()=>{
+    const rect = friendDiv.getBoundingClientRect();
+    handDiv.style.left = (rect.left-30)+'px';
+    handDiv.style.top  = (rect.top-30)+'px';
+    handDiv.style.display='block';
+    setTimeout(()=>handDiv.style.display='none',200);
+    playSound(rageSound);
+    addScore(20,true);
+    showFloating('+20 😡',rect.left,rect.top);
+    moveFriend();
+});
 
-                gain.gain.setValueAtTime(0.35, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-                osc.start(now);
-                osc.stop(now + 0.7);
-            } else if (type === 'wrong') {
-                // Deep Error Buzz Sound
-                let osc = audioCtx.createOscillator();
-                let gain = audioCtx.createGain();
-                osc.type = 'sawtooth';
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+restartBtn.addEventListener('click', ()=>{
+    gameOverDiv.style.display='none';
+    // আবার সেট‑আপে ফিরে যেতে চাইলে
+    // location.reload(); // অথবা সরাসরি রিসেট:
+    setupDiv.style.display='flex';
+    // (ইচ্ছা করলে সব ভেরিয়েবল রিসেট করা হবে)
+    // তবে রিকোয়েস্ট অনুসারে সেট‑আপে ফিরে যাওয়া ঠিক আছে
+});
 
-                osc.frequency.setValueAtTime(180, now);
-                osc.frequency.linearRampToValueAtTime(70, now + 0.5);
+muteBtn.addEventListener('click', ()=>{
+    muted = !muted;
+    muteBtn.textContent = muted ? '🔇 মিউট' : '🔊 মিউট';
+});
 
-                gain.gain.setValueAtTime(0.4, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-                osc.start(now);
-                osc.stop(now + 0.5);
-            } else if (type === 'click') {
-                // High-End 3D Button Click Sound
-                let osc = audioCtx.createOscillator();
-                let gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+/* ---------- ইনিট ---------- */
+setupDiv.style.display='flex';   // প্রথমে সেট‑আপ দেখানো
+gameOverDiv.style.display='none';
+</script>
 
-                osc.frequency.setValueAtTime(800, now);
-                osc.frequency.exponentialRampToValueAtTime(300, now + 0.08);
-
-                gain.gain.setValueAtTime(0.25, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-                osc.start(now);
-                osc.stop(now + 0.08);
-            }
-        }
-
-        // নাঈমের তত্ত্বাবধানে অত্যন্ত উন্নত, দীর্ঘ ও বৈচিত্র্যময় সীমাহীন ধাঁধার বিশাল ডাটাবেস (কোনো প্রশ্ন সহজে রিপিট হবে না)
-        const masterRiddles = [
-            {
-                q: "নাঈম ভাইয়ের স্পেশাল চ্যালেঞ্জ v19: এমন কোন জিনিসটি আপনার নিজের, কিন্তু আপনার চেয়ে আপনার বন্ধুরা ও আত্মীয়রা সেটি বেশি ব্যবহার করে?",
-                options: ["আপনার নাম (নাঈমের সাজেস্ট করা)", "আপনার মোবাইল ফোন", "আপনার জামাকাপড়", "আপনার কলম"],
-                answer: 0
-            },
-            {
-                q: "নাঈমের ধাঁধা রাজ্য: জলে ডুবলে কোন জিনিসটি ভিজে যায় না, বরং আলো পড়লে আরও বেশি ঝকঝক করে?",
-                options: ["কাচ", "লোহা", "হীরা বা পাথর (নাঈমের পাথরঘাটা)", "প্লাস্টিক"],
-                answer: 2
-            },
-            {
-                q: "নাঈম বস জানতে চান— কোন বস্তু আকাশে উড়ে অথচ তার কোনো প্রাণ, পালক বা ডানা নেই?",
-                options: ["পাখি", "মেঘ (নাঈমের আকাশের সৃষ্টি)", "হেলিকপ্টার", "বেলুন"],
-                answer: 1
-            },
-            {
-                q: "নাঈম ভাইয়ের গেমিং লজিক: এমন কী জিনিস যা সবসময় সামনে এগিয়ে চলে কিন্তু কখনোই পেছনের দিকে তাকাতে পারে না?",
-                options: ["সময় (নাঈমের ডিজিটাল ঘড়ি)", "গাড়ি", "নদী", "স্রোত"],
-                answer: 0
-            },
-            {
-                q: "নাঈমের সৃষ্টিশীল ধাঁধা: কোন জিনিসটি জন্ম নেওয়ার আগেই তার পুরো নাম ও পরিচয় সবাই জেনে যায়?",
-                options: ["মানুষ", "ফল", "ভবিষ্যৎ বা স্বপ্ন (নাঈমের ভিশন)", "ঝড়"],
-                answer: 2
-            },
-            {
-                q: "নাঈম ভাইয়ের মাস্টারমাইন্ড প্রশ্ন: কোন জিনিসটি খাবার সময় মুখে খাওয়া যায় না, কিন্তু মাঠে ফেলে দিলে সবাই হন্যে হয়ে খুঁজে বেড়ায়?",
-                options: ["টোপ বা ছিপ", "বরফ", "ধাঁধা (নাঈমের ধাঁধা)", "মাছ"],
-                answer: 2
-            },
-            {
-                q: "নাঈমের আল্টিমেট লেভেল: কোন জিনিসটি দিনের বেলা খুব ছোট দেখায় কিন্তু রাতের অন্ধকারে বিশাল আকার ধারণ করে?",
-                options: ["চাঁদ", "ছায়া (নাঈমের লাইট ইফেক্ট)", "অন্ধকার", "স্বপ্ন"],
-                answer: 1
-            },
-            {
-                q: "নাঈম ভাইয়ের লজিক্যাল টেস্ট: কোন জিনিসে একটিও হাড় নেই, তবুও সে আপনার সমস্ত শরীর ও জীবনকে সোজা রাখতে সাহায্য করে?",
-                options: ["জিহ্বা (নাঈমের মিষ্টি কথা)", "মাথা", "হাত", "পা"],
-                answer: 0
-            },
-            {
-                q: "নাঈমের থ্রিডি জগত: কোন জিনিসটি মানুষের একবার ভেঙে গেলে পৃথিবীর কোনো ডাক্তার বা মন্ত্র দিয়ে আর জোড় লাগানোর উপায় থাকে না?",
-                options: ["কাঁচ", "বিশ্বাস বা আস্থার জায়গা (নাঈমের নিয়ম)", "ডিম", "কাঠ"],
-                answer: 1
-            },
-            {
-                q: "নাঈমের প্রো ব্রেন গেম: কোন জিনিসটির দুটো চোখ আছে কিন্তু সে সারাজীবন অন্ধের মতো এক জায়গায় বসে থাকে?",
-                options: ["সেলাইয়ের সুই", "বোতাম", "পাথর (নাঈমের জন্মস্থান)", "জুতো"],
-                answer: 0
-            },
-            {
-                q: "নাঈমের স্পেশাল পাজল: কোন জিনিসটি নিজে এক ফোঁটাও অন্ধকারের আলো দেখতে পায় না, কিন্তু সারা পৃথিবীকে আলোকিত করে দেয়?",
-                options: ["মোমবাতি বা প্রদীপ (নাঈমের আলো)", "সূর্য", "বিদ্যুৎ", "আগুন"],
-                answer: 0
-            },
-            {
-                q: "নাঈম ভাইয়ের লজিক বক্স: কোন জিনিসটিকে আপনি টানলে ছোট হয়ে যায়, আর হাত থেকে ছেড়ে দিলে বিশাল বড় হয়ে যায়?",
-                options: ["রবার বা স্প্রিং", "বিড়ি বা সিগারেট", "ছাতা (নাঈমের প্রটেকশন)", "বালিশ"],
-                answer: 1
-            },
-            {
-                q: "নাঈমের ধাঁধা ক্যাসল: কোন জিনিসটি কিনলে কালো রঙের হয়, ব্যবহার করলে লাল টকটকে হয় এবং ফেলে দিলে পুরোপুরি ছাই হয়ে যায়?",
-                options: ["কয়লা (নাঈমের শক্তির উৎস)", "লোহা", "কাঠ", "পাথর"],
-                answer: 0
-            },
-            {
-                q: "নাঈম বস চ্যালেঞ্জ: কোন প্রাণী তার সারাজীবন দুটো চোখ বড় বড় করে খোলা রেখেই ঘুমায়?",
-                options: ["হাঙর", "সাপ বা মাছ (নাঈমের প্রকৃতির নিয়ম)", "পেঁচা", "বিড়াল"],
-                answer: 1
-            },
-            {
-                q: "নাঈম ভাইয়ের হাই-টেক ধাঁধা: কোন জিনিসটি একবার মুখ থেকে বের হয়ে গেলে পৃথিবীর কোনো শক্তিশালী ইঞ্জিন বা রকেটও আর তাকে ফিরিয়ে আনতে পারে না?",
-                options: ["কথা (নাঈমের বাণী)", "তীর", "সময়", "নিঃশ্বাস"],
-                answer: 0
-            },
-            {
-                q: "নাঈমের গোল্ডেন পাজল: এমন কোন জিনিস যা আপনার কাছে থাকলে আপনি কাউকে দিতে পারেন না, আর কাউকে দিলে আপনার কাছেও থাকে না?",
-                options: ["গোপন কথা বা সত্য (নাঈমের সিক্রেট)", "টাকা", "বই", "কলম"],
-                answer: 0
-            },
-            {
-                q: "নাঈম ভাইয়ের প্রো চ্যালেঞ্জ: কোন ফলটি পাকলেও মিষ্টি হয় না, বরং কাঁচা অবস্থাতেই মানুষ খায়?",
-                options: ["বটফল", "চালতা বা পেঁপে (নাঈমের বাগান)", "কাঁঠাল", "আম"],
-                answer: 1
-            }
-        ];
-
-        let currentLevel = 1;
-        let score = 0;
-        let availableRiddles = [...masterRiddles];
-        let currentRiddle = null;
-        let isAnswered = false;
-
-        function loadNewRiddle() {
-            isAnswered = false;
-            document.getElementById('next-btn').style.display = 'none';
-            document.getElementById('message-display').innerHTML = '';
-
-            // প্রশ্ন ফুরিয়ে গেলে স্বয়ংক্রিয়ভাবে পুনরায় লোড হবে, কোনো রিপিট হবে না
-            if (availableRiddles.length === 0) {
-                availableRiddles = [...masterRiddles];
-            }
-
-            let randomIndex = Math.floor(Math.random() * availableRiddles.length);
-            currentRiddle = availableRiddles.splice(randomIndex, 1)[0];
-
-            document.getElementById('level-display').innerText = `লেভেল: ${currentLevel}`;
-            document.getElementById('score-display').innerText = `স্কোর: ${score}`;
-            document.getElementById('riddle-text').innerHTML = currentRiddle.q;
-
-            let optionsHTML = '';
-            currentRiddle.options.forEach((opt, index) => {
-                optionsHTML += `<button class="option-btn" onclick="checkAnswer(${index})">${opt}</button>`;
-            });
-            document.getElementById('options-container').innerHTML = optionsHTML;
-        }
-
-        function checkAnswer(selectedIndex) {
-            if (isAnswered) return;
-            isAnswered = true;
-            playSound('click');
-
-            let msg = document.getElementById('message-display');
-            if (selectedIndex === currentRiddle.answer) {
-                playSound('correct');
-                msg.style.color = '#00ffcc';
-                msg.innerHTML = `🎉 অসাধারণ! নাঈম ভাইয়ের প্রো ধাঁধা সঠিক হয়েছে! (+১০)`;
-                score += 10;
-                document.getElementById('score-display').innerText = `স্কোর: ${score}`;
-            } else {
-                playSound('wrong');
-                msg.style.color = '#ff4444';
-                let correctOptText = currentRiddle.options[currentRiddle.answer];
-                msg.innerHTML = `❌ ভুল উত্তর! সঠিক উত্তরটি হলো: <br><b style="color:#00ffcc;">${correctOptText}</b>`;
-            }
-
-            // উত্তর যাই হোক, পরবর্তী ধাঁধায় যাওয়ার বাটন দৃশ্যমান হবে
-            document.getElementById('next-btn').style.display = 'block';
-        }
-
-        function nextLevel() {
-            playSound('click');
-            currentLevel++;
-            loadNewRiddle();
-        }
-
-        // গেম অটো স্টার্ট
-        loadNewRiddle();
-    </script>
 </body>
 </html>
