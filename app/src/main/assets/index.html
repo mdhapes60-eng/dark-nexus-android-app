@@ -3,568 +3,569 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amena's Ultimate 3D Cyber Nexus v99999.0</title>
+    <title>আমেনার সাইবার জোন v2.0 - DARK NEXUS AI</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Hind+Siliguri:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Hind+Siliguri:wght@400;600;700&display=swap');
 
         :root {
-            --bg-deep: #05050a;
             --neon-pink: #ff007f;
-            --neon-cyan: #00ffcc;
-            --neon-gold: #ffd700;
-            --neon-purple: #9d00ff;
+            --neon-cyan: #00f3ff;
+            --neon-yellow: #f3e600;
+            --bg-dark: #05050a;
         }
 
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             user-select: none;
-            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-deep);
-            font-family: 'Hind Siliguri', 'Orbitron', sans-serif;
+            background-color: var(--bg-dark);
             color: #fff;
-            overflow: hidden;
+            font-family: 'Hind Siliguri', 'Orbitron', sans-serif;
+            overflow-x: hidden;
             height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
         }
 
-        /* 3D Cyber Space Matrix Background */
-        .cyber-space {
+        /* CRT Boot Effect */
+        #crt-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, #15002b 0%, #05050a 100%);
-            z-index: -1;
-            overflow: hidden;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.8;
         }
 
-        .particle {
-            position: absolute;
-            background: var(--neon-cyan);
-            border-radius: 50%;
-            animation: floatParticle 5s infinite linear;
-            box-shadow: 0 0 15px var(--neon-cyan);
+        .boot-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: bootClose 0.8s ease-in-out 2.5s forwards;
         }
 
-        @keyframes floatParticle {
-            0% { transform: translateY(105vh) scale(0); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: translateY(-10vh) scale(2); opacity: 0; }
+        @keyframes bootClose {
+            0% { transform: scale(1, 1); opacity: 1; }
+            50% { transform: scale(1, 0.002); opacity: 1; }
+            100% { transform: scale(0, 0); opacity: 0; visibility: hidden; }
+        }
+
+        .boot-text {
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+            text-align: center;
+            padding: 20px;
         }
 
         /* Main Container */
         .app-container {
-            width: 100%;
-            max-width: 480px;
-            height: 100%;
-            max-height: 920px;
-            background: rgba(12, 12, 28, 0.92);
-            backdrop-filter: blur(25px);
-            border: 3px solid var(--neon-pink);
-            box-shadow: 0 0 50px rgba(255, 0, 127, 0.4), inset 0 0 30px rgba(0, 255, 204, 0.2);
+            max-width: 600px;
+            margin: 0 auto;
+            height: 100vh;
             display: flex;
             flex-direction: column;
             position: relative;
-            overflow: hidden;
+            background: radial-gradient(circle, #101026 0%, #05050a 100%);
+            border-left: 2px solid var(--neon-cyan);
+            border-right: 2px solid var(--neon-cyan);
         }
 
-        @media(min-width: 481px) {
-            .app-container {
-                border-radius: 30px;
-                height: 94vh;
-            }
+        header {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid var(--neon-pink);
+            background: rgba(0, 243, 255, 0.05);
         }
 
-        /* TV CRT Scanline Effect */
-        .crt-overlay {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            background-size: 100% 4px, 6px 100%;
-            pointer-events: none;
-            z-index: 999;
-            opacity: 0.6;
-        }
-
-        /* Header */
-        .header {
-            padding: 18px 20px;
-            background: rgba(20, 15, 35, 0.85);
-            border-bottom: 2px solid var(--neon-cyan);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 10;
-        }
-
-        .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 20px;
-            font-weight: 700;
-            box-shadow: 0 0 15px var(--neon-pink);
-            border: 2px solid #fff;
-        }
-
-        .user-info h2 {
-            font-size: 16px;
-            margin: 0;
-            color: #fff;
-            text-shadow: 0 0 8px var(--neon-cyan);
-        }
-
-        .user-info p {
-            font-size: 11px;
-            margin: 2px 0 0;
-            color: var(--neon-cyan);
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-pink);
+            font-size: 22px;
+            text-shadow: 0 0 10px var(--neon-pink);
         }
 
         .creator-tag {
-            font-size: 10px;
-            background: rgba(255, 215, 0, 0.15);
-            border: 1px solid var(--neon-gold);
-            padding: 4px 10px;
-            border-radius: 20px;
-            color: var(--neon-gold);
-            font-weight: bold;
+            font-size: 12px;
+            color: var(--neon-cyan);
+            margin-top: 5px;
+            text-shadow: 0 0 5px var(--neon-cyan);
         }
 
-        /* Content Area */
-        .content {
+        /* Dashboard */
+        .content-area {
             flex: 1;
-            overflow-y: auto;
             padding: 20px;
+            overflow-y: auto;
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        .content::-webkit-scrollbar { width: 5px; }
-        .content::-webkit-scrollbar-thumb { background: var(--neon-pink); border-radius: 10px; }
-
-        /* Dashboard Cards */
         .card {
-            background: linear-gradient(135deg, rgba(30, 20, 50, 0.7), rgba(15, 10, 30, 0.9));
-            border: 2px solid rgba(0, 255, 204, 0.3);
-            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 15px;
             padding: 20px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+            text-align: center;
+            transition: 0.3s;
         }
 
         .card:hover {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 25px rgba(0, 255, 204, 0.4);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.3);
         }
 
-        .card h3 {
-            margin: 0 0 10px 0;
-            font-size: 18px;
-            color: var(--neon-cyan);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .card p {
-            margin: 0;
-            font-size: 13px;
-            color: #ccc;
-            line-height: 1.5;
-        }
-
-        /* Buttons & Controls */
-        .cyber-btn {
-            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+        .btn {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-cyan));
             border: none;
-            padding: 12px 20px;
-            border-radius: 12px;
-            color: #fff;
-            font-family: 'Hind Siliguri', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
+            color: white;
+            padding: 12px 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            border-radius: 25px;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
-            transition: all 0.2s;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
+            box-shadow: 0 0 15px var(--neon-pink);
             margin-top: 15px;
-            width: 100%;
-        }
-
-        .cyber-btn:active { transform: scale(0.96); }
-
-        /* Navigation Bar */
-        .nav-bar {
-            background: rgba(15, 12, 30, 0.95);
-            border-top: 2px solid var(--neon-pink);
-            padding: 12px 15px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            z-index: 10;
-        }
-
-        .nav-item {
-            background: none;
-            border: none;
-            color: #8b9bb4;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            font-size: 11px;
-            font-family: 'Hind Siliguri', sans-serif;
             transition: 0.2s;
         }
 
-        .nav-item.active {
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px var(--neon-cyan);
+        .btn:active {
+            transform: scale(0.95);
         }
 
-        .nav-item span { font-size: 18px; }
-
-        /* Modal / Popups */
-        .modal {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(5, 5, 10, 0.85);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
+        /* Sections */
+        .section-view {
             display: none;
-            justify-content: center;
-            align-items: center;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+        }
+
+        .section-view.active {
+            display: flex;
+        }
+
+        /* Quiz Engine */
+        .quiz-box {
+            background: rgba(0,0,0,0.7);
+            border: 2px solid var(--neon-yellow);
+            border-radius: 15px;
             padding: 20px;
+            box-shadow: 0 0 20px rgba(243, 230, 0, 0.2);
         }
 
-        .modal-content {
-            background: linear-gradient(135deg, #1a0b2e, #0d0618);
-            border: 3px solid var(--neon-cyan);
-            border-radius: 25px;
-            padding: 25px;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 0 40px rgba(0, 255, 204, 0.5);
-            text-align: center;
-            position: relative;
-            animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        .quiz-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+            font-family: 'Orbitron', sans-serif;
         }
 
-        @keyframes modalPop {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--neon-yellow);
+            line-height: 1.4;
         }
 
-        .close-modal {
-            position: absolute;
-            top: 15px; right: 20px;
-            background: none; border: none;
-            color: var(--neon-pink);
-            font-size: 22px;
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--neon-cyan);
+            padding: 12px;
+            border-radius: 10px;
+            color: white;
             cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+            font-size: 16px;
         }
 
-        /* Quiz Options */
-        .quiz-options {
+        .option-btn:hover {
+            background: rgba(0, 243, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 15px;
+            min-height: 24px;
+            text-align: center;
+        }
+
+        /* 3D Surprise Box & 3D Animated Caption */
+        .surprise-container {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            margin-top: 15px;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
         }
 
-        .quiz-opt-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(0, 255, 204, 0.4);
-            padding: 12px;
-            border-radius: 12px;
-            color: #fff;
-            font-size: 14px;
-            font-family: 'Hind Siliguri', sans-serif;
+        .box-3d {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-yellow));
+            border-radius: 25px;
+            box-shadow: 0 0 35px var(--neon-pink);
             cursor: pointer;
-            transition: all 0.2s;
+            animation: floatBox 2.5s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            transition: 0.3s;
         }
 
-        .quiz-opt-btn:hover {
-            background: rgba(0, 255, 204, 0.2);
-            border-color: var(--neon-cyan);
+        .box-3d:active {
+            transform: scale(0.9) rotate(10deg);
+        }
+
+        @keyframes floatBox {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(6deg); }
+        }
+
+        .3d-caption-wrapper {
+            perspective: 1000px;
+            margin-top: 30px;
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        .animated-caption {
+            font-size: 18px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            transform-style: preserve-3d;
+            animation: rotate3dText 3s ease-in-out infinite alternate;
+            min-height: 70px;
+            line-height: 1.5;
+        }
+
+        @keyframes rotate3dText {
+            0% { transform: rotateX(10deg) rotateY(-10deg) scale(0.95); opacity: 0.8; }
+            100% { transform: rotateX(-10deg) rotateY(10deg) scale(1.05); opacity: 1; }
+        }
+
+        /* Canvas for Fireworks */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            align-self: flex-start;
+            font-family: 'Orbitron', sans-serif;
         }
     </style>
 </head>
 <body>
 
-    <div class="crt-overlay"></div>
-    <div class="cyber-space" id="cyberSpace"></div>
+    <div id="crt-overlay"></div>
+
+    <div class="boot-screen">
+        <div class="boot-text">DARK NEXUS AI v15.0<br>LOADING MEGA RIFDLE ENGINE...</div>
+    </div>
+
+    <canvas id="fireworks-canvas"></canvas>
 
     <div class="app-container">
-        <!-- Header -->
-        <div class="header">
-            <div class="user-profile">
-                <div class="avatar">👸</div>
-                <div class="user-info">
-                    <h2>প্রিন্সেস আমেনা</h2>
-                    <p>সাইবার নেক্সাস ভি৯৯৯</p>
+        <header>
+            <h1>আমেনার সাইবার জোন</h1>
+            <div class="creator-tag">Creator: নাঈম ভাই (পাথরঘাটা, বরগুনা, বরিশাল)</div>
+        </header>
+
+        <div class="content-area">
+            <!-- Home Dashboard -->
+            <div id="home-view" class="section-view active">
+                <div class="card">
+                    <h2>🧠 দাদার মেগা ধাঁধা ইঞ্জিন</h2>
+                    <p style="margin-top: 10px; font-size: 14px; color: #ccc;">হাজার হাজার স্মার্ট ধাঁধা, স্মার্ট রিভিশন ও ইনস্ট্যান্ট থ্রিডি ফিডব্যাক!</p>
+                    <button class="btn" onclick="switchSection('quiz-view')">গেম শুরু করো</button>
+                </div>
+                <div class="card">
+                    <h2>🎁 থ্রিডি সারপ্রাইজ বক্স</h2>
+                    <p style="margin-top: 10px; font-size: 14px; color: #ccc;">ক্লিক করলেই জাদুকরী কনফেটি এবং নড়াচড়া করা ভালোবাসার বার্তা!</p>
+                    <button class="btn" onclick="switchSection('surprise-view')">বক্স খোলো</button>
                 </div>
             </div>
-            <div class="creator-tag">🛠️ নাঈম ভাইয়ের সৃষ্টি</div>
-        </div>
 
-        <!-- Content Body -->
-        <div class="content" id="mainContent">
-            <!-- Dynamic Home Dashboard -->
-            <div class="card">
-                <h3>👑 স্বাগতম আমেনা!</h3>
-                <p>তোমার জন্য নাঈম ভাই তৈরি করেছেন এই অসাধারণ থ্রিডি সাইবার ইউনিভার্স। এখানে রয়েছে ব্রেইন ক্যুইজ, গোল্ডেন ডিম এবং হাজারও ম্যাজিক ক্যাপশন!</p>
-                <button class="cyber-btn" onclick="openGameModal()">🎮 ক্যুইজ গেম খেলো</button>
+            <!-- Quiz Section -->
+            <div id="quiz-view" class="section-view">
+                <button class="back-btn" onclick="switchSection('home-view')">← ব্যাক</button>
+                <div class="quiz-box">
+                    <div class="quiz-stats">
+                        <span>স্কোর: <span id="current-score">0</span></span>
+                        <span>রিভিশন কিউ: <span id="review-count">0</span></span>
+                    </div>
+                    <div class="question-text" id="question-text">ধাঁধা লোড হচ্ছে...</div>
+                    <div class="options-grid" id="options-grid"></div>
+                    <div class="feedback" id="feedback-msg"></div>
+                </div>
             </div>
 
-            <div class="card">
-                <h3>🎁 গোল্ডেন ডিম সারপ্রাইজ</h3>
-                <p>ডিম ভেঙে জিতে নাও ফুচকা, চকলেট আর দারুণ সব সারপ্রাইজ গিফট!</p>
-                <button class="cyber-btn" style="background: linear-gradient(45deg, #ffaa00, #ff4500);" onclick="openEggModal()">🥚 ডিম ভাঙুন</button>
+            <!-- Surprise Section -->
+            <div id="surprise-view" class="section-view">
+                <button class="back-btn" onclick="switchSection('home-view')">← ব্যাক</button>
+                <div class="surprise-container">
+                    <div class="box-3d" onclick="triggerSurprise()">🎁</div>
+                    <div class="3d-caption-wrapper">
+                        <div class="animated-caption" id="surprise-caption">বক্সে ট্যাপ করে আমেনার জন্য বিশেষ ম্যাজিক দেখো!</div>
+                    </div>
+                </div>
             </div>
-
-            <div class="card">
-                <h3>💬 হাজারো বাংলা ক্যাপশন</h3>
-                <p>সোশ্যাল মিডিয়ার জন্য সেরা সব স্টাইলিশ ও ভালোবাসার ক্যাপশন!</p>
-                <button class="cyber-btn" style="background: linear-gradient(45deg, #00ffcc, #0077ff); color:#000;" onclick="openCaptionModal()">✨ ক্যাপশন দেখুন</button>
-            </div>
-        </div>
-
-        <!-- Navigation Bar -->
-        <div class="nav-bar">
-            <button class="nav-item active" onclick="switchTab('home')"><span>🏠</span>হোম</button>
-            <button class="nav-item" onclick="openGameModal()"><span>🧠</span>ক্যুইজ</button>
-            <button class="nav-item" onclick="openEggModal()"><span>🥚</span>ডিম গেম</button>
-            <button class="nav-item" onclick="openCaptionModal()"><span>💬</span>ক্যাপশন</button>
         </div>
     </div>
 
-    <!-- Quiz Modal -->
-    <div class="modal" id="quizModal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModals()">✖</button>
-            <h3 style="color:var(--neon-cyan); margin-top:0;">🧠 আমেনার ব্রেইন ক্যুইজ</h3>
-            <p id="quizQuestion" style="font-size:15px; margin: 15px 0; font-weight: bold;"></p>
-            <div class="quiz-options" id="quizOptions"></div>
-            <p id="quizScore" style="margin-top:15px; color:var(--neon-gold); font-size:13px;"></p>
-        </div>
-    </div>
-
-    <!-- Egg Modal -->
-    <div class="modal" id="eggModal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModals()">✖</button>
-            <h3 style="color:var(--neon-gold);">🥚 গোল্ডেন ডিম সারপ্রাইজ</h3>
-            <div id="eggBox" style="font-size: 70px; margin: 20px 0; cursor: pointer; transition: transform 0.2s;" onclick="crackEgg()">🥚</div>
-            <p id="eggResult" style="font-size: 15px; color: #fff;">ডিমটিতে ট্যাপ করে ভেঙে ফেলুন!</p>
-        </div>
-    </div>
-
-    <!-- Caption Modal -->
-    <div class="modal" id="captionModal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModals()">✖</button>
-            <h3 style="color:var(--neon-cyan);">✨ ম্যাজিক বাংলা ক্যাপশন</h3>
-            <p id="captionText" style="font-size:15px; margin: 20px 0; font-style: italic; color:#ff99ff;"></p>
-            <button class="cyber-btn" onclick="generateCaption()">🔄 নতুন ক্যাপশন</button>
-        </div>
-    </div>
-
-    <!-- JavaScript Sound & Game Logic -->
     <script>
-        // Matrix Particles Generator
-        const cyberSpace = document.getElementById('cyberSpace');
-        for (let i = 0; i < 35; i++) {
-            const p = document.createElement('div');
-            p.classList.add('particle');
-            p.style.left = Math.random() * 100 + 'vw';
-            p.style.width = p.style.height = (Math.random() * 4 + 2) + 'px';
-            p.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            p.style.animationDelay = (Math.random() * 2) + 's';
-            cyberSpace.appendChild(p);
-        }
+        // Web Audio API Sound Generator
+        let audioCtx = null;
 
-        // Web Audio API Sound Effects
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
 
         function playSound(type) {
+            initAudio();
             if (!audioCtx) return;
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
+            
+            let osc = audioCtx.createOscillator();
+            let gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
             let now = audioCtx.currentTime;
 
-            if (type === 'click') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(600, now);
-                osc.frequency.exponentialRampToValueAtTime(300, now + 0.1);
-                gain.gain.setValueAtTime(0.3, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-                osc.start(now);
-                osc.stop(now + 0.1);
-            } else if (type === 'win') {
+            if (type === 'correct') {
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(400, now);
-                osc.frequency.setValueAtTime(600, now + 0.1);
-                osc.frequency.setValueAtTime(800, now + 0.2);
-                gain.gain.setValueAtTime(0.4, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
-                osc.start(now);
-                osc.stop(now + 0.4);
-            } else if (type === 'wrong') {
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(200, now);
-                osc.frequency.setValueAtTime(100, now + 0.15);
-                gain.gain.setValueAtTime(0.4, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.frequency.exponentialRampToValueAtTime(900, now + 0.2);
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
                 osc.start(now);
                 osc.stop(now + 0.3);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.3);
+                gainNode.gain.setValueAtTime(0.25, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                gainNode.gain.setValueAtTime(0.1, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
             }
         }
 
-        // Smart Quiz Database (Infinite Randomizer, No Repeat on Win)
-        const quizBank = [
-            { q: "কোন ফলটি কাঁচা থাকলে সবুজ, পাকলে লাল হয়?", options: ["আম", "টমেটো", "কলা", "পেঁপে"], ans: 1 },
-            { q: "আমাদের জাতীয় ফলের নাম কী?", options: ["আম", "কাঁঠাল", "লিচু", "জাম"], ans: 1 },
-            { q: "সবচেয়ে বুদ্ধিমান প্রাণী কোনটি?", options: ["কুকুর", "ডলফিন", "শিম্পাঞ্জি", "হাতি"], ans: 1 },
-            { q: "কোন গ্রহকে লাল গ্রহ বলা হয়?", options: ["শুক্র", "মঙ্গল", "বুধ", "শনি"], ans: 1 },
-            { q: "সূর্য কোন দিক থেকে ওঠে?", options: ["পশ্চিম", "উত্তর", "পূর্ব", "দক্ষিণ"], ans: 2 },
-            { q: "বাংলাদেশের দীর্ঘতম নদীর নাম কী?", options: ["পদ্মা", "যমুনা", "মেঘনা", "ব্রহ্মপুত্র"], ans: 2 },
-            { q: "মানুষের শরীরে মোট কয়টি হাত থাকে? (সহজ প্রশ্ন)", options: ["১টি", "২টি", "৩টি", "৪টি"], ans: 1 },
-            { q: "কোন রঙকে শান্তির প্রতীক বলা হয়?", options: ["লাল", "সাদা", "কালো", "হলুদ"], ans: 1 },
-            { q: "কোন পশু মরুভূমির জাহাজ নামে পরিচিত?", options: ["ঘোড়া", "হাঁস", "উট", "হাতি"], ans: 2 },
-            { q: "পানির রাসায়নিক সংকেত কী?", options: ["CO2", "H2O", "O2", "NaCl"], ans: 1 }
+        // Navigation
+        function switchSection(sectionId) {
+            playSound('click');
+            document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            if(sectionId === 'quiz-view' && !currentQuestion) {
+                loadNewQuestion();
+            }
+        }
+
+        // Mega Expanded Riddle Bank (Huge variety to prevent repetition)
+        const masterRiddleBank = [
+            { q: "কোন গাছে কোনো পাতা ধরে না, ফলও ধরে না?", options: ["সুপারি গাছ", "প্লাস্টিকের গাছ", "বিদ্যুতের খুঁটি", "বাঁশ গাছ"], ans: 2 },
+            { q: "লাল ইটের দেওয়াল, ভিতরে সাদা দানাপানি, জিনিসটা কী?", options: ["তরমুজ", "ডালিম", "আপেল", "লিচু"], ans: 0 },
+            { q: "কোন জিনিস নিজের পায়ে হাঁটে না, কিন্তু অন্যের ঘাড়ে চড়ে ঘোরে?", options: ["জুতো", "ঘড়ি", "কলম", "বই"], ans: 0 },
+            { q: "কোন জিনিস জলে ভিজে না, বাতাসেও শুকায় না?", options: ["আগুন", "ছায়া", "পাথর", "মেঘ"], ans: 1 },
+            { q: "দিনের বেলা ঘুমায় আর রাতের বেলা জেগে থাকে, বলো তো সে কে?", options: ["প্যাঁচা", "বাদুড়", "কাক", "জোনাকি"], ans: 0 },
+            { q: "কোন ফল কাটলে ঘড়ি দেখা যায়?", options: ["টমেটো", "কমলালেবু", "আসা নেই", "টাইম-ফ্রুট"], ans: 0 },
+            { q: "কাকে টানলে ছোট হয় আর ফেললে বড় হয়?", options: ["বিড়ি", "সিগারেট", "রাবার", "মোমবাতি"], ans: 2 },
+            { q: "কোন জিনিস যত ভাগ করবে, ততই বাড়বে?", options: ["টাকা", "জ্ঞান", "খাবার", "আনন্দ"], ans: 1 },
+            { q: "কোন জিনিস আকাশে ওড়ে কিন্তু তার কোনো ডানা নেই?", options: ["মেঘ", "ঘুড়ি", "পাখি", "বিমান"], ans: 0 },
+            { q: "কোন জিনিস একবার হারিয়ে গেলে আর কখনো ফিরে পাওয়া যায় না?", options: ["টাকা", "সময়", "বন্ধু", "বই"], ans: 1 },
+            { q: "কোন পশুকে মরুভূমির জাহাজ বলা হয়?", options: ["ঘোড়া", "হাতি", "উট", "গাধা"], ans: 2 },
+            { q: "কোন সবজি খেলে চোখের দৃষ্টিশক্তি দ্রুত বাড়ে?", options: ["আলু", "গাজর", "পটল", "পেঁপে"], ans: 1 },
+            { q: "কোন পাতা খেলে দাঁতের ব্যথা দূর হয়?", options: ["আম পাতা", "তুলসী পাতা", "পানের পাতা", "পুদিনা পাতা"], ans: 1 },
+            { q: "কোন দেশে সবচেয়ে বেশি সূর্য ওঠে?", options: ["জাপান", "বাংলাদেশ", "কানাডা", "নরওয়ে"], ans: 0 },
+            { q: "কোন ফুল সবসময় সূর্যের দিকে মুখ করে থাকে?",options: ["গোলাপ", "জবা", "সূর্যমুখী", "বেলী"], ans: 2 }
         ];
 
-        let currentQuizIndex = 0;
+        let availableRiddles = [...masterRiddleBank];
+        let currentQuestion = null;
         let score = 0;
-        let availableQuestions = [...quizBank];
+        let reviewQueue = [];
 
-        function openGameModal() {
-            playSound('click');
-            document.getElementById('quizModal').style.display = 'flex';
-            loadNextQuiz();
-        }
+        function loadNewQuestion() {
+            let feedback = document.getElementById('feedback-msg');
+            feedback.innerHTML = "";
+            document.getElementById('review-count').innerText = reviewQueue.length;
 
-        function loadNextQuiz() {
-            if (availableQuestions.length === 0) {
-                availableQuestions = [...quizBank]; // Reset if finished
-            }
-            // Pick a random question from available pool
-            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
-            currentQuiz = availableQuestions[randomIndex];
-            
-            // Store current index in main bank to splice if correct
-            currentQuizIndex = quizBank.indexOf(currentQuiz);
-
-            document.getElementById('quizQuestion').innerText = currentQuiz.q;
-            const optContainer = document.getElementById('quizOptions');
-            optContainer.innerHTML = '';
-
-            currentQuiz.options.forEach((opt, idx) => {
-                const btn = document.createElement('button');
-                btn.className = 'quiz-opt-btn';
-                btn.innerText = opt;
-                btn.onclick = () => checkAnswer(idx, currentQuiz.ans);
-                optContainer.appendChild(btn);
-            });
-            document.getElementById('quizScore').innerText = `স্কোর: ${score} | বাকি ধাঁধা: ${availableQuestions.length}`;
-        }
-
-        function checkAnswer(selected, correct) {
-            if (selected === correct) {
-                playSound('win');
-                score += 10;
-                alert("🎉 দারুণ! সঠিক উত্তর দিয়েছ আমেনা! এবার নতুন ধাঁধা আসছে।");
-                // Remove from available pool so it doesn't repeat immediately
-                const indexInAvailable = availableQuestions.indexOf(currentQuiz);
-                if (indexInAvailable > -1) {
-                    availableQuestions.splice(indexInAvailable, 1);
+            // Priority logic: 50% chance to pick from review queue if it has items
+            if (reviewQueue.length > 0 && Math.random() < 0.5) {
+                currentQuestion = reviewQueue.shift();
+            } else {
+                if (availableRiddles.length === 0) {
+                    availableRiddles = [...masterRiddleBank]; // Refill if finished
                 }
+                let randomIndex = Math.floor(Math.random() * availableRiddles.length);
+                currentQuestion = availableRiddles.splice(randomIndex, 1)[0];
+            }
+
+            document.getElementById('question-text').innerText = currentQuestion.q;
+            let optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = "";
+
+            currentQuestion.options.forEach((opt, index) => {
+                let btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsGrid.appendChild(btn);
+            });
+            document.getElementById('review-count').innerText = reviewQueue.length;
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            let feedback = document.getElementById('feedback-msg');
+            let allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.style.pointerEvents = 'none');
+
+            if (selectedIndex === currentQuestion.ans) {
+                playSound('correct');
+                score += 10;
+                document.getElementById('current-score').innerText = score;
+                feedback.style.color = "var(--neon-cyan)";
+                feedback.innerHTML = "✨ অসাধারণ! সঠিক উত্তর! ঝড়ের বেগে নতুন ধাঁধা আসছে...";
+                btnElement.style.background = "rgba(0, 243, 255, 0.4)";
+                
+                setTimeout(() => {
+                    loadNewQuestion();
+                }, 1000);
             } else {
                 playSound('wrong');
-                alert("❌ ভুল উত্তর! এই ধাঁধাটি আবার একটু পরে আসবে, মনোযোগ দিয়ে আবার চেষ্টা করো!");
+                feedback.style.color = "var(--neon-pink)";
+                feedback.innerHTML = "❌ ভুল উত্তর! এটি রিভিশন কিউ-তে যোগ হলো।";
+                btnElement.style.background = "rgba(255, 0, 127, 0.4)";
+                
+                // Push to review queue so it repeats later
+                reviewQueue.push(currentQuestion);
+
+                setTimeout(() => {
+                    loadNewQuestion();
+                }, 1300);
             }
-            loadNextQuiz();
         }
 
-        // Egg Cracker Game
-        function openEggModal() {
-            playSound('click');
-            document.getElementById('eggModal').style.display = 'flex';
-            document.getElementById('eggBox').innerText = '🥚';
-            document.getElementById('eggResult').innerText = 'ডিমটিতে ট্যাপ করে ভেঙে ফেলুন!';
-        }
-
-        function crackEgg() {
-            playSound('win');
-            const surprises = [
-                "🎉 অভিনন্দন! আপনি জিতেছেন ১ প্লেট স্পেশাল ফুচকা!",
-                "🍫 বাহ! আপনার জন্য রয়েছে ক্যাডবেরি চকলেট!",
-                "🍦 দারুণ! ১ কাপ বিশাল আইসক্রিম আপনার জন্য!",
-                "👑 অভিনন্দন! আপনি আজকের সাইবার প্রিন্সেস খেতাব পেলেন!"
-            ];
-            const randomSurprise = surprises[Math.floor(Math.random() * surprises.length)];
-            document.getElementById('eggBox').innerText = '🐣✨';
-            document.getElementById('eggResult').innerText = randomSurprise;
-        }
-
-        // Caption Generator
-        const captions = [
-            "✨ হাসি সবসময় মুখে রেখো, কারণ জীবনটা খুব সুন্দর!",
-            "💫 নিজের স্বপ্নের পেছনে এতো জোরে ছোটো, যেন একদিন ইতিহাস হয়ে যাও।",
-            "🌸 ফুলের মতো পবিত্র মন নিয়ে প্রতিটি দিন শুরু করো।",
-            "🚀 সাইবার ওয়ার্ল্ডের রাজকন্যা আমি, আমার সৃষ্টি নাঈম ভাই!",
-            "🔥 অসম্ভব বলে কিছু নেই, চেষ্টা করলেই সব সম্ভব।"
+        // 3D Animated Captions for Surprise Box
+        const surpriseCaptions = [
+            "💖 আমেনা হলো আমাদের পরিবারের সবচেয়ে জাদুকরী ও আদরের রত্ন!",
+            "🌟 পড়াশونায় মন দিয়ে আমেনা একদিন অনেক বড় মাপের মানুষ হবে!",
+            "🚀 নাঈম ভাইয়ের সবচেয়ে মিষ্টি, বুদ্ধিমান ও আদরের ছোট বোন হলো আমেনা!",
+            "🎉 তোমার প্রতিটি দিন যেন সবসময় নতুন সাফল্যে ও হাসিতে ভরে থাকে!",
+            "📚 জ্ঞান, শিক্ষা ও মেধা দিয়ে আমেনা একদিন সারা বিশ্বে নাম করবে!"
         ];
 
-        function openCaptionModal() {
+        function triggerSurprise() {
             playSound('click');
-            document.getElementById('captionModal').style.display = 'flex';
-            generateCaption();
+            let randCap = surpriseCaptions[Math.floor(Math.random() * surpriseCaptions.length)];
+            let capElement = document.getElementById('surprise-caption');
+            capElement.innerText = randCap;
+            
+            launchFireworks();
         }
 
-        function generateCaption() {
-            playSound('click');
-            const randomCap = captions[Math.floor(Math.random() * captions.length)];
-            document.getElementById('captionText').innerText = `"${randomCap}"`;
+        // 3D Fireworks Particle Engine
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.onresize = resizeCanvas;
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                let angle = Math.random() * Math.PI * 2;
+                let speed = Math.random() * 7 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.01;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.12; // gravity
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
         }
 
-        function closeModals() {
-            playSound('click');
-            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+        function launchFireworks() {
+            let colors = ['#ff007f', '#00f3ff', '#f3e600', '#00ff66', '#a200ff'];
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * (canvas.height / 2);
+            for (let i = 0; i < 60; i++) {
+                particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+            }
         }
 
-        function switchTab(tabName) {
-            playSound('click');
-            alert(tabName.toUpperCase() + " ট্যাবে স্বাগতম!");
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) {
+                    particles.splice(index, 1);
+                }
+            });
+            requestAnimationFrame(animateFireworks);
         }
+        animateFireworks();
     </script>
 </body>
 </html>
