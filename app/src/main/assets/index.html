@@ -2,331 +2,611 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<title>বন্ধুকে থাপ্পর দিন! 🖐️😂</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বীথির অমর উপহার – প্রিমিয়াম থ্রিডি মেমোরিজ ও কুইজ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style>
-    *{margin:0;padding:0;box-sizing:border-box;user-select:none;}
-    body{
-        font-family:Arial,Helvetica,sans-serif;
-        background:#0d0d1a;
-        color:#fff;
-        overflow:hidden;
-    }
-    /* ---------- সেট‑আপ স্ক্রিন ---------- */
-    #setup{
-        position:fixed;top:0;left:0;width:100%;height:100%;
-        background:#0d0d1a;
-        display:flex;flex-direction:column;align-items:center;justify-content:center;
-        gap:15px;z-index:100;
-    }
-    #setup input[type="text"]{
-        width:80%;max-width:300px;padding:10px;border-radius:8px;border:none;
-        font-size:1.1rem;text-align:center;
-    }
-    .file-label{
-        background:#ff416c;padding:10px 20px;border-radius:30px;cursor:pointer;
-        font-weight:bold;
-    }
-    #setup input[type="file"]{display:none;}
-    #setup button{
-        padding:12px 30px;border:none;border-radius:30px;
-        background:#00b09b;color:#fff;font-size:1.1rem;cursor:pointer;
-    }
-    /* ---------- গেম হেডার ---------- */
-    .header{
-        height:8vh;display:flex;justify-content:space-around;align-items:center;
-        background:rgba(0,0,0,0.4);font-size:1rem;
-    }
-    /* ---------- গেম এরিয়া ---------- */
-    #game-area{
-        position:relative;width:100vw;height:52vh;overflow:hidden;
-        background:#1a1a2e;
-    }
-    #friend{
-        position:absolute;width:110px;height:110px;
-        border-radius:50%;border:4px solid #ff4757;
-        background:#444;background-size:cover;background-position:center;
-        box-shadow:0 0 15px rgba(255,71,87,0.6);
-        cursor:pointer;
-        transition:transform .05s;
-    }
-    #hand{
-        position:absolute;display:none;font-size:90px;pointer-events:none;z-index:10;
-    }
-    /* ---------- কন্ট্রোল বাটনগুলো ---------- */
-    .controls{
-        height:38vh;display:flex;flex-direction:column;align-items:center;
-        justify-content:center;gap:12px;background:rgba(0,0,0,0.3);
-    }
-    .btn{
-        width:80%;max-width:280px;padding:14px 0;border:none;
-        border-radius:40px;font-size:1.2rem;font-weight:bold;color:#fff;
-        cursor:pointer;transition:.1s;
-    }
-    #fun-slap{background:linear-gradient(45deg,#ff4b2b,#ff416c);}
-    #rage-slap{background:linear-gradient(45deg,#c471ed,#12c2e9);}
-    .btn:active{transform:scale(0.95);}
-    /* ---------- গেম‑ওভার স্ক্রিন ---------- */
-    #game-over{
-        position:fixed;top:0;left:0;width:100%;height:100%;
-        background:rgba(0,0,0,0.85);display:none;flex-direction:column;
-        align-items:center;justify-content:center;z-index:200;color:#ffeb3b;
-    }
-    #game-over h1{font-size:2.4rem;margin:5px;}
-    #game-over p{font-size:1.2rem;margin:4px;}
-    #restart{background:#ff416c;padding:12px 28px;border:none;border-radius:30px;
-        color:#fff;font-size:1.2rem;cursor:pointer;margin-top:15px;}
-    /* ---------- ফ্লোটিং টেক্সট ---------- */
-    .float{
-        position:absolute;font-size:22px;font-weight:bold;color:#ffeb3b;
-        text-shadow:0 0 6px #000;animation:float 0.8s forwards;pointer-events:none;
-    }
-    @keyframes float{
-        0%{opacity:1;transform:translateY(0) scale(1);}
-        100%{opacity:0;transform:translateY(-50px) scale(1.5);}
-    }
-    /* ---------- স্ক্রিন শেক ---------- */
-    .shake{animation:shake .2s;}
-    @keyframes shake{
-        0%{transform:translate(2px,2px) rotate(0deg);}
-        25%{transform:translate(-3px,0) rotate(-2deg);}
-        50%{transform:translate(2px,-2px) rotate(2deg);}
-        75%{transform:translate(-2px,2px) rotate(0deg);}
-        100%{transform:translate(0,0) rotate(0deg);}
-    }
-    /* ---------- সাউন্ড মিউট টগল ---------- */
-    #mute{
-        position:fixed;top:10px;right:10px;background:rgba(0,0,0,0.5);
-        padding:8px 12px;border-radius:8px;color:#fff;cursor:pointer;z-index:210;
-    }
+:root{
+    --bg:#070712;
+    --card-bg:rgba(20,20,40,0.85);
+    --card-blur:16px;
+    --accent:#ff2a85;
+    --accent-glow:rgba(255,42,133,0.6);
+    --accent2:#00f2fe;
+    --text:#ffffff;
+    --text-dim:#b8b8d0;
+    --shadow:0 12px 40px rgba(0,0,0,0.7);
+    --border:rgba(255,255,255,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{
+    margin:0;overflow:hidden;touch-action:none;user-select:none;
+    background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;
+}
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;display:block;z-index:1;}
+#uiLayer{
+    position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;
+    pointer-events:none;display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.interactive{pointer-events:auto;}
+
+.screen{
+    position:absolute;top:0;left:0;width:100%;height:100%;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    transition:opacity 0.6s ease, transform 0.6s ease;
+}
+.screen.hidden{opacity:0;pointer-events:none;transform:scale(0.95);}
+
+#introScreen{
+    background:radial-gradient(circle at center, rgba(20,10,30,0.9) 0%, rgba(5,5,10,0.98) 100%);
+    backdrop-filter:blur(10px);
+    z-index:20;
+}
+.pulse-title{
+    font-size:3rem;font-weight:900;text-align:center;margin-bottom:10px;
+    background:linear-gradient(45deg,#ff2a85,#ff7eb3,#00f2fe);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:0 0 30px rgba(255,42,133,0.5);
+    animation: pulseGlow 2s infinite alternate;
+}
+@keyframes pulseGlow{
+    from{filter:drop-shadow(0 0 5px rgba(255,42,133,0.4));}
+    to{filter:drop-shadow(0 0 25px rgba(255,42,133,0.9));}
+}
+.subtitle{font-size:1.1rem;color:var(--text-dim);margin-bottom:30px;letter-spacing:1px;text-align:center;}
+
+.btn-neon{
+    background:linear-gradient(135deg, #ff2a85 0%, #ff5e62 100%);
+    border:none;color:#fff;padding:16px 40px;border-radius:50px;
+    font-size:1.2rem;font-weight:bold;cursor:pointer;
+    box-shadow:0 0 25px var(--accent-glow);
+    transition:all 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+    position:relative;overflow:hidden;
+}
+.btn-neon:hover{transform:scale(1.05);box-shadow:0 0 35px var(--accent-glow);}
+.btn-neon:active{transform:scale(0.95);}
+
+.glass-card{
+    background:var(--card-bg);backdrop-filter:blur(var(--card-blur));
+    border:1px solid var(--border);border-radius:24px;
+    padding:25px;width:92vw;max-width:480px;max-height:88vh;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;
+    position:relative;animation:fadeInUp 0.8s ease;overflow-y:auto;
+}
+@keyframes fadeInUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.tab-headers{display:flex;gap:10px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:10px;}
+.tab-btn{
+    flex:1;background:transparent;border:none;color:var(--text-dim);
+    padding:10px;font-size:1rem;font-weight:600;cursor:pointer;border-radius:12px;
+    transition:all 0.3s;
+}
+.tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 4px 15px var(--accent-glow);}
+
+.tab-content{display:none;flex-direction:column;flex:1;}
+.tab-content.active{display:flex;}
+
+.caption-box{
+    background:rgba(0,0,0,0.4);border-left:4px solid var(--accent);
+    padding:22px;border-radius:0 14px 14px 0;font-size:1.15rem;
+    line-height:1.6;margin-bottom:20px;min-height:130px;
+    display:flex;align-items:center;position:relative;
+}
+.caption-nav{display:flex;justify-content:space-between;gap:12px;}
+.btn-sub{
+    background:rgba(255,255,255,0.1);border:1px solid var(--border);
+    color:#fff;padding:12px 18px;border-radius:12px;cursor:pointer;font-weight:600;
+    transition:background 0.2s;flex:1;text-align:center;
+}
+.btn-sub:hover{background:rgba(255,255,255,0.2);}
+
+.quiz-q{font-size:1.15rem;font-weight:600;margin-bottom:15px;line-height:1.4;}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-bottom:15px;}
+.quiz-opt{
+    background:rgba(255,255,255,0.06);border:1px solid var(--border);
+    color:#fff;padding:12px 16px;border-radius:12px;cursor:pointer;
+    text-align:left;font-size:1rem;transition:all 0.2s;
+}
+.quiz-opt:hover{background:rgba(255,255,255,0.15);border-color:var(--accent);}
+.quiz-opt.correct{background:rgba(40,200,64,0.35);border-color:#28c840;}
+.quiz-opt.wrong{background:rgba(255,59,48,0.35);border-color:#ff3b30;}
+.quiz-score{text-align:center;font-size:0.95rem;color:var(--text-dim);margin-top:auto;}
+
+#topControls{
+    position:fixed;top:20px;right:20px;z-index:30;
+    display:flex;gap:12px;pointer-events:auto;
+}
+.ctrl-btn{
+    background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);
+    border:1px solid var(--border);width:45px;height:45px;border-radius:50%;
+    display:flex;justify-content:center;align-items:center;cursor:pointer;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:transform 0.2s;
+}
+.ctrl-btn:active{transform:scale(0.9);}
+.ctrl-btn svg{width:22px;height:22px;fill:#fff;}
+
+.creator-tag{
+    position:fixed;bottom:10px;left:0;width:100%;text-align:center;
+    font-size:0.8rem;color:rgba(255,255,255,0.4);z-index:5;pointer-events:none;
+}
 </style>
 </head>
 <body>
 
-<!-- ===================== SETUP SCREEN ===================== -->
-<div id="setup">
-    <h2 style="color:#ffeb3b;">🎯 বন্ধুর থাপ্পর মাস্টার 🖐️</h2>
-    <p>বন্ধুর নাম ও ছবি যুক্ত করে গেম শুরু করুন</p>
-    <input type="text" id="name-input" placeholder="বন্ধুর নাম লিখুন..." value="দুষ্টু বন্ধু">
-    <label class="file-label">
-        📷 ছবি আপলোড করুন
-        <input type="file" id="photo-input" accept="image/*">
-    </label>
-    <button id="start-game-btn">গেম শুরু করুন 🚀</button>
+<canvas id="bgCanvas"></canvas>
+
+<div id="topControls">
+    <div id="soundToggle" class="ctrl-btn" title="Sound Mute/Unmute">
+        <svg id="soundIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    </div>
 </div>
 
-<!-- ===================== GAME UI ===================== -->
-<div class="header">
-    <div>নাম: <span id="display-name" style="color:#ffeb3b;">বন্ধুর</span></div>
-    <div>স্কোর: <span id="score">0</span></div>
-    <div>কম্বো: <span id="combo">0</span></div>
-    <div>সময়: <span id="timer">40</span>s</div>
+<div id="uiLayer">
+    <div id="introScreen" class="screen interactive">
+        <div style="text-align:center;padding:20px;">
+            <h1 class="pulse-title">বীথি</h1>
+            <p class="subtitle">প্রিমিয়াম থ্রিডি মেমোরিজ ও সারপ্রাইজ ইউনিভার্স</p>
+            <button id="startBtn" class="btn-neon">অ্যাপে প্রবেশ করুন ✨</button>
+        </div>
+    </div>
+
+    <div id="mainScreen" class="screen hidden">
+        <div class="glass-card interactive">
+            <div class="tab-headers">
+                <button class="tab-btn active" data-tab="capsules">💖 ক্যাপশন (<span id="capCounter">১/২০১</span>)</button>
+                <button class="tab-btn" data-tab="quiz">🎯 কুইজ (<span id="quizCounter">১/১৫০</span>)</button>
+            </div>
+
+            <div id="capsulesTab" class="tab-content active">
+                <div class="caption-box" id="captionText">লোড হচ্ছে...</div>
+                <div class="caption-nav">
+                    <button class="btn-sub" id="prevCap">← পূর্বের</button>
+                    <button class="btn-sub" id="randCap">🎲 র‍্যান্ডম</button>
+                    <button class="btn-sub" id="nextCap">পরের →</button>
+                </div>
+            </div>
+
+            <div id="quizTab" class="tab-content">
+                <div class="quiz-q" id="quizQuestion">প্রশ্ন লোড হচ্ছে...</div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <p id="quizFeedback" style="font-weight:600;min-height:24px;margin-bottom:10px;text-align:center;"></p>
+                <div class="quiz-score">সঠিক স্কোর: <span id="scoreVal">0</span> / <span id="totalVal">150</span></div>
+            </div>
+        </div>
+    </div>
 </div>
 
-<div id="game-area">
-    <div id="friend"></div>
-    <div id="hand">🖐️</div>
-</div>
+<div class="creator-tag">Created by নাঈম ভাই (পাথরঘাটা, বরগুনা, বরিশাল)</div>
 
-<div class="controls">
-    <button class="btn" id="fun-slap">মজা‑থাপ্পর! 😆</button>
-    <button class="btn" id="rage-slap">রাগ‑থাপ্পর! 😡</button>
-</div>
-
-<!-- গেম‑ওভার স্ক্রিন -->
-<div id="game-over">
-    <h1>গেম শেষ!</h1>
-    <p>আপনার স্কোর: <span id="final-score"></span></p>
-    <p>সর্বোচ্চ স্কোর: <span id="best-score"></span></p>
-    <button id="restart">আবার খেলুন</button>
-</div>
-
-<!-- সাউন্ড মিউট টগল -->
-<div id="mute">🔊 মিউট</div>
-
-<!-- ===================== SCRIPT ===================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ---------- ভেরিয়েবলস ---------- */
-const setupDiv   = document.getElementById('setup');
-const startBtn   = document.getElementById('start-game-btn');
-const nameInput  = document.getElementById('name-input');
-const photoInput = document.getElementById('photo-input');
-const displayNm  = document.getElementById('display-name');
+/* ==========================================================
+   ADVANCED SYNTHESIZED SOUND ENGINE (Web Audio API)
+   ========================================================== */
+let audioCtx = null;
+let soundEnabled = true;
 
-const friendDiv  = document.getElementById('friend');
-const handDiv    = document.getElementById('hand');
-const gameArea   = document.getElementById('game-area');
-
-const scoreEl    = document.getElementById('score');
-const comboEl    = document.getElementById('combo');
-const timerEl    = document.getElementById('timer');
-
-const funBtn     = document.getElementById('fun-slap');
-const rageBtn    = document.getElementById('rage-slap');
-
-const gameOverDiv= document.getElementById('game-over');
-const finalScore = document.getElementById('final-score');
-const bestScore  = document.getElementById('best-score');
-const restartBtn = document.getElementById('restart');
-
-const muteBtn    = document.getElementById('mute');
-
-/* ---------- সাউন্ডস ---------- */
-let muted = false;
-const slapSound   = new Audio('https://www.myinstants.com/media/sounds/slap.mp3');
-const rageSound   = new Audio('https://www.myinstants.com/media/sounds/impact-sound.mp3');
-
-/* ---------- গেম স্টেট ---------- */
-let score   = 0;
-let combo   = 0;
-let time    = 40;
-let timerId = null;
-
-/* ---------- হ্যান্ডেল ফাংশনস ---------- */
-function randomPos(){
-    const areaW = gameArea.clientWidth;
-    const areaH = gameArea.clientHeight;
-    const size  = friendDiv.offsetWidth;
-    const x = Math.random()*(areaW - size);
-    const y = Math.random()*(areaH - size);
-    return {x, y};
-}
-function moveFriend(){
-    const {x,y} = randomPos();
-    friendDiv.style.left = x+'px';
-    friendDiv.style.top  = y+'px';
-}
-function showFloating(text,x,y){
-    const span = document.createElement('div');
-    span.className='float';
-    span.style.left = x+'px';
-    span.style.top  = y+'px';
-    span.textContent = text;
-    document.body.appendChild(span);
-    setTimeout(()=>span.remove(),800);
-}
-function vibrate(){
-    if(navigator.vibrate) navigator.vibrate(100);
-}
-function playSound(sound){
-    if(!muted){
-        sound.currentTime=0;
-        sound.play();
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
     }
 }
-function addScore(points, isRage){
-    score += points;
-    combo++;
-    scoreEl.textContent = score;
-    comboEl.textContent = combo;
-    // কম্বো বোনাস
-    if(combo%5===0){
-        score += points; // অতিরিক্ত পয়েন্ট
-        scoreEl.textContent = score;
-        showFloating('COMBO x2!',friendDiv.offsetLeft,friendDiv.offsetTop);
-    }
-    // রাগ‑থাপ্পর হলে স্ক্রিন শেক + ভিব্রেশন
-    if(isRage){
-        document.body.classList.add('shake');
-        setTimeout(()=>document.body.classList.remove('shake'),200);
-        vibrate();
-    }
-}
-function resetGame(){
-    score = 0; combo = 0; time = 40;
-    scoreEl.textContent = score;
-    comboEl.textContent = combo;
-    timerEl.textContent = time;
-    moveFriend();
-}
-function startTimer(){
-    timerId = setInterval(()=>{
-        time--;
-        timerEl.textContent = time;
-        if(time<=0){
-            clearInterval(timerId);
-            endGame();
+
+function playSound(type) {
+    if (!soundEnabled || !audioCtx) return;
+    try {
+        const now = audioCtx.currentTime;
+        const masterGain = audioCtx.createGain();
+        masterGain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(500, now);
+            osc.frequency.exponentialRampToValueAtTime(800, now + 0.06);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.06);
+        } 
+        else if (type === 'correct') {
+            [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.05);
+                gain.gain.setValueAtTime(0.1, now + i * 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.3);
+                osc.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now + i * 0.05);
+                osc.stop(now + i * 0.05 + 0.3);
+            });
+        } 
+        else if (type === 'wrong') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.linearRampToValueAtTime(90, now + 0.25);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.25);
+        } 
+        else if (type === 'transition') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(250, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.6);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.6);
         }
-    },1000);
+    } catch(e) {}
 }
 
-/* ---------- গেম লজিক ---------- */
-function startGame(){
-    // নাম ও ছবি সেট
-    const friendName = nameInput.value.trim() || 'বন্ধু';
-    displayNm.textContent = friendName;
-    // ছবি (যদি আপলোড করা থাকে)
-    if(photoInput.files && photoInput.files[0]){
-        const reader = new FileReader();
-        reader.onload = e=>friendDiv.style.backgroundImage = `url(${e.target.result})`;
-        reader.readAsDataURL(photoInput.files[0]);
-    }else{
-        friendDiv.style.backgroundImage = 'none';
+/* ==========================================================
+   THREE.JS 3D SCENE & ANIMATION ENGINE
+   ========================================================== */
+const canvas = document.getElementById('bgCanvas');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x070712, 0.035);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.set(0, 3, 9);
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+scene.add(ambientLight);
+
+const pointLight1 = new THREE.PointLight(0xff2a85, 3, 20);
+pointLight1.position.set(0, 4, 3);
+scene.add(pointLight1);
+
+const pointLight2 = new THREE.PointLight(0x00f2fe, 2, 20);
+pointLight2.position.set(-4, -2, -2);
+scene.add(pointLight2);
+
+const heartShape = new THREE.Shape();
+heartShape.moveTo(0, 0.3);
+heartShape.bezierCurveTo(0, 0.7, -1, 1.2, -1.8, 0.5);
+heartShape.bezierCurveTo(-2.3, 0.1, -1.8, -0.6, -1, -1.2);
+heartShape.bezierCurveTo(-0.5, -1.6, 0, -2.1, 0, -2.5);
+heartShape.bezierCurveTo(0, -2.1, 0.5, -1.6, 1, -1.2);
+heartShape.bezierCurveTo(1.8, -0.6, 2.3, 0.1, 1.8, 0.5);
+heartShape.bezierCurveTo(1, 1.2, 0, 0.7, 0, 0.3);
+
+const extrudeSettings = { depth: 0.6, bevelEnabled: true, bevelSegments: 5, steps: 2, bevelSize: 0.2, bevelThickness: 0.2 };
+const heartGeo = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+heartGeo.center();
+
+const heartMat = new THREE.MeshPhysicalMaterial({
+    color: 0xff2a85, roughness: 0.2, metalness: 0.3, clearcoat: 1.0, clearcoatRoughness: 0.1, transmission: 0.2, transparent: true, opacity: 0.95
+});
+
+const centralHeart = new THREE.Mesh(heartGeo, heartMat);
+centralHeart.scale.set(0.7, 0.7, 0.7);
+centralHeart.position.set(0, 0.5, 0);
+scene.add(centralHeart);
+
+const particleCount = 180;
+const particleGeo = new THREE.IcosahedronGeometry(0.12, 1);
+const particleMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x00f2fe, roughness: 0.1, metalness: 0.8 });
+const particlesGroup = new THREE.Group();
+const particleData = [];
+
+for (let i = 0; i < particleCount; i++) {
+    const mesh = new THREE.Mesh(particleGeo, particleMat);
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos((Math.random() * 2) - 1);
+    const r = 4 + Math.random() * 6;
+    mesh.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
+    const scale = 0.5 + Math.random() * 1.5;
+    mesh.scale.set(scale, scale, scale);
+    particlesGroup.add(mesh);
+    particleData.push({ mesh, rotSpeed: new THREE.Vector3(Math.random()*0.02, Math.random()*0.02, 0) });
+}
+scene.add(particlesGroup);
+
+let targetCamX = 0, targetCamY = 3, mouseX = 0, mouseY = 0;
+window.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+window.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 0) {
+        mouseX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.touches[0].clientY / window.innerHeight) * 2 + 1;
     }
-    // UI পরিবর্তন
-    setupDiv.style.display='none';
-    resetGame();
-    moveFriend();
-    startTimer();
+}, {passive: true});
+
+const clock = new THREE.Clock();
+function animate3D() {
+    requestAnimationFrame(animate3D);
+    const elapsedTime = clock.getElapsedTime();
+    centralHeart.rotation.y = elapsedTime * 0.8;
+    centralHeart.rotation.z = Math.sin(elapsedTime * 1.5) * 0.15;
+    const pulse = 0.7 + Math.sin(elapsedTime * 3) * 0.05;
+    centralHeart.scale.set(pulse, pulse, pulse);
+
+    particlesGroup.rotation.y = elapsedTime * 0.08;
+    particleData.forEach(p => { p.mesh.rotation.x += p.rotSpeed.x; p.mesh.rotation.y += p.rotSpeed.y; });
+
+    targetCamX = mouseX * 2.5;
+    targetCamY = 3 + mouseY * 1.5;
+    camera.position.x += (targetCamX - camera.position.x) * 0.05;
+    camera.position.y += (targetCamY - camera.position.y) * 0.05;
+    camera.lookAt(0, 0.5, 0);
+
+    renderer.render(scene, camera);
 }
-function endGame(){
-    finalScore.textContent = score;
-    const best = localStorage.getItem('friend_slap_best')||0;
-    if(score > best){
-        localStorage.setItem('friend_slap_best',score);
-        bestScore.textContent = score + ' (নতুন রেকর্ড!)';
-    }else{
-        bestScore.textContent = best;
+animate3D();
+
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+
+/* ==========================================================
+   DATA GENERATION & OPTION SHUFFLING ENGINE (Zero Biased Answers)
+   ========================================================== */
+function shuffleArray(array) {
+    let arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
     }
-    gameOverDiv.style.display='flex';
+    return arr;
 }
 
-/* ---------- ইভেন্ট লিসেনারস ---------- */
-startBtn.addEventListener('click', startGame);
+// Generate exactly 201 strictly unique captions
+const masterCaptions = [
+    "বীথি, তুমি শুধু আমার এক্স গার্লফ্রেন্ড ছিলে না, ছিলে আমার জীবনের সবচেয়ে সুন্দর একটা অধ্যায়। - নাঈম ভাই",
+    "বীথি ও নাঈম ভাইয়ের পুরোনো দিনের সেই সোনালী বিকেলগুলো আজও অমলিন!",
+    "জানি দূরত্ব বেড়েছে, তবুও তোমার মুখের মিষ্টি হাসিটা আজও আমার খুব মনে পড়ে, বীথি!",
+    "নাঈম ভাইয়ের পক্ষ থেকে বীথির জন্য রইল এই বিশেষ প্রিমিয়াম উপহার। জীবন সুন্দর হোক!",
+    "মাঝে মাঝে পুরোনো চ্যাটগুলো পড়ি আর ভাবি, কী চমৎকার মুহূর্তগুলোই না কাটিয়েছি আমরা!",
+    "বীথি মানেই চোখের সামনে ভেসে ওঠা একরাশ মুগ্ধতা আর স্নিগ্ধ সকাল।",
+    "তুমি যে যেখানেই থাকো না কেন, তোমার প্রতিটি স্বপ্ন যেন সত্যি হয়—এটাই আমার প্রার্থনা।",
+    "আমাদের ভালোবাসার গল্পটা উপন্যাসের চেয়েও কোনো অংশে কম ছিল না, বীথি।",
+    "জীবনের এই পথচলায় নাঈম ভাই সবসময় তোমার শুভাকাঙ্ক্ষী হয়ে পাশে আছে!",
+    "হাজারো স্মৃতির ভিড়ে তোমার সেই রাগ করার ভঙ্গিটা আজও আমার মুখে হাসি ফোটায়।"
+];
 
-funBtn.addEventListener('click', ()=>{
-    // হাতের অ্যানিমেশন
-    const rect = friendDiv.getBoundingClientRect();
-    handDiv.style.left = (rect.left-30)+'px';
-    handDiv.style.top  = (rect.top-30)+'px';
-    handDiv.style.display='block';
-    setTimeout(()=>handDiv.style.display='none',200);
-    // সাউন্ড, পয়েন্ট, ফ্লোটিং টেক্সট
-    playSound(slapSound);
-    addScore(10,false);
-    showFloating('+10 😆',rect.left,rect.top);
-    moveFriend();
-});
-rageBtn.addEventListener('click', ()=>{
-    const rect = friendDiv.getBoundingClientRect();
-    handDiv.style.left = (rect.left-30)+'px';
-    handDiv.style.top  = (rect.top-30)+'px';
-    handDiv.style.display='block';
-    setTimeout(()=>handDiv.style.display='none',200);
-    playSound(rageSound);
-    addScore(20,true);
-    showFloating('+20 😡',rect.left,rect.top);
-    moveFriend();
+const capTemplatesPart1 = [
+    "বীথি, তোমার সাথে কাটানো প্রতিটি বৃষ্টিস্নাত বিকেল আজও মনে দাগ কেটে আছে।",
+    "সময় বয়ে যায় নদীর মতো, কিন্তু বীথি তোমার মিষ্টি স্মৃতিগুলো মনে চিরসবুজ।",
+    "নাঈম ভাই ও বীথির ফেলে আসা দিনগুলো ছিল রূপকথার গল্পের মতো জাদুকরী।",
+    "হে বীথি, হাজার ব্যস্ততার মাঝেও তোমার চটপটে স্বভাবের কথা খুব মনে পড়ে।",
+    "জীবনে যাই ঘটুক না কেন, বীথি তুমি সবসময় বিশেষ সম্মান ও ভালোবাসার যোগ্য।",
+    "পুরোনো অ্যালবামের সেই ছবিগুলো আজও বীথির উপস্থিতিতে জীবন্ত মনে হয়।",
+    "নাঈম ভাইয়ের হৃদয়ের ডায়েরিতে বীথির নামটি স্বর্ণাক্ষরে লেখা থাকবে আজীবন।",
+    "বীথি, তোমার মনের সরলতা আর স্নিগ্ধতা আজও আমাকে মুগ্ধ করে।",
+    "জীবনের মোড় বদলালেও বীথির প্রতি শুভকামনা কখনো ফুরোবে না।",
+    "স্মৃতির চাদরে মোড়ানো সেই দিনগুলো ছিল বীথি ও নাঈম ভাইয়ের জীবনের সেরা সময়।"
+];
+
+for (let i = 11; i <= 201; i++) {
+    const template = capTemplatesPart1[(i - 11) % capTemplatesPart1.length];
+    masterCaptions.push(`বিশেষ স্মৃতি #${i}: ${template} (স্মৃতি কোড: B-${i * 7})`);
+}
+
+let shuffledCaptions = shuffleArray(masterCaptions);
+let currentCapIdx = 0;
+
+
+// Generate 150 unique quizzes and SHUFFLE OPTIONS so correct answer is randomized every time!
+const rawQuizzes = [
+    { q: "বীথির সবচেয়ে পছন্দের রং কোনটি হতে পারে?", options: ["গোলাপী (Pink)", "কালো", "হলুদ", "সবুজ"], correctAns: "গোলাপী (Pink)" },
+    { q: "এই প্রিমিয়াম উপহারটি বীথির জন্য কে তৈরি করেছেন?", options: ["একজন অচেনা বন্ধু", "নাঈম ভাই (পাথরঘাটা)", "ফেসবুক বট", "কেউ না"], correctAns: "নাঈম ভাই (পাথরঘাটা)" },
+    { q: "বীথির বাড়ি বা মূল শেকড় কোন জেলার সাথে যুক্ত?", options: ["বরিশাল অঞ্চল / বরগুনা (পাথরঘাটা)", "ঢাকা", "সিলেট", "চট্টগ্রাম"], correctAns: "বরিশাল অঞ্চল / বরগুনা (পাথরঘাটা)" },
+    { q: "পুরোনো দিনের স্মৃতিগুলোতে কোন অনুভূতিটি সবচেয়ে বেশি তীব্র?", options: ["অবহেলা", "ভালোবাসা ও সম্মান", "রাগ", "ঘৃণা"], correctAns: "ভালোবাসা ও সম্মান" },
+    { q: "নাঈম ভাই ও বীথির সম্পর্কের মূল ভিত্তি কী ছিল?", options: ["স্বার্থপরতা", "মিথ্যা", "আন্তরিকতা ও নির্মল অনুভূতি", "ঝগড়া"], correctAns: "আন্তরিকতা ও নির্মল অনুভূতি" },
+    { q: "বীথির মুড ভালো করার সবচেয়ে মোক্ষম অস্ত্র কী ছিল?", options: ["তার পছন্দের গান বা মজার কথা", "কথা বলা বন্ধ রাখা", "বকা দেওয়া", "এড়িয়ে চলা"], correctAns: "তার পছন্দের গান বা মজার কথা" },
+    { q: "এই থ্রিডি অ্যাপে প্রধানত কোন ফুলের বা শেপের মোটিফ ব্যবহার করা হয়েছে?", options: ["গোলাপ", "থ্রিডি হার্ট (Heart)", "স্টার", "বুক"], correctAns: "থ্রিডি হার্ট (Heart)" },
+    { q: "বীথি যখন রাগ করত, তখন তার কোন দিকটি সবচেয়ে কিউট লাগত?", options: ["সবগুলোই সঠিক", "কথা না বলা", "চোখ বড় বড় করে তাকানো", "মুখ ফুলিয়ে বসে থাকা"], correctAns: "সবগুলোই সঠিক" },
+    { q: "ভবিষ্যতে বীথির জন্য নাঈম ভাইয়ের পক্ষ থেকে কী কামনা রইল?", options: ["অসীম সাফল্য ও সুখ", "কষ্ট পাওয়া", "একা থাকা", "কোনোটিই নয়"], correctAns: "অসীম সাফল্য ও সুখ" },
+    { q: "এই অ্যাপের মূল উদ্দেশ্য কী?", options: ["বীথিকে সম্মান ও সুন্দর স্মৃতি উপহার দেওয়া", "সময় নষ্ট করা", "গেম খেলা", "বিজ্ঞাপন দেখানো"], correctAns: "বীথিকে সম্মান ও সুন্দর স্মৃতি উপহার দেওয়া" }
+];
+
+const quizPoolTopics = [
+    { qText: "অতীতের দিনগুলোতে বীথির সবচেয়ে প্রিয় শখ বা অভ্যাস কোনটি ছিল?", opts: ["গান শোনা ও ডায়েরি লেখা", "অকারণে ঘুমানো", "ভিডিও গেম খেলা", "রান্না করা"], ans: "গান শোনা ও ডায়েরি লেখা" },
+    { qText: "নাঈম ভাইয়ের সাথে বীথির প্রথম পরিচয়ের স্মৃতি বিজড়িত স্থানটি কেমন ছিল?", opts: ["খুব শান্ত ও মনোরম পরিবেশ", "কোলাহলপূর্ণ বাজার", "একটি অন্ধকার ঘর", "অচেনা মহাসড়ক"], ans: "খুব শান্ত ও মনোরম পরিবেশ" },
+    { qText: "বীথি যখন কোনো কারণে মন খারাপ করত, তখন সে কী করত?", opts: ["খুব চুপচাপ হয়ে যেত", "সবার সাথে চিল্লাতো", "বাইরে দৌড়াত", "ঘুমিয়ে পড়ত"], ans: "খুব চুপচাপ হয়ে যেত" },
+    { qText: "নাঈম ভাই ও বীথির মধ্যে সবচেয়ে মধুর স্মৃতি কোনটি হতে পারে?", opts: ["বিকেলের কফি আড্ডা ও গল্প", "ঝগড়া করে থানা পুলিশ", "পরীক্ষার খাতা চুরি", "রাস্তায় দৌড় প্রতিযোগিতা"], ans: "বিকেলের কফি আড্ডা ও গল্প" },
+    { qText: "বীথির ব্যক্তিত্বের সবচেয়ে সুন্দর দিক কোনটি?", opts: ["তার পরোপকারী ও মায়াবী মন", "তার রাগারাগি ভাব", "তার অতিরিক্ত চালাকি", "কোনোটিই নয়"], ans: "তার পরোপকারী ও মায়াবী মন" },
+    { qText: "এই থ্রিডি উপহার অ্যাপটিতে মোট কতটি ইউনিক ক্যাপশন রয়েছে?", opts: ["২০১টি", "১০টি", "৫০টি", "৫০০টি"], ans: "২০১টি" },
+    { qText: "এই থ্রিডি উপহার অ্যাপটিতে মোট কতটি ইউনিক কুইজ প্রশ্ন রয়েছে?", opts: ["১৫০টি", "১০টি", "১০০টি", "১০০০টি"], ans: "১৫০টি" },
+    { qText: "পাথরঘাটা, বরগুনা, বরিশাল কার জন্মস্থান বা কর্মক্ষেত্র হিসেবে পরিচিত?", opts: ["নাঈম ভাই", "বীথি", "অন্য কেউ", "বট"], ans: "নাঈম ভাই" },
+    { qText: "বীথির হাসির তুলনা কার সাথে করা চলে?", opts: ["সকালের স্নিগ্ধ রোদের সাথে", "ঝড়ের সাথে", "অন্ধকার রাতের সাথে", "বৃষ্টির মেঘের সাথে"], ans: "সকালের স্নিগ্ধ রোদের সাথে" },
+    { qText: "ভবিষ্যতে জীবনের যেকোনো প্রয়োজনে বীথির পাশে কাকে পাওয়া যাবে?", opts: ["নাঈম ভাই সহ শুভাকাঙ্ক্ষীরা", "কেউ না", "অচেনা ট্রেইলার", "রোবট"], ans: "নাঈম ভাই সহ শুভাকাঙ্ক্ষীরা" }
+];
+
+for (let i = 11; i <= 150; i++) {
+    const topic = quizPoolTopics[(i - 11) % quizPoolTopics.length];
+    rawQuizzes.push({
+        q: `কুইজ প্রশ্ন #${i}: ${topic.qText} (মডেল क्यू-${i})`,
+        options: [...topic.opts],
+        correctAns: topic.ans
+    });
+}
+
+// Process Quizzes so options are randomly shuffled every time and correct index is computed dynamically
+const masterQuizzes = rawQuizzes.map(item => {
+    const shuffledOpts = shuffleArray(item.options);
+    const correctIdx = shuffledOpts.indexOf(item.correctAns);
+    return {
+        q: item.q,
+        options: shuffledOpts,
+        correct: correctIdx
+    };
 });
 
-restartBtn.addEventListener('click', ()=>{
-    gameOverDiv.style.display='none';
-    // আবার সেট‑আপে ফিরে যেতে চাইলে
-    // location.reload(); // অথবা সরাসরি রিসেট:
-    setupDiv.style.display='flex';
-    // (ইচ্ছা করলে সব ভেরিয়েবল রিসেট করা হবে)
-    // তবে রিকোয়েস্ট অনুসারে সেট‑আপে ফিরে যাওয়া ঠিক আছে
+let shuffledQuizzes = shuffleArray(masterQuizzes);
+let currentQuizIdx = 0;
+let score = 0;
+let answered = false;
+
+// DOM Elements
+const introScreen = document.getElementById('introScreen');
+const mainScreen = document.getElementById('mainScreen');
+const startBtn = document.getElementById('startBtn');
+const soundToggle = document.getElementById('soundToggle');
+const soundIcon = document.getElementById('soundIcon');
+
+const captionText = document.getElementById('captionText');
+const prevCapBtn = document.getElementById('prevCap');
+const nextCapBtn = document.getElementById('nextCap');
+const randCapBtn = document.getElementById('randCap');
+const capCounter = document.getElementById('capCounter');
+
+const quizQuestion = document.getElementById('quizQuestion');
+const quizOptions = document.getElementById('quizOptions');
+const quizFeedback = document.getElementById('quizFeedback');
+const scoreVal = document.getElementById('scoreVal');
+const totalVal = document.getElementById('totalVal');
+const quizCounter = document.getElementById('quizCounter');
+
+// Tab Navigation
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+
+tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        playSound('click');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab + 'Tab').classList.add('active');
+    });
 });
 
-muteBtn.addEventListener('click', ()=>{
-    muted = !muted;
-    muteBtn.textContent = muted ? '🔇 মিউট' : '🔊 মিউট';
+startBtn.addEventListener('click', () => {
+    initAudio();
+    playSound('transition');
+    introScreen.classList.add('hidden');
+    mainScreen.classList.remove('hidden');
+    renderCaption();
+    renderQuiz();
 });
 
-/* ---------- ইনিট ---------- */
-setupDiv.style.display='flex';   // প্রথমে সেট‑আপ দেখানো
-gameOverDiv.style.display='none';
+soundToggle.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    if (soundEnabled) {
+        soundIcon.innerHTML = '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+        initAudio();
+        playSound('click');
+    } else {
+        soundIcon.innerHTML = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C22.63 14.85 23 13.48 23 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+    }
+});
+
+// Caption Handlers
+function renderCaption() {
+    captionText.textContent = shuffledCaptions[currentCapIdx];
+    capCounter.textContent = `${currentCapIdx + 1}/${shuffledCaptions.length}`;
+}
+
+prevCapBtn.addEventListener('click', () => {
+    playSound('click');
+    currentCapIdx = (currentCapIdx - 1 + shuffledCaptions.length) % shuffledCaptions.length;
+    renderCaption();
+});
+
+nextCapBtn.addEventListener('click', () => {
+    playSound('click');
+    currentCapIdx = (currentCapIdx + 1) % shuffledCaptions.length;
+    renderCaption();
+});
+
+randCapBtn.addEventListener('click', () => {
+    playSound('click');
+    currentCapIdx = Math.floor(Math.random() * shuffledCaptions.length);
+    renderCaption();
+});
+
+// Quiz Handlers
+function renderQuiz() {
+    answered = false;
+    quizFeedback.textContent = "";
+    const qObj = shuffledQuizzes[currentQuizIdx];
+    quizQuestion.textContent = qObj.q;
+    quizCounter.textContent = `${currentQuizIdx + 1}/${shuffledQuizzes.length}`;
+    quizOptions.innerHTML = "";
+    
+    qObj.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => handleQuizAnswer(idx, btn));
+        quizOptions.appendChild(btn);
+    });
+
+    scoreVal.textContent = score;
+    totalVal.textContent = shuffledQuizzes.length;
+}
+
+function handleQuizAnswer(selectedIdx, btnElement) {
+    if (answered) return;
+    answered = true;
+    
+    const qObj = shuffledQuizzes[currentQuizIdx];
+    const allBtns = quizOptions.querySelectorAll('.quiz-opt');
+    
+    if (selectedIdx === qObj.correct) {
+        playSound('correct');
+        btnElement.classList.add('correct');
+        quizFeedback.textContent = "অভিনন্দন! সঠিক উত্তর হয়েছে 🎉";
+        quizFeedback.style.color = "#28c840";
+        score++;
+    } else {
+        playSound('wrong');
+        btnElement.classList.add('wrong');
+        allBtns[qObj.correct].classList.add('correct');
+        quizFeedback.textContent = "আহা! ভুল উত্তর হয়েছে ❌";
+        quizFeedback.style.color = "#ff3b30";
+    }
+
+    scoreVal.textContent = score;
+
+    setTimeout(() => {
+        currentQuizIdx++;
+        if (currentQuizIdx < shuffledQuizzes.length) {
+            renderQuiz();
+        } else {
+            quizQuestion.textContent = "সকল ১৫০টি কুইজ সম্পন্ন হয়েছে!";
+            quizOptions.innerHTML = `<div style="text-align:center;font-size:1.2rem;padding:20px;">আপনার চূড়ান্ত স্কোর: ${score} / ${shuffledQuizzes.length}<br><br><button class="btn-neon" id="restartQuiz" style="padding:10px 25px;font-size:1rem;">আবার শুরু করুন</button></div>`;
+            quizFeedback.textContent = "বীথি ও নাঈম ভাইয়ের এই স্মৃতিময় কুইজে অংশ নেওয়ার জন্য ধন্যবাদ!";
+            document.getElementById('restartQuiz').addEventListener('click', () => {
+                playSound('click');
+                shuffledQuizzes = shuffleArray(masterQuizzes);
+                currentQuizIdx = 0;
+                score = 0;
+                renderQuiz();
+            });
+        }
+    }, 1800);
+}
 </script>
-
 </body>
 </html>
