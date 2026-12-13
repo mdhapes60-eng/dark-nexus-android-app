@@ -272,7 +272,9 @@ function scanScreenVision(){
    const line=document.createElement('div');line.style.cssText='padding:6px;margin:4px 0;border:1px solid var(--border);border-radius:8px;';
    const label=(item.text||item.description||item.className||'উপাদান').slice(0,100);
    const span=document.createElement('span');span.textContent=label+(item.clickable?'  • ট্যাপযোগ্য':'');line.appendChild(span);
-   if(item.clickable){const btn=document.createElement('button');btn.className='btn sec';btn.style.marginLeft='6px';btn.textContent='ট্যাপ';btn.onclick=()=>{const ok=AndroidBridge.clickScreenTarget(item.index);out.textContent=ok?'নির্বাচিত বোতামে ট্যাপ করা হয়েছে।':'বোতামটি আর সক্রিয় নেই বা ট্যাপ করা যায়নি।';};line.appendChild(btn);}
+   if(item.clickable){const btn=document.createElement('button');btn.className='btn sec';btn.style.marginLeft='6px';btn.textContent='ট্যাপ';btn.onclick=()=>{if(!confirm('এই দৃশ্যমান বোতামটি ট্যাপ করবেন? '+label))return;const ok=AndroidBridge.clickScreenTarget(item.index);out.textContent=ok?'নির্বাচিত বোতামে ট্যাপ করা হয়েছে।':'বোতামটি আর সক্রিয় নেই বা ট্যাপ করা যায়নি।';};line.appendChild(btn);}
+   if(item.scrollable){['উপরে','নিচে'].forEach((v,i)=>{const b=document.createElement('button');b.className='btn sec';b.style.marginLeft='5px';b.textContent=v;b.onclick=()=>{const ok=AndroidBridge.scrollScreenTarget(item.index,i===1);out.textContent=ok?'স্ক্রল করা হয়েছে।':'এই অংশ স্ক্রল করা যায়নি।';};line.appendChild(b);});}
+   if(item.editable){const inp=document.createElement('input');inp.placeholder='এই ফিল্ডে লেখা দিন';inp.style.width='130px';const b=document.createElement('button');b.className='btn sec';b.textContent='লিখুন';b.onclick=()=>{if(!confirm('নির্বাচিত ফিল্ডে লেখা বসাবেন?'))return;const ok=AndroidBridge.setScreenText(item.index,inp.value);out.textContent=ok?'লেখা বসানো হয়েছে।':'ফিল্ডে লেখা বসানো যায়নি।';};line.append(inp,b);}
    out.appendChild(line);
   });
  }catch(e){out.textContent='স্ক্রিন স্ক্যান করা যায়নি। অ্যাক্সেসিবিলিটি চালু আছে কি না দেখো।';}
