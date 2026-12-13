@@ -2,6 +2,9 @@ package com.aistudio.darknexusnayem;
 
 import android.accessibilityservice.AccessibilityService;
 import android.os.Build;
+import android.os.Bundle;
+import android.graphics.Path;
+import android.accessibilityservice.GestureDescription;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.json.JSONArray;
@@ -67,6 +70,11 @@ public class AssistantAccessibilityService extends AccessibilityService {
         }
     }
 
+    public synchronized boolean setTextTarget(int targetIndex,String value){if(targetIndex<0||targetIndex>=100)return false;AccessibilityNodeInfo root=getRootInActiveWindow();if(root==null)return false;try{AccessibilityNodeInfo target=findNode(root,new int[]{0},targetIndex,0);if(target==null)return false;try{if(!target.isEditable()||!target.isEnabled())return false;Bundle args=new Bundle();args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,value==null?"":value);return target.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,args);}finally{target.recycle();}}finally{root.recycle();}}
+    public synchronized boolean scrollTarget(int targetIndex,boolean forward){if(targetIndex<0||targetIndex>=100)return false;AccessibilityNodeInfo root=getRootInActiveWindow();if(root==null)return false;try{AccessibilityNodeInfo target=findNode(root,new int[]{0},targetIndex,0);if(target==null)return false;try{return target.isScrollable()&&target.performAction(forward?AccessibilityNodeInfo.ACTION_SCROLL_FORWARD:AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD);}finally{target.recycle();}}finally{root.recycle();}}
+    private AccessibilityNodeInfo findNode(AccessibilityNodeInfo node,int[] index,int wanted,int depth){if(node==null||depth>18||index[0]>=100)return null;boolean hasContent=(node.getText()!=null&&node.getText().length()>0)||(node.getContentDescription()!=null&&node.getContentDescription().length()>0);if((node.isClickable()&&node.isEnabled())||hasContent){int current=index[0]++;if(current==wanted)return AccessibilityNodeInfo.obtain(node);}for(int i=0;i<node.getChildCount()&&index[0]<100;i++){AccessibilityNodeInfo child=node.getChild(i);if(child!=null){AccessibilityNodeInfo found=findNode(child,index,wanted,depth+1);child.recycle();if(found!=null)return found;}}return null;}
+    public boolean tapAt(float x,float y){if(x<0||y<0)return false;Path path=new Path();path.moveTo(x,y);GestureDescription g=new GestureDescription.Builder().addStroke(new GestureDescription.StrokeDescription(path,0,90)).build();return dispatchGesture(g,null,null);}
+    public boolean swipe(float x1,float y1,float x2,float y2,long duration){if(x1<0||y1<0||x2<0||y2<0)return false;Path path=new Path();path.moveTo(x1,y1);path.lineTo(x2,y2);GestureDescription g=new GestureDescription.Builder().addStroke(new GestureDescription.StrokeDescription(path,0,Math.max(120,Math.min(1200,duration)))).build();return dispatchGesture(g,null,null);}
     // Click only a currently visible, enabled, explicitly indexed clickable node.
     public synchronized boolean clickScreenTarget(int targetIndex) {
         if (targetIndex < 0 || targetIndex >= 100) return false;
