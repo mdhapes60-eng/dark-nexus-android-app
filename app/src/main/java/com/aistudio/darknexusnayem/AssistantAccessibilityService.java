@@ -47,7 +47,7 @@ public class AssistantAccessibilityService extends AccessibilityService {
         CharSequence text = node.getText();
         CharSequence desc = node.getContentDescription();
         boolean clickable = node.isClickable() && node.isEnabled();
-        if (clickable || (text != null && text.length() > 0) || (desc != null && desc.length() > 0)) {
+        if (clickable || node.isScrollable() || node.isEditable() || (text != null && text.length() > 0) || (desc != null && desc.length() > 0)) {
             JSONObject item = new JSONObject();
             try {
                 item.put("index", count[0]++);
@@ -95,7 +95,7 @@ public class AssistantAccessibilityService extends AccessibilityService {
         if (node == null || depth > 18 || index[0] >= 100) return null;
         boolean hasContent = (node.getText() != null && node.getText().length() > 0) ||
                 (node.getContentDescription() != null && node.getContentDescription().length() > 0);
-        if ((node.isClickable() && node.isEnabled()) || hasContent) {
+        if ((node.isClickable() && node.isEnabled()) || node.isScrollable() || node.isEditable() || hasContent) {
             int current = index[0]++;
             if (current == wanted && node.isClickable() && node.isEnabled()) return AccessibilityNodeInfo.obtain(node);
         }
