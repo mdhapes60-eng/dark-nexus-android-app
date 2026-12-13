@@ -25,9 +25,9 @@ save('প্রোফাইল সংরক্ষণ',function(){localStorage.se
 box.append(note('নিরাপত্তার জন্য API Key এখানে দেখানো হবে না। বিদ্যমান API Key পেজে গিয়ে Key যোগ/পরিবর্তন করুন।'));
 save('AI Provider ও API Key খুলুন',function(){jump('apiKeySection');});
 }else if(id==='fallback'){
-var r=row();r.append(select('প্রাথমিক Provider','nx31Primary',[['gemini','Gemini'],['groq','Groq'],['openrouter','OpenRouter']],cfg.provider||'gemini'));r.append(select('Fallback আচরণ','nx31Fallback',[['auto','স্বয়ংক্রিয় চেষ্টা'],['manual','ব্যর্থ হলে আমাকে জিজ্ঞাসা'],['off','বন্ধ']],read('nx31_fallback_mode','auto')));box.append(r);
+var r=row();r.append(select('প্রাথমিক Provider','nx31Primary',[['gemini','Gemini'],['groq','Groq'],['openrouter','OpenRouter']],cfg.provider||'gemini'));r.append(select('Fallback আচরণ','nx31Fallback',[['auto','স্বয়ংক্রিয় Provider Fallback'],['off','Fallback বন্ধ']],read('nx31_fallback_mode','auto')));box.append(r);
 save('Fallback পছন্দ সংরক্ষণ',function(){cfg.provider=$('nx31Primary').value;if(window.saveCfg)window.saveCfg(cfg);else localStorage.setItem('dark_nexus_v17',JSON.stringify(cfg));localStorage.setItem('nx31_fallback_mode',$('nx31Fallback').value);});
-box.append(note('এটি Fallback পছন্দ সংরক্ষণ করে। প্রকৃত Provider health-check ও retry কেবল সংযুক্ত ইঞ্জিনে কাজ করবে; UI সেটিংস একা সেটি নিশ্চিত করে না।'));
+var log=read('nx31_fallback_log',[])||[];box.append(note('বর্তমান AI ইঞ্জিন উপলব্ধ API Key-গুলোর মধ্যে স্বয়ংক্রিয়ভাবে বিকল্প চেষ্টা করে। সাম্প্রতিক ব্যর্থতা: '+log.length+'টি।'));var logs=document.createElement('div');logs.className='status-box';logs.textContent=log.slice(0,5).map(function(x){return x.at+' · '+x.provider+' · '+x.error;}).join('\\n')||'এখনো কোনো Fallback Error Log নেই।';box.append(logs);
 }else if(id==='phone'){
 box.append(note('Android ফোন নিয়ন্ত্রণের জন্য Accessibility/Overlay অনুমতি প্রয়োজন। অনুমতি ছাড়া কোনো অ্যাকশন চালানো হবে না।'));
 box.append(btn('Accessibility Settings খুলুন',function(){if(window.AndroidBridge&&AndroidBridge.openAccessibility)AndroidBridge.openAccessibility();else alert('এই Android Bridge এই build-এ পাওয়া যায়নি।');}));
