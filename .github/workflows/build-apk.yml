@@ -23,6 +23,14 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Set up Node.js for source validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate autonomous worker JavaScript
+        run: node --check app/src/main/assets/autonomous-task-manager.js
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
