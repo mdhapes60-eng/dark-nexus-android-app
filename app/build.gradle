@@ -2,8 +2,8 @@ plugins { id 'com.android.application' }
 android {
 namespace 'com.aistudio.darknexusnayem'
 compileSdk 34
-defaultConfig { applicationId "com.aistudio.darknexusnayem"; minSdk 24; targetSdk 34; versionCode 36
-        versionName "30.0" }
+defaultConfig { applicationId "com.aistudio.darknexusnayem"; minSdk 24; targetSdk 34; versionCode 37
+        versionName "31.0" }
 compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies { implementation 'com.squareup.okhttp3:okhttp:4.12.0' }
