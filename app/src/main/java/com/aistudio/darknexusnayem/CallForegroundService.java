@@ -24,7 +24,7 @@ public class CallForegroundService extends Service {
     private OkHttpClient client; private WebSocket socket;
     private AudioRecord recorder; private AudioTrack player;
     private AcousticEchoCanceler echoCanceler; private NoiseSuppressor noiseSuppressor;
-    private Thread micThread, playbackThread; private LinkedBlockingQueue<byte[]> playbackQueue; private volatile boolean running=false, setupReady=false;
+    private Thread micThread, playbackThread; private LinkedBlockingQueue<byte[]> playbackQueue; private volatile boolean running=false, setupReady=false,lastStatusError=false;
     private String apiKey="",fallbackKey="",systemPrompt="",model="gemini-3.8-live",provider="gemini"; private int inputSampleRate=16000;
     private int reconnectAttempts=0; private volatile boolean renewOnClose=false,openAiSessionCreated=false; private final java.util.concurrent.atomic.AtomicBoolean audioErrorReported=new java.util.concurrent.atomic.AtomicBoolean(false);
     private AudioManager audioManager; private int oldAudioMode=AudioManager.MODE_NORMAL;
@@ -41,6 +41,7 @@ public class CallForegroundService extends Service {
         return b.setSmallIcon(android.R.drawable.ic_btn_speak_now).setContentTitle("DARK NEXUS · Real Live Call").setContentText(detail).setOngoing(true).addAction(android.R.drawable.ic_media_pause,"কল বন্ধ",pi).build();
     }
     private void notifyStatus(String state,String message){
+        if("error".equals(state))lastStatusError=true;else if("connecting".equals(state)||"connected".equals(state)||"reconnecting".equals(state))lastStatusError=false;
         Intent i=new Intent("com.aistudio.darknexusnayem.LIVE_CALL_STATUS");i.setPackage(getPackageName());i.putExtra("state",state);i.putExtra("message",message);sendBroadcast(i);MainActivity.notifyLiveCallStatus(state,message);
         if(isActive){NotificationManager nm=getSystemService(NotificationManager.class);if(nm!=null)nm.notify(NOTIFICATION_ID,buildNotification(message));}
     }
@@ -111,7 +112,7 @@ public class CallForegroundService extends Service {
         try{if(player!=null){player.pause();player.flush();player.release();}}catch(Exception ignored){}player=null;
         if(audioManager!=null)try{audioManager.setSpeakerphoneOn(oldSpeaker);audioManager.setMode(oldAudioMode);}catch(Exception ignored){}
     }
-    private void stopCall(){running=false;isActive=false;stopAudioPipelines();WebSocket w=socket;socket=null;if(w!=null)w.close(1000,"User ended call");if(client!=null){client.dispatcher().executorService().shutdown();client=null;}stopForeground(true);notifyStatus("stopped","কল বন্ধ");stopSelf();}
+    private void stopCall(){running=false;isActive=false;stopAudioPipelines();WebSocket w=socket;socket=null;if(w!=null)w.close(1000,"User ended call");if(client!=null){client.dispatcher().executorService().shutdown();client=null;}stopForeground(true);if(!lastStatusError)notifyStatus("stopped","কল বন্ধ");lastStatusError=false;stopSelf();}
     @Override public void onTaskRemoved(Intent rootIntent){super.onTaskRemoved(rootIntent);}
     @Override public void onDestroy(){stopCall();super.onDestroy();}
 }
