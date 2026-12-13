@@ -44,7 +44,7 @@ public class AndroidBridge{
 @JavascriptInterface public void goHome(){Intent h=new Intent(Intent.ACTION_MAIN);h.addCategory(Intent.CATEGORY_HOME);h.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);startActivity(h);}
 @JavascriptInterface public void startBubble(){if(!Settings.canDrawOverlays(MainActivity.this))startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName())));else startService(new Intent(MainActivity.this,FloatingBubbleService.class));}
 @JavascriptInterface public void openAccessibility(){startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));}
-@JavascriptInterface public String getScreenSnapshot(){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s==null?"{\\\"available\\\":false,\\\"targets\\\":[],\\\"reason\\\":\\\"accessibility_disabled\\\"}":s.getScreenSnapshot();}
+@JavascriptInterface public String getScreenSnapshot(){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s==null?"{\"available\":false,\"targets\":[],\"reason\":\"accessibility_disabled\"}":s.getScreenSnapshot();}
 @JavascriptInterface public boolean clickScreenTarget(int index){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s!=null&&s.clickScreenTarget(index);}
 @JavascriptInterface public boolean setScreenText(int index,String value){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s!=null&&s.setTextTarget(index,value);}
 @JavascriptInterface public boolean scrollScreenTarget(int index,boolean forward){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s!=null&&s.scrollTarget(index,forward);}
