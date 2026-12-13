@@ -368,7 +368,7 @@ function initApp(){nxAutoSeed();nxAutoRender();try{if(window.AndroidBridge?.isLi
   const prov=DEFAULTS[cfg.provider]?cfg.provider:'gemini';
   document.getElementById('themeSelect').value=cfg.theme||'crimson';document.getElementById('wallpaperSelect').value=cfg.wall||'solid';document.getElementById('fontStyleSelect').value=cfg.font||'default';
   document.getElementById('voiceEngineSelect').value=cfg.voiceEngine||'smart';document.getElementById('voiceGenderSelect').value=cfg.voiceGender||'female';
-  document.getElementById('providerSelect').value=prov;document.getElementById('smartRoutingChk').checked=cfg.smartRouting!==false;
+  document.getElementById('providerSelect').value=prov;document.getElementById('openaiLiveKeyInput').value=cfg.keys?.openai||'';document.getElementById('smartRoutingChk').checked=cfg.smartRouting!==false;
   document.getElementById('ghTokenInput').value=cfg.ghToken||'';document.getElementById('ghRepoInput').value=cfg.ghRepo||'dark-nexus-android-app';
   document.getElementById('web3FormsInput').value=cfg.web3Key||'';document.getElementById('appPinInput').value=cfg.appPin||'';
   document.getElementById('ejsServiceInp').value=cfg.ejsSvc||'';document.getElementById('ejsTemplateInp').value=cfg.ejsTpl||'';document.getElementById('ejsPublicInp').value=cfg.ejsPub||'';
@@ -387,7 +387,7 @@ function saveSettings(){
   const cfg=getCfg(),p=document.getElementById('providerSelect').value,key=document.getElementById('apiKeyInput').value.trim(),model=document.getElementById('modelInput').value.trim()||DEFAULTS[p].model;
   if(!cfg.keys)cfg.keys={};if(!cfg.models)cfg.models={};if(key){cfg.provider=p;cfg.keys[p]=key;cfg.models[p]=model;}
   cfg.smartRouting=document.getElementById('smartRoutingChk').checked;cfg.theme=document.getElementById('themeSelect').value;cfg.wall=document.getElementById('wallpaperSelect').value;cfg.font=document.getElementById('fontStyleSelect').value;cfg.voiceEngine=document.getElementById('voiceEngineSelect').value;cfg.voiceGender=document.getElementById('voiceGenderSelect').value;cfg.appPin=document.getElementById('appPinInput').value.trim();cfg.ghToken=document.getElementById('ghTokenInput').value.trim();cfg.ghRepo=(document.getElementById('ghRepoInput').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g,'-'))||'dark-nexus-android-app';cfg.web3Key=document.getElementById('web3FormsInput').value.trim();
-  if(!cfg.keys)cfg.keys={};const liveOpenAi=document.getElementById('openaiLiveKeyInput').value.trim();if(liveOpenAi)cfg.keys.openai=liveOpenAi;else delete cfg.keys.openai;cfg.youtubeKey=document.getElementById('youtubeApiKeyInput').value.trim();
+  if(!cfg.keys)cfg.keys={};const liveOpenAi=document.getElementById('openaiLiveKeyInput').value.trim();if(liveOpenAi)cfg.keys.openai=liveOpenAi;cfg.youtubeKey=document.getElementById('youtubeApiKeyInput').value.trim();
   cfg.ejsSvc=document.getElementById('ejsServiceInp').value.trim();cfg.ejsTpl=document.getElementById('ejsTemplateInp').value.trim();cfg.ejsPub=document.getElementById('ejsPublicInp').value.trim();
   safeSetStorage('dark_nexus_v17',JSON.stringify(cfg));applyAppearance(cfg);updateSavedKeysStatus();renderChatHistory();alert('✅ সব সেটিংস সেভ হয়েছে!');navTo('chat');
 }
