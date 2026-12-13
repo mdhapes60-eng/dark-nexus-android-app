@@ -31,7 +31,7 @@ var log=read('nx31_fallback_log',[])||[];box.append(note('বর্তমান 
 }else if(id==='phone'){
 box.append(note('Android ফোন নিয়ন্ত্রণের জন্য Accessibility/Overlay অনুমতি প্রয়োজন। অনুমতি ছাড়া কোনো অ্যাকশন চালানো হবে না।'));
 box.append(btn('Accessibility Settings খুলুন',function(){if(window.AndroidBridge&&AndroidBridge.openAccessibility)AndroidBridge.openAccessibility();else alert('এই Android Bridge এই build-এ পাওয়া যায়নি।');}));
-box.append(btn('Overlay / Floating Control',function(){if(window.AndroidBridge&&AndroidBridge.startBubble)AndroidBridge.startBubble();else alert('Overlay Bridge পাওয়া যায়নি।');}));
+box.append(btn('Overlay / Floating Control',function(){if(window.AndroidBridge&&AndroidBridge.startBubble)AndroidBridge.startBubble();else alert('Overlay Bridge পাওয়া যায়নি।');}));box.append(btn('এখনকার Screen Scan',function(){if(window.scanScreenVision)window.scanScreenVision();else alert('Screen Vision module পাওয়া যায়নি।');}));box.append(btn('স্ক্রিন AI-কে পাঠান',function(){if(window.sendScreenSnapshotToChat)window.sendScreenSnapshotToChat();else alert('Screen Snapshot module পাওয়া যায়নি।');}));
 }else if(id==='safety'){
 box.append(note('সংবেদনশীল কাজের আগে নিশ্চিতকরণ নীতি চালু রাখুন।'));
 var r=row();r.append(select('Confirmation Policy','nx31Confirm',[['always','প্রতিবার অনুমতি চাইবে'],['sensitive','শুধু সংবেদনশীল কাজে'],['off','বন্ধ (প্রস্তাবিত নয়)']],read('nx31_confirm_policy','always')));box.append(r);
@@ -49,7 +49,7 @@ save('Personality সংরক্ষণ',function(){localStorage.setItem('nx31_m
 }else if(id==='memory'){
 var notes=read('dark_nexus_notes',[])||[];box.append(note('সংরক্ষিত নোট: '+notes.length+'টি। বিদ্যমান নোট ম্যানেজার খুলুন অথবা স্থানীয় স্মৃতি-সূচি দেখুন।'));
 box.append(btn('স্মার্ট নোট খুলুন',function(){if(window.navTo)window.navTo('notes');}));
-var q=field('নোটে খুঁজুন','nx31MemorySearch','','শব্দ লিখুন');box.append(q);
+var addBox=document.createElement('textarea');addBox.id='nx31MemoryNew';addBox.rows=2;addBox.placeholder='নতুন স্মৃতি / নোট লিখুন…';box.append(addBox);box.append(btn('＋ স্মৃতিতে সংরক্ষণ',function(){var txt=addBox.value.trim();if(!txt)return;var all=read('dark_nexus_notes',[])||[];all.unshift({id:Date.now(),text:txt,date:new Date().toLocaleDateString('bn-BD')});write('dark_nexus_notes',all);addBox.value='';status(box,'নোটটি স্থানীয় Memory-তে সংরক্ষণ হয়েছে।');}));var q=field('নোটে খুঁজুন','nx31MemorySearch','','শব্দ লিখুন');box.append(q);
 var result=note('');box.append(result);$('nx31MemorySearch').oninput=function(){var term=this.value.toLowerCase();var found=notes.filter(function(n){return String(typeof n==='string'?n:(n.text||n.content||'')).toLowerCase().includes(term);});result.textContent=term?('মিলেছে: '+found.length+'টি — '+found.slice(0,3).map(function(n){return typeof n==='string'?n:(n.text||n.content||'');}).join(' · ')):'অনুসন্ধানের শব্দ লিখুন।';};
 }else if(id==='history'){
 box.append(note('চ্যাট History-তে পুরোনো Thread খোলা, নতুন চ্যাট ও সার্চ করা যাবে।'));
