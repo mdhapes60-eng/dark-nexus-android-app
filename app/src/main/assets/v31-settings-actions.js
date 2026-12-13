@@ -63,7 +63,7 @@ var result=note('');box.append(result);$('nx31MemorySearch').oninput=function(){
 box.append(note('চ্যাট History-তে পুরোনো Thread খোলা, নতুন চ্যাট ও সার্চ করা যাবে।'));
 box.append(btn('History খুলুন',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('history');else if(window.navTo)window.navTo('history');}));
 var backup=Array.from((legacy()||document).querySelectorAll('button')).find(function(b){return (b.getAttribute('onclick')||'').indexOf('exportBackup()')>=0;});
-var restore=Array.from((legacy()||document).querySelectorAll('button')).find(function(b){return (b.getAttribute('onclick')||'').indexOf("backupFileInput").indexOf>=0;});
+var restore=Array.from((legacy()||document).querySelectorAll('button')).find(function(b){return (b.getAttribute('onclick')||'').indexOf("backupFileInput")>=0;});
 if(backup)dock(backup,box);if(restore)dock(restore,box);if($('backupFileInput'))dock($('backupFileInput'),box);
 }else if(id==='privacy'){
 box.append(note('API Key প্রকাশ করা হয় না। Local action log এবং Android permission control নিচে পাওয়া যাবে।'));
