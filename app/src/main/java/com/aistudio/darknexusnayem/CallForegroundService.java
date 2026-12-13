@@ -9,6 +9,7 @@ import okhttp3.*;
 import org.json.*;
 import java.net.URLEncoder;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.LinkedBlockingQueue;
 
 public class CallForegroundService extends Service {
     public static final String ACTION_START="com.aistudio.darknexusnayem.action.START_LIVE_SESSION";
@@ -21,7 +22,7 @@ public class CallForegroundService extends Service {
     private OkHttpClient client; private WebSocket socket;
     private AudioRecord recorder; private AudioTrack player;
     private AcousticEchoCanceler echoCanceler; private NoiseSuppressor noiseSuppressor;
-    private Thread micThread; private volatile boolean running=false, setupReady=false;
+    private Thread micThread, playbackThread; private LinkedBlockingQueue<byte[]> playbackQueue; private volatile boolean running=false, setupReady=false;
     private String apiKey="",systemPrompt="",model="gemini-4-live";
     private int reconnectAttempts=0;
     private AudioManager audioManager; private int oldAudioMode=AudioManager.MODE_NORMAL;
@@ -71,7 +72,7 @@ public class CallForegroundService extends Service {
         if(msg.has("setupComplete")){setupReady=true;reconnectAttempts=0;startAudioPipelines();notifyStatus("connected","🟢 Gemini Live সংযুক্ত · কথা বলুন");socket.send(new JSONObject().put("realtimeInput",new JSONObject().put("text","বাংলায় স্বাভাবিকভাবে আমাকে অভিবাদন জানাও।")).toString());return;}
         if(msg.has("goAway")){notifyStatus("reconnecting","সার্ভার সেশন শেষ করতে যাচ্ছে; পুনরায় সংযোগ হবে");return;}
         JSONObject sc=msg.optJSONObject("serverContent");if(sc==null)return;
-        if(sc.optBoolean("interrupted",false)&&player!=null){player.pause();player.flush();player.play();}
+        if(sc.optBoolean("interrupted",false)){if(playbackQueue!=null)playbackQueue.clear();if(player!=null){player.pause();player.flush();player.play();}}
         JSONObject turn=sc.optJSONObject("modelTurn");if(turn!=null){JSONArray parts=turn.optJSONArray("parts");if(parts!=null)for(int i=0;i<parts.length();i++){JSONObject part=parts.optJSONObject(i);if(part==null)continue;JSONObject in=part.optJSONObject("inlineData");if(in!=null){String d=in.optString("data","");if(!d.isEmpty())playPcm(Base64.decode(d,Base64.DEFAULT));}}}
         JSONObject tr=sc.optJSONObject("outputTranscription");if(tr!=null){String t=tr.optString("text","");if(!t.isEmpty())notifyStatus("connected","AI বলছে: "+t);}
         if(sc.optBoolean("turnComplete",false))notifyStatus("connected","🟢 সংযুক্ত · কথা বলুন");
@@ -89,7 +90,7 @@ public class CallForegroundService extends Service {
                 .setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(24000).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
                 .setBufferSizeInBytes(Math.max(outMin,8192)).setTransferMode(AudioTrack.MODE_STREAM).build();
             if(audioManager!=null){oldAudioMode=audioManager.getMode();oldSpeaker=audioManager.isSpeakerphoneOn();audioManager.setMode(AudioManager.MODE_IN_COMMUNICATION);audioManager.setSpeakerphoneOn(true);}
-            player.play();recorder.startRecording();
+            player.play();playbackQueue=new LinkedBlockingQueue<>();playbackThread=new Thread(()->{while(running&&setupReady&&!Thread.currentThread().isInterrupted()){try{byte[] chunk=playbackQueue.poll(250,TimeUnit.MILLISECONDS);AudioTrack p=player;if(chunk!=null&&p!=null){if(p.getPlayState()!=AudioTrack.PLAYSTATE_PLAYING)p.play();p.write(chunk,0,chunk.length,AudioTrack.WRITE_BLOCKING);}}catch(InterruptedException e){Thread.currentThread().interrupt();break;}catch(Exception ignored){}}},"Dnx-Live-Playback");playbackThread.start();recorder.startRecording();
             micThread=new Thread(()->{byte[] buf=new byte[1280];while(running&&setupReady&&!Thread.currentThread().isInterrupted()){
                 AudioRecord r=recorder;if(r==null)break;int n=r.read(buf,0,buf.length);if(n>0)try{
                     byte[] frame=n==buf.length?buf:java.util.Arrays.copyOf(buf,n);
@@ -99,9 +100,9 @@ public class CallForegroundService extends Service {
             }},"Dnx-Live-Microphone");micThread.start();
         }catch(Exception e){notifyStatus("error","অডিও চালু করা যায়নি: "+e.getMessage());stopAudioPipelines();}
     }
-    private void playPcm(byte[] pcm){AudioTrack p=player;if(p==null||!running||pcm==null||pcm.length==0)return;try{if(p.getPlayState()!=AudioTrack.PLAYSTATE_PLAYING)p.play();p.write(pcm,0,pcm.length,AudioTrack.WRITE_BLOCKING);}catch(Exception ignored){}}
+    private void playPcm(byte[] pcm){if(player==null||!running||pcm==null||pcm.length==0)return;LinkedBlockingQueue<byte[]> q=playbackQueue;if(q!=null){if(q.size()>30)q.poll();q.offer(pcm);}}
     private void stopAudioPipelines(){
-        setupReady=false;Thread t=micThread;micThread=null;if(t!=null)t.interrupt();
+        setupReady=false;Thread t=micThread;micThread=null;if(t!=null)t.interrupt();Thread pt=playbackThread;playbackThread=null;if(pt!=null)pt.interrupt();if(playbackQueue!=null)playbackQueue.clear();playbackQueue=null;
         try{if(recorder!=null){if(recorder.getRecordingState()==AudioRecord.RECORDSTATE_RECORDING)recorder.stop();recorder.release();}}catch(Exception ignored){}recorder=null;
         try{if(echoCanceler!=null)echoCanceler.release();}catch(Exception ignored){}echoCanceler=null;
         try{if(noiseSuppressor!=null)noiseSuppressor.release();}catch(Exception ignored){}noiseSuppressor=null;
