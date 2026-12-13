@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><string name="app_name">DARK NEXUS AI</string></resources>
+<resources><string name="app_name">DARK NEXUS AI</string><string name="accessibility_service_description">DARK NEXUS reads visible screen text only when you request a screen scan. It does not continuously record screen content.</string></resources>
