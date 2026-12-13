@@ -75,7 +75,7 @@ public class CallForegroundService extends Service {
         JSONObject sc=msg.optJSONObject("serverContent");if(sc==null)return;
         if(sc.optBoolean("interrupted",false)){if(playbackQueue!=null)playbackQueue.clear();if(player!=null){player.pause();player.flush();player.play();}}
         JSONObject turn=sc.optJSONObject("modelTurn");if(turn!=null){JSONArray parts=turn.optJSONArray("parts");if(parts!=null)for(int i=0;i<parts.length();i++){JSONObject part=parts.optJSONObject(i);if(part==null)continue;JSONObject in=part.optJSONObject("inlineData");if(in!=null){String d=in.optString("data","");if(!d.isEmpty())playPcm(Base64.decode(d,Base64.DEFAULT));}}}
-        JSONObject tr=sc.optJSONObject("outputTranscription");if(tr!=null){String t=tr.optString("text","");if(!t.isEmpty())notifyStatus("connected","AI বলছে: "+t);}
+        JSONObject tr=sc.optJSONObject("outputTranscription");if(tr!=null){String t=tr.optString("text","");if(!t.isEmpty())notifyStatus("connected","🟢 AI উত্তর দিচ্ছে…");}
         if(sc.optBoolean("turnComplete",false))notifyStatus("connected","🟢 সংযুক্ত · কথা বলুন");
     }catch(Exception ignored){}}
     private void startAudioPipelines(){
