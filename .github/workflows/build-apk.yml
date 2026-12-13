@@ -1,4 +1,4 @@
-name: Build DARK NEXUS AI v28.0 · Groq Voice Engine
+name: Build DARK NEXUS AI v29.0 · Groq Voice Engine
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dark-nexus-apk-v28-${{ github.ref }}
+  group: dark-nexus-apk-v29-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -61,7 +61,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dark-nexus-ai-v28-0-apk
+          name: dark-nexus-ai-v29-0-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -70,8 +70,8 @@ jobs:
         if: success() && startsWith(github.ref, 'refs/heads/work/')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: preview-v28.${{ github.run_number }}
-          name: DARK NEXUS AI v28.0 Preview ${{ github.run_number }}
+          tag_name: preview-v29.${{ github.run_number }}
+          name: DARK NEXUS AI v29.0 Preview ${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           files: app/build/outputs/apk/debug/app-debug.apk
           generate_release_notes: true
