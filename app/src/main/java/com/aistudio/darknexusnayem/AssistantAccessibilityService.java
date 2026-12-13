@@ -54,6 +54,8 @@ public class AssistantAccessibilityService extends AccessibilityService {
                 item.put("text", text == null ? "" : text.toString());
                 item.put("description", desc == null ? "" : desc.toString());
                 item.put("clickable", clickable);
+                item.put("scrollable", node.isScrollable());
+                item.put("editable", node.isEditable());
                 item.put("className", node.getClassName() == null ? "" : node.getClassName().toString());
                 android.graphics.Rect bounds = new android.graphics.Rect();
                 node.getBoundsInScreen(bounds);
