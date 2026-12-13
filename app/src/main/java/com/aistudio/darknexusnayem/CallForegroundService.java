@@ -108,7 +108,7 @@ public class CallForegroundService extends Service {
         try{if(player!=null){player.pause();player.flush();player.release();}}catch(Exception ignored){}player=null;
         if(audioManager!=null)try{audioManager.setSpeakerphoneOn(oldSpeaker);audioManager.setMode(oldAudioMode);}catch(Exception ignored){}
     }
-    private void stopCall(){running=false;isActive=false;stopAudioPipelines();WebSocket w=socket;socket=null;if(w!=null)w.close(1000,"User ended call");if(client!=null){client.dispatcher().executorService().shutdown();client=null;}stopForeground(true);notifyStatus("stopped","কল বন্ধ");}
+    private void stopCall(){running=false;isActive=false;stopAudioPipelines();WebSocket w=socket;socket=null;if(w!=null)w.close(1000,"User ended call");if(client!=null){client.dispatcher().executorService().shutdown();client=null;}stopForeground(true);notifyStatus("stopped","কল বন্ধ");stopSelf();}
     @Override public void onTaskRemoved(Intent rootIntent){super.onTaskRemoved(rootIntent);}
     @Override public void onDestroy(){stopCall();super.onDestroy();}
 }
