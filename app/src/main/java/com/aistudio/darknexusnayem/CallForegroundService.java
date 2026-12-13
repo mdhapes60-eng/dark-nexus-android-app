@@ -1,82 +1,115 @@
 package com.aistudio.darknexusnayem;
 
 import android.app.*;
-import android.content.Intent;
-import android.os.Build;
-import android.os.IBinder;
+import android.content.*;
+import android.media.*;
+import android.os.*;
+import android.util.Base64;
+import androidx.annotation.Nullable;
+import okhttp3.*;
+import org.json.*;
+import java.net.URLEncoder;
+import java.util.concurrent.TimeUnit;
 
 public class CallForegroundService extends Service {
-    public static final String ACTION_START = "com.aistudio.darknexusnayem.action.START_LIVE_SESSION";
-    public static final String ACTION_STOP = "com.aistudio.darknexusnayem.action.STOP_LIVE_SESSION";
-    private static final String CHANNEL_ID = "dark_nexus_live_session";
-    private static final int NOTIFICATION_ID = 2401;
-    public static volatile boolean isActive = false;
+    public static final String ACTION_START="com.aistudio.darknexusnayem.action.START_LIVE_SESSION";
+    public static final String ACTION_STOP="com.aistudio.darknexusnayem.action.STOP_LIVE_SESSION";
+    public static final String EXTRA_API_KEY="live_api_key", EXTRA_SYSTEM="live_system_prompt", EXTRA_MODEL="live_model";
+    private static final String CHANNEL_ID="dark_nexus_live_session";
+    private static final int NOTIFICATION_ID=2401;
+    public static volatile boolean isActive=false;
+    private final Handler handler=new Handler(Looper.getMainLooper());
+    private OkHttpClient client; private WebSocket socket;
+    private AudioRecord recorder; private AudioTrack player;
+    private AcousticEchoCanceler echoCanceler; private NoiseSuppressor noiseSuppressor;
+    private Thread micThread; private volatile boolean running=false, setupReady=false;
+    private String apiKey="",systemPrompt="",model="gemini-4-live";
+    private int reconnectAttempts=0;
+    private AudioManager audioManager; private int oldAudioMode=AudioManager.MODE_NORMAL;
+    private boolean oldSpeaker=false;
 
-    @Override public IBinder onBind(Intent intent) { return null; }
-
-    @Override public void onCreate() {
-        super.onCreate();
-        createChannel();
+    @Nullable @Override public IBinder onBind(Intent intent){return null;}
+    @Override public void onCreate(){super.onCreate();createChannel();audioManager=(AudioManager)getSystemService(AUDIO_SERVICE);}
+    private void createChannel(){if(Build.VERSION.SDK_INT>=26){NotificationChannel c=new NotificationChannel(CHANNEL_ID,"DARK NEXUS Live Call",NotificationManager.IMPORTANCE_LOW);c.setDescription("দ্বিমুখী AI লাইভ কল নিয়ন্ত্রণ");NotificationManager m=getSystemService(NotificationManager.class);if(m!=null)m.createNotificationChannel(c);}}
+    private Notification buildNotification(String detail){
+        Intent stop=new Intent(this,CallForegroundService.class);stop.setAction(ACTION_STOP);
+        int flags=PendingIntent.FLAG_UPDATE_CURRENT;if(Build.VERSION.SDK_INT>=23)flags|=PendingIntent.FLAG_IMMUTABLE;
+        PendingIntent pi=PendingIntent.getService(this,2402,stop,flags);
+        Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(this,CHANNEL_ID):new Notification.Builder(this);
+        return b.setSmallIcon(android.R.drawable.ic_btn_speak_now).setContentTitle("DARK NEXUS · Real Live Call").setContentText(detail).setOngoing(true).addAction(android.R.drawable.ic_media_pause,"কল বন্ধ",pi).build();
     }
-
-    private void createChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                CHANNEL_ID, "DARK NEXUS Live Session", NotificationManager.IMPORTANCE_LOW);
-            channel.setDescription("চলমান লাইভ সেশন নিয়ন্ত্রণ");
-            NotificationManager manager = getSystemService(NotificationManager.class);
-            if (manager != null) manager.createNotificationChannel(channel);
-        }
+    private void notifyStatus(String state,String message){
+        Intent i=new Intent("com.aistudio.darknexusnayem.LIVE_CALL_STATUS");i.setPackage(getPackageName());i.putExtra("state",state);i.putExtra("message",message);sendBroadcast(i);MainActivity.notifyLiveCallStatus(state,message);
+        if(isActive){NotificationManager nm=getSystemService(NotificationManager.class);if(nm!=null)nm.notify(NOTIFICATION_ID,buildNotification(message));}
     }
-
-    private Notification buildNotification() {
-        Intent stopIntent = new Intent(this, CallForegroundService.class);
-        stopIntent.setAction(ACTION_STOP);
-        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-        if (Build.VERSION.SDK_INT >= 23) flags |= PendingIntent.FLAG_IMMUTABLE;
-        PendingIntent stopPending = PendingIntent.getService(this, 2402, stopIntent, flags);
-        Notification.Builder builder = Build.VERSION.SDK_INT >= 26
-            ? new Notification.Builder(this, CHANNEL_ID)
-            : new Notification.Builder(this);
-        return builder.setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle("DARK NEXUS Live Session")
-            .setContentText("সেশন চালু আছে · ভয়েস স্ট্রিম সংযোগ পরবর্তী ধাপে")
-            .setOngoing(true)
-            .addAction(android.R.drawable.ic_media_pause, "সেশন বন্ধ", stopPending)
-            .build();
+    @Override public int onStartCommand(Intent intent,int flags,int startId){
+        if(intent!=null&&ACTION_STOP.equals(intent.getAction())){stopCall();stopSelf();return START_NOT_STICKY;}
+        if(intent!=null){apiKey=intent.getStringExtra(EXTRA_API_KEY);systemPrompt=intent.getStringExtra(EXTRA_SYSTEM);String m=intent.getStringExtra(EXTRA_MODEL);if(m!=null&&!m.trim().isEmpty())model=m.trim();}
+        if(apiKey==null||apiKey.trim().isEmpty()){notifyStatus("error","Gemini API Key পাওয়া যায়নি");stopSelf();return START_NOT_STICKY;}
+        if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=android.content.pm.PackageManager.PERMISSION_GRANTED){notifyStatus("error","মাইক্রোফোন অনুমতি প্রয়োজন");stopSelf();return START_NOT_STICKY;}
+        try{startForeground(NOTIFICATION_ID,buildNotification("Gemini Live-এ সংযোগ হচ্ছে…"));isActive=true;notifyStatus("connecting","Gemini Live-এ সংযোগ হচ্ছে…");running=true;connectLive();return START_NOT_STICKY;}
+        catch(SecurityException|IllegalStateException e){notifyStatus("error","Foreground microphone চালু করা যায়নি: "+e.getMessage());stopCall();return START_NOT_STICKY;}
     }
-
-    @Override public int onStartCommand(Intent intent, int flags, int startId) {
-        if (intent != null && ACTION_STOP.equals(intent.getAction())) {
-            isActive = false;
-            stopForeground(true);
-            stopSelf();
-            return START_NOT_STICKY;
-        }
-        try {
-            Notification notification = buildNotification();
-            if (Build.VERSION.SDK_INT >= 29) {
-                startForeground(NOTIFICATION_ID, notification,
-                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
-            } else {
-                startForeground(NOTIFICATION_ID, notification);
-            }
-            isActive = true;
-            return START_STICKY;
-        } catch (SecurityException | IllegalStateException e) {
-            isActive = false;
-            stopSelf();
-            return START_NOT_STICKY;
-        }
+    private void connectLive(){
+        try{
+            if(client==null)client=new OkHttpClient.Builder().readTimeout(0,TimeUnit.MILLISECONDS).pingInterval(20,TimeUnit.SECONDS).build();
+            String url="wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key="+URLEncoder.encode(apiKey,"UTF-8");
+            socket=client.newWebSocket(new Request.Builder().url(url).build(),new WebSocketListener(){
+                @Override public void onOpen(WebSocket ws,Response response){try{
+                    JSONObject cfg=new JSONObject().put("model","models/"+model).put("generationConfig",new JSONObject().put("responseModalities",new JSONArray().put("AUDIO")))
+                    .put("inputAudioTranscription",new JSONObject()).put("outputAudioTranscription",new JSONObject())
+                    .put("systemInstruction",new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",systemPrompt==null||systemPrompt.isEmpty()?"You are DARK NEXUS AI. Speak naturally in Bengali.":systemPrompt))));
+                    ws.send(new JSONObject().put("setup",cfg).toString());
+                }catch(Exception e){notifyStatus("error","Live setup তৈরি করা যায়নি");}}
+                @Override public void onMessage(WebSocket ws,String text){handleServerMessage(text);}
+                @Override public void onFailure(WebSocket ws,Throwable t,Response response){setupReady=false;stopAudioPipelines();if(running&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","সংযোগ বিচ্ছিন্ন; আবার চেষ্টা "+reconnectAttempts+"/3");handler.postDelayed(()->{if(running)connectLive();},Math.min(8000,1000L<<reconnectAttempts));}else if(running){notifyStatus("error","লাইভ সংযোগ ব্যর্থ: "+(t.getMessage()==null?"নেটওয়ার্ক/API সমস্যা":t.getMessage()));stopCall();}}
+                @Override public void onClosed(WebSocket ws,int code,String reason){setupReady=false;stopAudioPipelines();if(running&&code!=1000&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","Live সংযোগ পুনরায় স্থাপন হচ্ছে…");handler.postDelayed(()->{if(running)connectLive();},1500L*reconnectAttempts);}else if(running&&code!=1000){notifyStatus("error","Live সংযোগ বন্ধ হয়েছে ("+code+")");stopCall();}}
+            });
+        }catch(Exception e){notifyStatus("error","WebSocket শুরু করা যায়নি: "+e.getMessage());stopCall();}
     }
-
-    @Override public void onTaskRemoved(Intent rootIntent) {
-        // Keep the user-started session service alive when the app task is swiped away.
-        super.onTaskRemoved(rootIntent);
+    private void handleServerMessage(String raw){try{
+        JSONObject msg=new JSONObject(raw);
+        if(msg.has("setupComplete")){setupReady=true;reconnectAttempts=0;startAudioPipelines();notifyStatus("connected","🟢 Gemini Live সংযুক্ত · কথা বলুন");socket.send(new JSONObject().put("realtimeInput",new JSONObject().put("text","বাংলায় স্বাভাবিকভাবে আমাকে অভিবাদন জানাও।")).toString());return;}
+        if(msg.has("goAway")){notifyStatus("reconnecting","সার্ভার সেশন শেষ করতে যাচ্ছে; পুনরায় সংযোগ হবে");return;}
+        JSONObject sc=msg.optJSONObject("serverContent");if(sc==null)return;
+        if(sc.optBoolean("interrupted",false)&&player!=null){player.pause();player.flush();player.play();}
+        JSONObject turn=sc.optJSONObject("modelTurn");if(turn!=null){JSONArray parts=turn.optJSONArray("parts");if(parts!=null)for(int i=0;i<parts.length();i++){JSONObject part=parts.optJSONObject(i);if(part==null)continue;JSONObject in=part.optJSONObject("inlineData");if(in!=null){String d=in.optString("data","");if(!d.isEmpty())playPcm(Base64.decode(d,Base64.DEFAULT));}}}
+        JSONObject tr=sc.optJSONObject("outputTranscription");if(tr!=null){String t=tr.optString("text","");if(!t.isEmpty())notifyStatus("connected","AI বলছে: "+t);}
+        if(sc.optBoolean("turnComplete",false))notifyStatus("connected","🟢 সংযুক্ত · কথা বলুন");
+    }catch(Exception ignored){}}
+    private void startAudioPipelines(){
+        if(!running||!setupReady||recorder!=null)return;
+        try{
+            int min=AudioRecord.getMinBufferSize(16000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT);
+            recorder=new AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION,16000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,Math.max(min,4096));
+            if(recorder.getState()!=AudioRecord.STATE_INITIALIZED)throw new IllegalStateException("মাইক্রোফোন initialise হয়নি");
+            try{if(AcousticEchoCanceler.isAvailable()){echoCanceler=AcousticEchoCanceler.create(recorder.getAudioSessionId());if(echoCanceler!=null)echoCanceler.setEnabled(true);}}catch(Exception ignored){}
+            try{if(NoiseSuppressor.isAvailable()){noiseSuppressor=NoiseSuppressor.create(recorder.getAudioSessionId());if(noiseSuppressor!=null)noiseSuppressor.setEnabled(true);}}catch(Exception ignored){}
+            int outMin=AudioTrack.getMinBufferSize(24000,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT);
+            player=new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                .setAudioFormat(new AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(24000).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                .setBufferSizeInBytes(Math.max(outMin,8192)).setTransferMode(AudioTrack.MODE_STREAM).build();
+            if(audioManager!=null){oldAudioMode=audioManager.getMode();oldSpeaker=audioManager.isSpeakerphoneOn();audioManager.setMode(AudioManager.MODE_IN_COMMUNICATION);audioManager.setSpeakerphoneOn(true);}
+            player.play();recorder.startRecording();
+            micThread=new Thread(()->{byte[] buf=new byte[1280];while(running&&setupReady&&!Thread.currentThread().isInterrupted()){
+                AudioRecord r=recorder;if(r==null)break;int n=r.read(buf,0,buf.length);if(n>0)try{
+                    byte[] frame=n==buf.length?buf:java.util.Arrays.copyOf(buf,n);
+                    JSONObject a=new JSONObject().put("data",Base64.encodeToString(frame,Base64.NO_WRAP)).put("mimeType","audio/pcm;rate=16000");
+                    WebSocket w=socket;if(w!=null)w.send(new JSONObject().put("realtimeInput",new JSONObject().put("audio",a)).toString());
+                }catch(Exception ignored){}
+            }},"Dnx-Live-Microphone");micThread.start();
+        }catch(Exception e){notifyStatus("error","অডিও চালু করা যায়নি: "+e.getMessage());stopAudioPipelines();}
     }
-
-    @Override public void onDestroy() {
-        isActive = false;
-        super.onDestroy();
+    private void playPcm(byte[] pcm){AudioTrack p=player;if(p==null||!running||pcm==null||pcm.length==0)return;try{if(p.getPlayState()!=AudioTrack.PLAYSTATE_PLAYING)p.play();p.write(pcm,0,pcm.length,AudioTrack.WRITE_BLOCKING);}catch(Exception ignored){}}
+    private void stopAudioPipelines(){
+        setupReady=false;Thread t=micThread;micThread=null;if(t!=null)t.interrupt();
+        try{if(recorder!=null){if(recorder.getRecordingState()==AudioRecord.RECORDSTATE_RECORDING)recorder.stop();recorder.release();}}catch(Exception ignored){}recorder=null;
+        try{if(echoCanceler!=null)echoCanceler.release();}catch(Exception ignored){}echoCanceler=null;
+        try{if(noiseSuppressor!=null)noiseSuppressor.release();}catch(Exception ignored){}noiseSuppressor=null;
+        try{if(player!=null){player.pause();player.flush();player.release();}}catch(Exception ignored){}player=null;
+        if(audioManager!=null)try{audioManager.setSpeakerphoneOn(oldSpeaker);audioManager.setMode(oldAudioMode);}catch(Exception ignored){}
     }
+    private void stopCall(){running=false;isActive=false;stopAudioPipelines();WebSocket w=socket;socket=null;if(w!=null)w.close(1000,"User ended call");if(client!=null){client.dispatcher().executorService().shutdown();client=null;}stopForeground(true);notifyStatus("stopped","কল বন্ধ");}
+    @Override public void onTaskRemoved(Intent rootIntent){super.onTaskRemoved(rootIntent);}
+    @Override public void onDestroy(){stopCall();super.onDestroy();}
 }
