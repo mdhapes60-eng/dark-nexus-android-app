@@ -47,8 +47,7 @@ save('Safety Policy সংরক্ষণ',function(){localStorage.setItem('nx31
 box.append(note('কণ্ঠ নির্বাচন, ইঞ্জিন এবং টেস্ট—সব নিয়ন্ত্রণ এই ক্যাটাগরির ভেতরেই থাকবে।'));
 var vr=$('voiceGenderSelect');if(vr&&vr.parentNode)dock(vr.parentNode,box);
 var test=Array.from((legacy()||document).querySelectorAll('button')).find(function(b){return (b.textContent||'').indexOf('কণ্ঠ টেস্ট করুন')>=0;});if(test)dock(test,box);
-var r=row();r.append(select('Voice Engine','nx31VoiceEngine',[['smart','Smart'],['android','Android TTS'],['browser','Browser Speech']],cfg.voiceEngine||'smart'));r.append(select('Voice Style','nx31VoiceGender',[['female','Female'],['male','Male']],cfg.voiceGender||'female'));box.append(r);
-save('Voice পছন্দ সংরক্ষণ',function(){cfg.voiceEngine=$('nx31VoiceEngine').value;cfg.voiceGender=$('nx31VoiceGender').value;if(window.saveCfg)window.saveCfg(cfg);else localStorage.setItem('dark_nexus_v17',JSON.stringify(cfg));});
+box.append(note('উপরের বিদ্যমান Voice Engine ও Voice Gender নিয়ন্ত্রণগুলো সরাসরি ব্যবহার করুন; পরিবর্তন হলে অ্যাপের বর্তমান সেটিংস সেভ ফাংশন চলবে।'));
 }else if(id==='call'){
 box.append(note('বর্তমান Live Call engine Speech Recognition + TTS ভিত্তিক; এটি এখনো প্রকৃত Full-Duplex ফোনকল নয়।'));
 box.append(btn('Live Call Center খুলুন',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('voice');}));
@@ -63,7 +62,9 @@ var result=note('');box.append(result);$('nx31MemorySearch').oninput=function(){
 }else if(id==='history'){
 box.append(note('চ্যাট History-তে পুরোনো Thread খোলা, নতুন চ্যাট ও সার্চ করা যাবে।'));
 box.append(btn('History খুলুন',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('history');else if(window.navTo)window.navTo('history');}));
-box.append(btn('Backup / Restore Settings',function(){jump('backupFileInput');}));
+var backup=Array.from((legacy()||document).querySelectorAll('button')).find(function(b){return (b.getAttribute('onclick')||'').indexOf('exportBackup()')>=0;});
+var restore=Array.from((legacy()||document).querySelectorAll('button')).find(function(b){return (b.getAttribute('onclick')||'').indexOf("backupFileInput").indexOf>=0;});
+if(backup)dock(backup,box);if(restore)dock(restore,box);if($('backupFileInput'))dock($('backupFileInput'),box);
 }else if(id==='privacy'){
 box.append(note('API Key প্রকাশ করা হয় না। Local action log এবং Android permission control নিচে পাওয়া যাবে।'));
 box.append(btn('Privacy Dashboard খুলুন',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('privacy');}));
