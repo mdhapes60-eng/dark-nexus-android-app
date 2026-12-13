@@ -97,7 +97,7 @@ public class CallForegroundService extends Service {
             micThread=new Thread(()->{byte[] buf=new byte[1280];while(running&&setupReady&&!Thread.currentThread().isInterrupted()){
                 AudioRecord r=recorder;if(r==null)break;int n=r.read(buf,0,buf.length);if(n>0)try{
                     byte[] frame=n==buf.length?buf:java.util.Arrays.copyOf(buf,n);
-                    JSONObject a=WebSocket w=socket;if(w!=null){String b64=Base64.encodeToString(frame,Base64.NO_WRAP);if(provider.equals("openai"))w.send(new JSONObject().put("type","input_audio_buffer.append").put("audio",b64).toString());else{JSONObject a=new JSONObject().put("data",b64).put("mimeType","audio/pcm;rate=16000");w.send(new JSONObject().put("realtimeInput",new JSONObject().put("audio",a)).toString());}}
+                    WebSocket w=socket;if(w!=null){String b64=Base64.encodeToString(frame,Base64.NO_WRAP);if(provider.equals("openai"))w.send(new JSONObject().put("type","input_audio_buffer.append").put("audio",b64).toString());else{JSONObject a=new JSONObject().put("data",b64).put("mimeType","audio/pcm;rate=16000");w.send(new JSONObject().put("realtimeInput",new JSONObject().put("audio",a)).toString());}}
                 }catch(Exception ignored){}
             }},"Dnx-Live-Microphone");micThread.start();
         }catch(Exception e){notifyStatus("error","অডিও চালু করা যায়নি: "+e.getMessage());stopAudioPipelines();}
