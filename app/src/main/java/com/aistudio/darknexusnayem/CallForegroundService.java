@@ -24,7 +24,7 @@ public class CallForegroundService extends Service {
     private AcousticEchoCanceler echoCanceler; private NoiseSuppressor noiseSuppressor;
     private Thread micThread, playbackThread; private LinkedBlockingQueue<byte[]> playbackQueue; private volatile boolean running=false, setupReady=false;
     private String apiKey="",systemPrompt="",model="gemini-4-live";
-    private int reconnectAttempts=0;
+    private int reconnectAttempts=0; private volatile boolean renewOnClose=false;
     private AudioManager audioManager; private int oldAudioMode=AudioManager.MODE_NORMAL;
     private boolean oldSpeaker=false;
 
@@ -62,8 +62,8 @@ public class CallForegroundService extends Service {
                     ws.send(new JSONObject().put("setup",cfg).toString());
                 }catch(Exception e){notifyStatus("error","Live setup তৈরি করা যায়নি");}}
                 @Override public void onMessage(WebSocket ws,String text){handleServerMessage(text);}
-                @Override public void onFailure(WebSocket ws,Throwable t,Response response){setupReady=false;stopAudioPipelines();if(response!=null&&(response.code()==400||response.code()==403)){notifyStatus("error","Gemini API Key বা Live মডেল অনুমোদিত হয়নি (HTTP "+response.code()+")");stopCall();return;}if(running&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","সংযোগ বিচ্ছিন্ন; আবার চেষ্টা "+reconnectAttempts+"/3");handler.postDelayed(()->{if(running)connectLive();},Math.min(8000,1000L<<reconnectAttempts));}else if(running){notifyStatus("error","লাইভ সংযোগ ব্যর্থ: "+(t.getMessage()==null?"নেটওয়ার্ক/API সমস্যা":t.getMessage()));stopCall();}}
-                @Override public void onClosed(WebSocket ws,int code,String reason){setupReady=false;stopAudioPipelines();if(running&&code!=1000&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","Live সংযোগ পুনরায় স্থাপন হচ্ছে…");handler.postDelayed(()->{if(running)connectLive();},1500L*reconnectAttempts);}else if(running&&code!=1000){notifyStatus("error","Live সংযোগ বন্ধ হয়েছে ("+code+")");stopCall();}}
+                @Override public void onFailure(WebSocket ws,Throwable t,Response response){setupReady=false;stopAudioPipelines();if(response!=null&&(response.code()==400||response.code()==403||response.code()==429)){notifyStatus("error",response.code()==429?"Gemini API quota/limit শেষ হয়েছে (HTTP 429)":"Gemini API Key বা Live মডেল অনুমোদিত হয়নি (HTTP "+response.code()+")");stopCall();return;}if(running&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","সংযোগ বিচ্ছিন্ন; আবার চেষ্টা "+reconnectAttempts+"/3");handler.postDelayed(()->{if(running)connectLive();},Math.min(8000,1000L<<reconnectAttempts));}else if(running){notifyStatus("error","লাইভ সংযোগ ব্যর্থ: "+(t.getMessage()==null?"নেটওয়ার্ক/API সমস্যা":t.getMessage()));stopCall();}}
+                @Override public void onClosed(WebSocket ws,int code,String reason){setupReady=false;stopAudioPipelines();boolean renew=renewOnClose;renewOnClose=false;if(running&&(code!=1000||renew)&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","Live সংযোগ পুনরায় স্থাপন হচ্ছে…");handler.postDelayed(()->{if(running)connectLive();},1500L*reconnectAttempts);}else if(running&&code!=1000){notifyStatus("error","Live সংযোগ বন্ধ হয়েছে ("+code+")");stopCall();}}
             });
         }catch(Exception e){notifyStatus("error","WebSocket শুরু করা যায়নি: "+e.getMessage());stopCall();}
     }
@@ -71,7 +71,7 @@ public class CallForegroundService extends Service {
         JSONObject msg=new JSONObject(raw);
         if(msg.has("error")){JSONObject er=msg.optJSONObject("error");notifyStatus("error","Gemini Live API: "+(er==null?"অজানা API ত্রুটি":er.optString("message","API ত্রুটি")));stopCall();return;}
         if(msg.has("setupComplete")){setupReady=true;reconnectAttempts=0;startAudioPipelines();notifyStatus("connected","🟢 Gemini Live সংযুক্ত · কথা বলুন");socket.send(new JSONObject().put("realtimeInput",new JSONObject().put("text","বাংলায় স্বাভাবিকভাবে আমাকে অভিবাদন জানাও।")).toString());return;}
-        if(msg.has("goAway")){notifyStatus("reconnecting","সার্ভার সেশন শেষ করতে যাচ্ছে; পুনরায় সংযোগ হবে");return;}
+        if(msg.has("goAway")){renewOnClose=true;notifyStatus("reconnecting","সার্ভার সেশন শেষ করতে যাচ্ছে; পুনরায় সংযোগ হবে");WebSocket w=socket;if(w!=null)w.close(1000,"Renew Live session");return;}
         JSONObject sc=msg.optJSONObject("serverContent");if(sc==null)return;
         if(sc.optBoolean("interrupted",false)){if(playbackQueue!=null)playbackQueue.clear();if(player!=null){player.pause();player.flush();player.play();}}
         JSONObject turn=sc.optJSONObject("modelTurn");if(turn!=null){JSONArray parts=turn.optJSONArray("parts");if(parts!=null)for(int i=0;i<parts.length();i++){JSONObject part=parts.optJSONObject(i);if(part==null)continue;JSONObject in=part.optJSONObject("inlineData");if(in!=null){String d=in.optString("data","");if(!d.isEmpty())playPcm(Base64.decode(d,Base64.DEFAULT));}}}
