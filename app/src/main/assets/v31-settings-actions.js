@@ -67,7 +67,7 @@ var restore=Array.from((legacy()||document).querySelectorAll('button')).find(fun
 if(backup)dock(backup,box);if(restore)dock(restore,box);if($('backupFileInput'))dock($('backupFileInput'),box);
 }else if(id==='privacy'){
 box.append(note('API Key প্রকাশ করা হয় না। Local action log এবং Android permission control নিচে পাওয়া যাবে।'));
-box.append(btn('Privacy Dashboard খুলুন',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('privacy');}));
+box.append(btn('Privacy Dashboard খুলুন',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('privacy');}));box.append(btn('সব চ্যাট মুছুন',function(){if(window.clearAllChatsPrivacy)window.clearAllChatsPrivacy();}));box.append(btn('অ্যাপের সব স্থানীয় ডেটা রিসেট',function(){if(window.resetAllDataPrivacy)window.resetAllDataPrivacy();},'red'));
 }else if(id==='performance'){
 box.append(note('Response Time কেবল বাস্তবে মাপা হলে দেখানো হবে; অনুমানভিত্তিক সংখ্যা দেখানো হবে না।'));
 box.append(btn('Diagnostics খুলুন',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('performance');}));
