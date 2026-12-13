@@ -55,20 +55,21 @@ public class CallForegroundService extends Service {
             if(client==null)client=new OkHttpClient.Builder().readTimeout(0,TimeUnit.MILLISECONDS).pingInterval(20,TimeUnit.SECONDS).build();
             String url="wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key="+URLEncoder.encode(apiKey,"UTF-8");
             socket=client.newWebSocket(new Request.Builder().url(url).build(),new WebSocketListener(){
-                @Override public void onOpen(WebSocket ws,Response response){try{
+                @Override public void onOpen(WebSocket ws,Response response){handler.postDelayed(()->{if(running&&!setupReady&&socket==ws){notifyStatus("error","Gemini Live setup-এর উত্তর আসেনি; নেটওয়ার্ক/মডেল পরীক্ষা করুন");stopCall();}},20000);try{
                     JSONObject cfg=new JSONObject().put("model","models/"+model).put("generationConfig",new JSONObject().put("responseModalities",new JSONArray().put("AUDIO")))
                     .put("inputAudioTranscription",new JSONObject()).put("outputAudioTranscription",new JSONObject())
                     .put("systemInstruction",new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",systemPrompt==null||systemPrompt.isEmpty()?"You are DARK NEXUS AI. Speak naturally in Bengali.":systemPrompt))));
                     ws.send(new JSONObject().put("setup",cfg).toString());
                 }catch(Exception e){notifyStatus("error","Live setup তৈরি করা যায়নি");}}
                 @Override public void onMessage(WebSocket ws,String text){handleServerMessage(text);}
-                @Override public void onFailure(WebSocket ws,Throwable t,Response response){setupReady=false;stopAudioPipelines();if(running&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","সংযোগ বিচ্ছিন্ন; আবার চেষ্টা "+reconnectAttempts+"/3");handler.postDelayed(()->{if(running)connectLive();},Math.min(8000,1000L<<reconnectAttempts));}else if(running){notifyStatus("error","লাইভ সংযোগ ব্যর্থ: "+(t.getMessage()==null?"নেটওয়ার্ক/API সমস্যা":t.getMessage()));stopCall();}}
+                @Override public void onFailure(WebSocket ws,Throwable t,Response response){setupReady=false;stopAudioPipelines();if(response!=null&&(response.code()==400||response.code()==403)){notifyStatus("error","Gemini API Key বা Live মডেল অনুমোদিত হয়নি (HTTP "+response.code()+")");stopCall();return;}if(running&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","সংযোগ বিচ্ছিন্ন; আবার চেষ্টা "+reconnectAttempts+"/3");handler.postDelayed(()->{if(running)connectLive();},Math.min(8000,1000L<<reconnectAttempts));}else if(running){notifyStatus("error","লাইভ সংযোগ ব্যর্থ: "+(t.getMessage()==null?"নেটওয়ার্ক/API সমস্যা":t.getMessage()));stopCall();}}
                 @Override public void onClosed(WebSocket ws,int code,String reason){setupReady=false;stopAudioPipelines();if(running&&code!=1000&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","Live সংযোগ পুনরায় স্থাপন হচ্ছে…");handler.postDelayed(()->{if(running)connectLive();},1500L*reconnectAttempts);}else if(running&&code!=1000){notifyStatus("error","Live সংযোগ বন্ধ হয়েছে ("+code+")");stopCall();}}
             });
         }catch(Exception e){notifyStatus("error","WebSocket শুরু করা যায়নি: "+e.getMessage());stopCall();}
     }
     private void handleServerMessage(String raw){try{
         JSONObject msg=new JSONObject(raw);
+        if(msg.has("error")){JSONObject er=msg.optJSONObject("error");notifyStatus("error","Gemini Live API: "+(er==null?"অজানা API ত্রুটি":er.optString("message","API ত্রুটি")));stopCall();return;}
         if(msg.has("setupComplete")){setupReady=true;reconnectAttempts=0;startAudioPipelines();notifyStatus("connected","🟢 Gemini Live সংযুক্ত · কথা বলুন");socket.send(new JSONObject().put("realtimeInput",new JSONObject().put("text","বাংলায় স্বাভাবিকভাবে আমাকে অভিবাদন জানাও।")).toString());return;}
         if(msg.has("goAway")){notifyStatus("reconnecting","সার্ভার সেশন শেষ করতে যাচ্ছে; পুনরায় সংযোগ হবে");return;}
         JSONObject sc=msg.optJSONObject("serverContent");if(sc==null)return;
