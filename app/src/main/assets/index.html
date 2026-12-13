@@ -142,6 +142,7 @@ label{font-size:0.75rem;color:var(--muted);display:block;margin-bottom:3px;}
 <button class="btn green" onclick="createNewThread()">➕ নতুন চ্যাট</button>
 <div style="display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--border);padding-bottom:6px;">
 <div class="nav-item" onclick="navTo('chat')">💬 চ্যাট হোম (অল-ইন-ওয়ান)</div>
+<div class="nav-item" onclick="navTo('autonomy')">🧠 স্বয়ংক্রিয় কাজ ও শেখা</div>
 <div class="nav-item" onclick="navTo('templates')">🎁 রেডিমেড ২ডি/৩ডি গেম</div>
 <div class="nav-item" onclick="navTo('builder')">🌐 প্রো গেম ও ওয়েব স্টুডিও</div>
 <div class="nav-item" onclick="navTo('projects')">📁 সেভ করা প্রজেক্ট</div>
@@ -166,6 +167,7 @@ label{font-size:0.75rem;color:var(--muted);display:block;margin-bottom:3px;}
 <div class="row" style="gap:5px;"><button class="btn sec" style="padding:6px 8px;" onclick="openApiSettings()" title="API Key সেট করুন">🔑</button><button class="btn sec" style="padding:6px 8px;" onclick="navTo('builder')" title="গেম/ওয়েব স্টুডিও">🎮</button><button class="btn sec" style="padding:6px 8px;" onclick="exportCurrentChatTxt()" title="চ্যাট সেভ (.txt)">📄</button><button class="btn sec" style="padding:6px 8px;" onclick="createNewThread()" title="নতুন চ্যাট">📝</button><button class="btn sec" style="padding:6px 8px;" onclick="document.getElementById('aboutModal').classList.add('open')">ℹ️</button></div>
 </header>
 <main>
+<section id="tab-autonomy" class="panel"><div class="card" style="padding:14px;max-width:900px;margin:0 auto;"><h2>🧠 DARK NEXUS — নিজস্ব কাজ ও শেখা</h2><p class="hint">কাজের তালিকা, অগ্রাধিকার ও কার্যক্রম সংরক্ষণ। এই প্রথম ধাপে queue foundation যুক্ত হচ্ছে; স্বয়ংক্রিয় অনলাইন গবেষণা ও কোড চালানোর worker পরবর্তী ধাপে যুক্ত হবে।</p><div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn green" onclick="nxAutoStart()">▶ কাজ নির্বাচন</button><button class="btn sec" onclick="nxAutoPause()">⏸ বিরতি</button><button class="btn sec" onclick="nxAutoAddSuggested()">＋ শেখার কাজ যোগ</button></div><div id="nxAutoStatus" class="hint" style="margin:12px 0;">⏸ কাজের তালিকা বিরতিতে</div><div class="row" style="gap:8px;flex-wrap:wrap;"><input id="nxAutoTaskInput" placeholder="নতুন কাজের নাম..." maxlength="140" style="flex:1;min-width:180px;"/><select id="nxAutoPriority" style="width:auto;"><option value="3">সাধারণ</option><option value="5">উচ্চ</option><option value="1">কম</option></select><button class="btn" onclick="nxAutoAddTask()">যোগ করুন</button></div><h3>📋 কাজের তালিকা</h3><div id="nxAutoTaskList" class="stack"></div><h3>📚 শেখার নোট ও কার্যক্রম</h3><div id="nxAutoLog" class="stack"></div><p class="hint" style="font-size:.75rem;">নিরাপত্তা: এই প্যানেল নিজে থেকে অর্থ ব্যয়, অ্যাকাউন্ট পরিবর্তন, ব্যক্তিগত তথ্য মুছে ফেলা বা পাবলিক প্রকাশ করবে না। ব্যাকগ্রাউন্ড কাজ Android/সার্ভার সীমার ওপর নির্ভরশীল।</p></div></section>
 <section id="tab-chat" class="panel active">
 <div class="chat-bar-mini">
 <select id="personaSelect" style="width:auto;padding:3px 6px;font-size:0.72rem;"><option value="general">⚡ সাধারণ AI</option><option value="gamedev">🎮 প্রো গেম ইঞ্জিন (2D/3D)</option><option value="appdev">🌐 প্রো ওয়েব/অ্যাপ ইঞ্জিন</option><option value="mentor">👨‍🏫 সত্যবাদী পরামর্শদাতা</option><option id="optRomancePersona" value="romance" style="display:none;">💖 রোমান্স ও ক্যারেক্টার (Admin)</option></select>
@@ -220,6 +222,7 @@ label{font-size:0.75rem;color:var(--muted);display:block;margin-bottom:3px;}
 </section>
 </main>
 <script>
+<script src="autonomous-task-manager.js"></script>
 const BT='\x60\x60\x60',DEFAULT_BROADCAST_URL='',DEFAULT_WEB3FORMS_KEY='',PUBLIC_BUILD_LOCK=false;
 const DEFAULT_EJS_SVC='',DEFAULT_EJS_TPL='',DEFAULT_EJS_PUB='';
 const CREATOR_PROFILE=Object.freeze({name:'নাঈম ভাই (Nayem Vai)',father:'মোঃ আনোয়ার',mother:'হাফিজা',sister:'আমেনা',address:'পাথরঘাটা, বরগুনা, বরিশাল',tiktok:'https://www.tiktok.com/@nayemvai142'});
@@ -348,7 +351,7 @@ function getCfg(){for(const k of['dark_nexus_v17','dark_nexus_v16','dark_nexus_v
 function hasAnyApiKey(){const k=getCfg().keys||{};return !!(k.gemini||k.groq||k.openrouter);}
 function updateSavedKeysStatus(){const cfg=getCfg(),k=cfg.keys||{};document.getElementById('savedKeysStatus').innerHTML=`ব্যাকআপ স্ট্যাটাস: ${k.groq?'✅ Groq':'❌ Groq'} | ${k.gemini?'✅ Gemini':'❌ Gemini'} | ${k.openrouter?'✅ OpenRouter':'❌ OpenRouter'}`;document.getElementById('headerModelPill').textContent=`⚡ ${(cfg.provider||'gemini').toUpperCase()} • v20`;}
 
-function initApp(){
+function initApp(){nxAutoSeed();nxAutoRender();
   start3DSplash();checkPinLock();applyAuthSession();const cfg=getCfg();applyAppearance(cfg);
   const prov=DEFAULTS[cfg.provider]?cfg.provider:'gemini';
   document.getElementById('themeSelect').value=cfg.theme||'crimson';document.getElementById('wallpaperSelect').value=cfg.wall||'solid';document.getElementById('fontStyleSelect').value=cfg.font||'default';
