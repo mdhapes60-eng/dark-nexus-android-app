@@ -41,7 +41,7 @@ item('⚙️ AI Model ও Persona',function(){var p=$('personaSelect');if(p)p.sc
 item('🧠 Blueprint চালু / বন্ধ',function(){var c=$('chatBlueprintChk');if(c){c.checked=!c.checked;c.dispatchEvent(new Event('change',{bubbles:true}));}});
 item('🌐 Web Search চালু / বন্ধ',function(){var c=$('webSearchChk');if(c){c.checked=!c.checked;c.dispatchEvent(new Event('change',{bubbles:true}));}});
 item('🎙️ Live Call Center',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('voice');});
-item('🧹 বর্তমান চ্যাট পরিষ্কার',function(){if(window.clearCurrentChat)window.clearCurrentChat();else if(window.clearCurrentThread)window.clearCurrentThread();else if(window.getCurrentThread&&window.saveThreads){var t=window.getCurrentThread();if(t&&confirm('বর্তমান কথোপকথনের মেসেজ মুছবেন?')){t.messages=[];window.saveThreads(window.getThreads());window.renderChatHistory&&window.renderChatHistory();}}});
+item('🧹 বর্তমান চ্যাট পরিষ্কার',function(){if(window.clearCurrentChat)window.clearCurrentChat();else if(window.clearCurrentThread)window.clearCurrentThread();else if(window.getCurrentThread&&window.saveThreads){var cur=window.getCurrentThread(),all=window.getThreads(),target=all.find(function(x){return x.id===cur.id;});if(target&&confirm('বর্তমান কথোপকথনের মেসেজ মুছবেন?')){target.messages=[];window.saveThreads(all);window.renderChatHistory&&window.renderChatHistory();}}});
 searchBtn.onclick=function(){search.classList.toggle('open');if(search.classList.contains('open'))inp.focus();};
 menuBtn.onclick=function(){tools.classList.toggle('open');};
 inp.oninput=function(){var q=inp.value.trim().toLowerCase(),msgs=root.querySelectorAll('.msg-wrap');msgs.forEach(function(m){m.classList.toggle('nx31-hidden',!!q&&!m.textContent.toLowerCase().includes(q));});};
