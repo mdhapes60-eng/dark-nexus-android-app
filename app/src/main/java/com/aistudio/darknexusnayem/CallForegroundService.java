@@ -16,7 +16,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 public class CallForegroundService extends Service {
     public static final String ACTION_START="com.aistudio.darknexusnayem.action.START_LIVE_SESSION";
     public static final String ACTION_STOP="com.aistudio.darknexusnayem.action.STOP_LIVE_SESSION";
-    public static final String EXTRA_API_KEY="live_api_key", EXTRA_SYSTEM="live_system_prompt", EXTRA_MODEL="live_model";
+    public static final String EXTRA_API_KEY="live_api_key", EXTRA_SYSTEM="live_system_prompt", EXTRA_MODEL="live_model", EXTRA_PROVIDER="live_provider", EXTRA_FALLBACK_KEY="live_fallback_key";
     private static final String CHANNEL_ID="dark_nexus_live_session";
     private static final int NOTIFICATION_ID=2401;
     public static volatile boolean isActive=false;
@@ -25,7 +25,7 @@ public class CallForegroundService extends Service {
     private AudioRecord recorder; private AudioTrack player;
     private AcousticEchoCanceler echoCanceler; private NoiseSuppressor noiseSuppressor;
     private Thread micThread, playbackThread; private LinkedBlockingQueue<byte[]> playbackQueue; private volatile boolean running=false, setupReady=false;
-    private String apiKey="",systemPrompt="",model="gemini-4-live";
+    private String apiKey="",fallbackKey="",systemPrompt="",model="gemini-3.8-live",provider="gemini"; private int inputSampleRate=16000;
     private int reconnectAttempts=0; private volatile boolean renewOnClose=false;
     private AudioManager audioManager; private int oldAudioMode=AudioManager.MODE_NORMAL;
     private boolean oldSpeaker=false;
@@ -46,31 +46,29 @@ public class CallForegroundService extends Service {
     }
     @Override public int onStartCommand(Intent intent,int flags,int startId){
         if(intent!=null&&ACTION_STOP.equals(intent.getAction())){stopCall();stopSelf();return START_NOT_STICKY;}
-        if(intent!=null){apiKey=intent.getStringExtra(EXTRA_API_KEY);systemPrompt=intent.getStringExtra(EXTRA_SYSTEM);String m=intent.getStringExtra(EXTRA_MODEL);if(m!=null&&!m.trim().isEmpty())model=m.trim();}
+        if(intent!=null){apiKey=intent.getStringExtra(EXTRA_API_KEY);systemPrompt=intent.getStringExtra(EXTRA_SYSTEM);String m=intent.getStringExtra(EXTRA_MODEL);if(m!=null&&!m.trim().isEmpty())model=m.trim();String p=intent.getStringExtra(EXTRA_PROVIDER);if(p!=null)provider=p;fallbackKey=intent.getStringExtra(EXTRA_FALLBACK_KEY);if(fallbackKey==null)fallbackKey="";}
         if(apiKey==null||apiKey.trim().isEmpty()){notifyStatus("error","Gemini API Key পাওয়া যায়নি");stopSelf();return START_NOT_STICKY;}
         if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=android.content.pm.PackageManager.PERMISSION_GRANTED){notifyStatus("error","মাইক্রোফোন অনুমতি প্রয়োজন");stopSelf();return START_NOT_STICKY;}
-        try{startForeground(NOTIFICATION_ID,buildNotification("Gemini Live-এ সংযোগ হচ্ছে…"));isActive=true;notifyStatus("connecting","Gemini Live-এ সংযোগ হচ্ছে…");running=true;connectLive();return START_NOT_STICKY;}
+        try{startForeground(NOTIFICATION_ID,buildNotification("Gemini Live-এ সংযোগ হচ্ছে…"));isActive=true;notifyStatus("connecting",provider.equals("openai")?"OpenAI Realtime-এ সংযোগ হচ্ছে…":"Gemini Live-এ সংযোগ হচ্ছে…");running=true;connectLive();return START_NOT_STICKY;}
         catch(SecurityException|IllegalStateException e){notifyStatus("error","Foreground microphone চালু করা যায়নি: "+e.getMessage());stopCall();return START_NOT_STICKY;}
     }
     private void connectLive(){
         try{
             if(client==null)client=new OkHttpClient.Builder().readTimeout(0,TimeUnit.MILLISECONDS).pingInterval(20,TimeUnit.SECONDS).build();
-            String url="wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key="+URLEncoder.encode(apiKey,"UTF-8");
-            socket=client.newWebSocket(new Request.Builder().url(url).build(),new WebSocketListener(){
+            String url=provider.equals("openai")?"wss://api.openai.com/v1/realtime?model="+URLEncoder.encode(model,"UTF-8"):"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key="+URLEncoder.encode(apiKey,"UTF-8");
+            Request.Builder request=new Request.Builder().url(url);if(provider.equals("openai"))request.addHeader("Authorization","Bearer "+apiKey);
+            socket=client.newWebSocket(request.build(),new WebSocketListener(){
                 @Override public void onOpen(WebSocket ws,Response response){handler.postDelayed(()->{if(running&&!setupReady&&socket==ws){notifyStatus("error","Gemini Live setup-এর উত্তর আসেনি; নেটওয়ার্ক/মডেল পরীক্ষা করুন");stopCall();}},20000);try{
-                    JSONObject cfg=new JSONObject().put("model","models/"+model).put("generationConfig",new JSONObject().put("responseModalities",new JSONArray().put("AUDIO")))
-                    .put("inputAudioTranscription",new JSONObject()).put("outputAudioTranscription",new JSONObject())
-                    .put("systemInstruction",new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",systemPrompt==null||systemPrompt.isEmpty()?"You are DARK NEXUS AI. Speak naturally in Bengali.":systemPrompt))));
-                    ws.send(new JSONObject().put("setup",cfg).toString());
+                    if(provider.equals("openai")){inputSampleRate=24000;JSONObject audio=new JSONObject().put("input",new JSONObject().put("format",new JSONObject().put("type","audio/pcm").put("rate",24000)).put("turn_detection",new JSONObject().put("type","semantic_vad"))).put("output",new JSONObject().put("format",new JSONObject().put("type","audio/pcm").put("rate",24000)).put("voice","marin"));JSONObject session=new JSONObject().put("type","realtime").put("model",model).put("output_modalities",new JSONArray().put("audio")).put("audio",audio).put("instructions",systemPrompt==null||systemPrompt.isEmpty()?"Speak naturally in Bengali.":systemPrompt);ws.send(new JSONObject().put("type","session.update").put("session",session).toString());}else{inputSampleRate=16000;JSONObject cfg=new JSONObject().put("model","models/"+model).put("generationConfig",new JSONObject().put("responseModalities",new JSONArray().put("AUDIO"))).put("inputAudioTranscription",new JSONObject()).put("outputAudioTranscription",new JSONObject()).put("systemInstruction",new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",systemPrompt==null||systemPrompt.isEmpty()?"You are DARK NEXUS AI. Speak naturally in Bengali.":systemPrompt))));ws.send(new JSONObject().put("setup",cfg).toString());}
                 }catch(Exception e){notifyStatus("error","Live setup তৈরি করা যায়নি");}}
                 @Override public void onMessage(WebSocket ws,String text){handleServerMessage(text);}
-                @Override public void onFailure(WebSocket ws,Throwable t,Response response){setupReady=false;stopAudioPipelines();if(response!=null&&(response.code()==400||response.code()==403||response.code()==429)){notifyStatus("error",response.code()==429?"Gemini API quota/limit শেষ হয়েছে (HTTP 429)":"Gemini API Key বা Live মডেল অনুমোদিত হয়নি (HTTP "+response.code()+")");stopCall();return;}if(running&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","সংযোগ বিচ্ছিন্ন; আবার চেষ্টা "+reconnectAttempts+"/3");handler.postDelayed(()->{if(running)connectLive();},Math.min(8000,1000L<<reconnectAttempts));}else if(running){notifyStatus("error","লাইভ সংযোগ ব্যর্থ: "+(t.getMessage()==null?"নেটওয়ার্ক/API সমস্যা":t.getMessage()));stopCall();}}
+                @Override public void onFailure(WebSocket ws,Throwable t,Response response){setupReady=false;stopAudioPipelines();if(response!=null&&(response.code()==400||response.code()==401||response.code()==403||response.code()==429)){if(!fallbackKey.isEmpty()&&!provider.equals("openai")||!fallbackKey.isEmpty()&&!provider.equals("gemini")){String old=provider;provider=provider.equals("gemini")?"openai":"gemini";apiKey=fallbackKey;fallbackKey="";model=provider.equals("openai")?"gpt-realtime-2.1":"gemini-3.8-live";reconnectAttempts=0;notifyStatus("reconnecting",old+" সংযোগ ব্যর্থ; "+provider+" fallback চালু হচ্ছে…");handler.postDelayed(()->{if(running)connectLive();},700);return;}notifyStatus("error",(response.code()==429?"API quota/limit শেষ হয়েছে":"API Key বা Live মডেল অনুমোদিত হয়নি")+" (HTTP "+response.code()+")");stopCall();return;}if(running&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","সংযোগ বিচ্ছিন্ন; আবার চেষ্টা "+reconnectAttempts+"/3");handler.postDelayed(()->{if(running)connectLive();},Math.min(8000,1000L<<reconnectAttempts));}else if(running){notifyStatus("error","লাইভ সংযোগ ব্যর্থ: "+(t.getMessage()==null?"নেটওয়ার্ক/API সমস্যা":t.getMessage()));stopCall();}}
                 @Override public void onClosed(WebSocket ws,int code,String reason){setupReady=false;stopAudioPipelines();boolean renew=renewOnClose;renewOnClose=false;if(running&&(code!=1000||renew)&&reconnectAttempts<3){reconnectAttempts++;notifyStatus("reconnecting","Live সংযোগ পুনরায় স্থাপন হচ্ছে…");handler.postDelayed(()->{if(running)connectLive();},1500L*reconnectAttempts);}else if(running&&code!=1000){notifyStatus("error","Live সংযোগ বন্ধ হয়েছে ("+code+")");stopCall();}}
             });
         }catch(Exception e){notifyStatus("error","WebSocket শুরু করা যায়নি: "+e.getMessage());stopCall();}
     }
     private void handleServerMessage(String raw){try{
-        JSONObject msg=new JSONObject(raw);
+        JSONObject msg=new JSONObject(raw);if(provider.equals("openai")){handleOpenAiMessage(msg);return;}
         if(msg.has("error")){JSONObject er=msg.optJSONObject("error");notifyStatus("error","Gemini Live API: "+(er==null?"অজানা API ত্রুটি":er.optString("message","API ত্রুটি")));stopCall();return;}
         if(msg.has("setupComplete")){setupReady=true;reconnectAttempts=0;startAudioPipelines();notifyStatus("connected","🟢 Gemini Live সংযুক্ত · কথা বলুন");socket.send(new JSONObject().put("realtimeInput",new JSONObject().put("text","বাংলায় স্বাভাবিকভাবে আমাকে অভিবাদন জানাও।")).toString());return;}
         if(msg.has("goAway")){renewOnClose=true;notifyStatus("reconnecting","সার্ভার সেশন শেষ করতে যাচ্ছে; পুনরায় সংযোগ হবে");WebSocket w=socket;if(w!=null)w.close(1000,"Renew Live session");return;}
@@ -80,11 +78,12 @@ public class CallForegroundService extends Service {
         JSONObject tr=sc.optJSONObject("outputTranscription");if(tr!=null){String t=tr.optString("text","");if(!t.isEmpty())notifyStatus("connected","🟢 AI উত্তর দিচ্ছে…");}
         if(sc.optBoolean("turnComplete",false))notifyStatus("connected","🟢 সংযুক্ত · কথা বলুন");
     }catch(Exception ignored){}}
+    private void handleOpenAiMessage(JSONObject msg){String type=msg.optString("type","");if("session.updated".equals(type)){setupReady=true;reconnectAttempts=0;startAudioPipelines();notifyStatus("connected","🟢 OpenAI Realtime সংযুক্ত · কথা বলুন");return;}if("error".equals(type)){JSONObject er=msg.optJSONObject("error");notifyStatus("error","OpenAI Realtime: "+(er==null?"API ত্রুটি":er.optString("message","API ত্রুটি")));stopCall();return;}if("input_audio_buffer.speech_started".equals(type)){if(playbackQueue!=null)playbackQueue.clear();if(player!=null){try{player.pause();player.flush();player.play();}catch(Exception ignored){}}}if("response.output_audio.delta".equals(type)){String d=msg.optString("delta","");if(!d.isEmpty())playPcm(Base64.decode(d,Base64.DEFAULT));}if("response.output_audio_transcript.delta".equals(type)){notifyStatus("connected","🟢 AI উত্তর দিচ্ছে…");}if("response.done".equals(type))notifyStatus("connected","🟢 সংযুক্ত · কথা বলুন");}
     private void startAudioPipelines(){
         if(!running||!setupReady||recorder!=null)return;
         try{
-            int min=AudioRecord.getMinBufferSize(16000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT);
-            recorder=new AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION,16000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,Math.max(min,4096));
+            int min=AudioRecord.getMinBufferSize(inputSampleRate,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT);
+            recorder=new AudioRecord(MediaRecorder.AudioSource.VOICE_COMMUNICATION,inputSampleRate,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,Math.max(min,4096));
             if(recorder.getState()!=AudioRecord.STATE_INITIALIZED)throw new IllegalStateException("মাইক্রোফোন initialise হয়নি");
             try{if(AcousticEchoCanceler.isAvailable()){echoCanceler=AcousticEchoCanceler.create(recorder.getAudioSessionId());if(echoCanceler!=null)echoCanceler.setEnabled(true);}}catch(Exception ignored){}
             try{if(NoiseSuppressor.isAvailable()){noiseSuppressor=NoiseSuppressor.create(recorder.getAudioSessionId());if(noiseSuppressor!=null)noiseSuppressor.setEnabled(true);}}catch(Exception ignored){}
@@ -97,8 +96,7 @@ public class CallForegroundService extends Service {
             micThread=new Thread(()->{byte[] buf=new byte[1280];while(running&&setupReady&&!Thread.currentThread().isInterrupted()){
                 AudioRecord r=recorder;if(r==null)break;int n=r.read(buf,0,buf.length);if(n>0)try{
                     byte[] frame=n==buf.length?buf:java.util.Arrays.copyOf(buf,n);
-                    JSONObject a=new JSONObject().put("data",Base64.encodeToString(frame,Base64.NO_WRAP)).put("mimeType","audio/pcm;rate=16000");
-                    WebSocket w=socket;if(w!=null)w.send(new JSONObject().put("realtimeInput",new JSONObject().put("audio",a)).toString());
+                    JSONObject a=WebSocket w=socket;if(w!=null){String b64=Base64.encodeToString(frame,Base64.NO_WRAP);if(provider.equals("openai"))w.send(new JSONObject().put("type","input_audio_buffer.append").put("audio",b64).toString());else{JSONObject a=new JSONObject().put("data",b64).put("mimeType","audio/pcm;rate=16000");w.send(new JSONObject().put("realtimeInput",new JSONObject().put("audio",a)).toString());}}
                 }catch(Exception ignored){}
             }},"Dnx-Live-Microphone");micThread.start();
         }catch(Exception e){notifyStatus("error","অডিও চালু করা যায়নি: "+e.getMessage());stopAudioPipelines();}
