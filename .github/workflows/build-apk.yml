@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dark-nexus-apk-v24-2-${{ github.ref }}
+  group: dark-nexus-apk-v26-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
