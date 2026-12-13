@@ -4,5 +4,5 @@
     android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:notificationTimeout="150"
-    android:canRetrieveWindowContent="true"
+    android:canRetrieveWindowContent="true" android:canPerformGestures="true"
     android:canPerformGestures="false" />
