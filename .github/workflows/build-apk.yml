@@ -1,4 +1,4 @@
-name: Build DARK NEXUS AI APK
+name: Build DARK NEXUS AI APK · Live Diagnostics
 
 on:
   push:
@@ -29,7 +29,8 @@ jobs:
           node-version: '22'
 
       - name: Validate autonomous worker JavaScript
-        run: node --check app/src/main/assets/autonomous-task-manager.js
+        run: |
+          node --check app/src/main/assets/autonomous-task-manager.js
           node --check app/src/main/assets/viral-content-studio.js
 
       - name: Set up Java
