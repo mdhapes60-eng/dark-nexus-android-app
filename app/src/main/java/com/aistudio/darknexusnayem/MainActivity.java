@@ -45,6 +45,10 @@ public class AndroidBridge{
 @JavascriptInterface public void openAccessibility(){startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));}
 @JavascriptInterface public String getScreenSnapshot(){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s==null?"{\\\"available\\\":false,\\\"targets\\\":[],\\\"reason\\\":\\\"accessibility_disabled\\\"}":s.getScreenSnapshot();}
 @JavascriptInterface public boolean clickScreenTarget(int index){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s!=null&&s.clickScreenTarget(index);}
+@JavascriptInterface public boolean setScreenText(int index,String value){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s!=null&&s.setTextTarget(index,value);}
+@JavascriptInterface public boolean scrollScreenTarget(int index,boolean forward){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s!=null&&s.scrollTarget(index,forward);}
+@JavascriptInterface public boolean tapScreenAt(float x,float y){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s!=null&&s.tapAt(x,y);}
+@JavascriptInterface public boolean swipeScreen(float x1,float y1,float x2,float y2,long duration){AssistantAccessibilityService s=AssistantAccessibilityService.instance;return s!=null&&s.swipe(x1,y1,x2,y2,duration);}
 @JavascriptInterface public void doGlobalAction(int c){if(AssistantAccessibilityService.instance!=null)AssistantAccessibilityService.instance.runGlobal(c);else openAccessibility();}
 @JavascriptInterface public void dialPhone(String n){startActivity(new Intent(Intent.ACTION_DIAL,Uri.parse("tel:"+n)));}
 @JavascriptInterface public void toggleFlashlight(boolean o){try{CameraManager cm=(CameraManager)getSystemService(Context.CAMERA_SERVICE);cm.setTorchMode(cm.getCameraIdList()[0],o);}catch(Exception ignored){}}
