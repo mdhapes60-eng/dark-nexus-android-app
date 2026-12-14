@@ -543,6 +543,7 @@ function startLiveCallSessionUi(){
  const prompt='You are DARK NEXUS AI. Speak naturally in Bengali (Bangladesh). Be concise, warm, and conversational. Listen continuously and allow the user to interrupt your speech.';
  const r=window.AndroidBridge.startLiveCallSession(key,prompt,models[provider],provider,fallbackKey);
  if(r==='starting'){updateLiveCallUi(true,provider);if(window.AndroidBridge.toast)window.AndroidBridge.toast(provider==='groq'?'Groq + Android বাংলা ভয়েস চালু হচ্ছে…':provider==='gemini'?'Gemini Live সংযোগ হচ্ছে…':'OpenAI Realtime সংযোগ হচ্ছে…');if(provider==='groq')startVoiceChat();}
+ else if(r==='permission_requested'){updateLiveCallUi(false,provider);const s=document.getElementById('liveCallStatus');if(s)s.textContent='🟡 Android মাইক্রোফোন অনুমতির অপেক্ষায়… অনুমতি দিলে কল নিজে থেকেই শুরু হবে।';}
  else{updateLiveCallUi(false,provider);alert('ভয়েস সেশন শুরু করা যায়নি: '+r);}
 }
 function stopLiveCallSessionUi(){groqVoiceActive=false;document.getElementById('handsFreeChk').checked=false;stopSpeaking();if(window.AndroidBridge?.stopVoiceInput)window.AndroidBridge.stopVoiceInput();if(window.AndroidBridge?.stopLiveCallSession)window.AndroidBridge.stopLiveCallSession();document.getElementById('micBtn').classList.remove('mic-active');updateLiveCallUi(false,liveCallProvider);}
