@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>DARK NEXUS AI v30.0 Ultimate Studio</title>
+<title>DARK NEXUS AI v33.2 Chat Experience</title>
 <style>
 :root{--bg:#0d0d0f;--card:#17171c;--border:#2b2b34;--primary:#e11d48;--violet:#7c3aed;--accent:#10b981;--text:#f4f4f5;--muted:#a1a1aa;--font:system-ui,-apple-system,sans-serif;}
 body[data-theme="green"]{--bg:#050a07;--card:#0c1711;--border:#193626;--primary:#10b981;--violet:#059669;}
@@ -629,7 +629,7 @@ async function sendChat(){
   const mp=[],imgThumbs=[];let lp='';attachments.forEach(a=>{if(a.type==='file')text+=`\n\n[ফাইল: ${a.name}]\n${a.text}`;else{mp.push({mime:a.mime,b64:a.b64});if(a.dataUrl)imgThumbs.push(a.dataUrl);lp+=`[${a.name}] `;}});
   addMsgBubble(lp+text,'user',false,imgThumbs);attachments=[];renderAttachBar();bumpUsageCount();
   const pv=document.getElementById('personaSelect').value,hc=pv==='gamedev'||pv==='appdev'||pv==='romance'||isBuildIntent(text),ws=document.getElementById('webSearchChk').checked;
-  const msgs=getCurrentMessages();let rm=[...msgs,{role:'user',content:text}];
+  const msgs=getCurrentMessages();msgs.push({role:'user',content:text});saveCurrentMessages(msgs,text);let rm=[...msgs];
   const ld=addMsgBubble('⚡ ...','ai',true);ld.classList.remove('rendered');const box=document.getElementById('chatBox');currentAbortCtrl=new AbortController();sb.textContent='⏹️';let pt='';
   try{
     if(document.getElementById('chatBlueprintChk').checked&&isBuildIntent(text)&&!mp.length){ld.textContent='🧠 প্রো-ব্লুপ্রিন্ট তৈরি হচ্ছে...';const bp=await callAIOnce([{role:'user',content:`Create a concise game/app blueprint (visuals, mechanics, NexusEngine controls, sound, HUD) in bullet points for: ${text}`}],'Concise blueprint only.',{heavyCode:hc});rm[rm.length-1]={role:'user',content:`${text}\n\n[FOLLOW THIS BLUEPRINT AND OUTPUT 100% COMPLETE SINGLE-FILE HTML5 AT ONCE]:\n${bp}`};}
@@ -637,7 +637,7 @@ async function sendChat(){
     if(isHtmlCutOff(fr))fr=await autoCompleteChatHtml(fr,text,ld,currentAbortCtrl.signal);
     fr=executeAiActions(fr);if(!fr.trim())fr='⚠️ AI থেকে কোনো উত্তর আসেনি।';
     ld.classList.add('rendered');ld.innerHTML=renderMarkdownSafe(fr);attachAiFooter(ld.parentElement,fr,ld);
-    msgs.push({role:'user',content:text},{role:'assistant',content:fr});saveCurrentMessages(msgs,text);speakOut(fr);
+    msgs.push({role:'assistant',content:fr});saveCurrentMessages(msgs,text);speakOut(fr);
   }catch(e){if(e.name==='AbortError'){ld.classList.add('rendered');ld.innerHTML=renderMarkdownSafe(pt+'\n\n⏹️ *(থামানো হয়েছে)*');}else ld.textContent='❌ '+e.message;}finally{currentAbortCtrl=null;sb.textContent='➤';}
 }
 
