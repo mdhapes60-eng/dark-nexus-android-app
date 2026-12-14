@@ -1,4 +1,4 @@
-/* DARK NEXUS AI v34.0 — Reference Design
+/* DARK NEXUS AI v34.1 — Chat Visibility Recovery
  * Visual layer only: preserves the existing chat engine, message IDs, composer and thread storage.
  */
 (function(){
@@ -87,6 +87,13 @@ function init(){
  var search=make('div','nx31-search');search.id='nx31SearchBox';var inp=document.createElement('input');inp.type='search';inp.placeholder='এই কথোপকথনে খুঁজুন…';inp.setAttribute('aria-label','কথোপকথনে খুঁজুন');var count=make('small','nx32-search-count','');count.style.cssText='display:block;color:#bbaed0;font-size:.68rem;margin-top:5px';search.append(inp,count);
  var tools=make('div','nx31-chat-tools');tools.id='nx31ChatTools';var body=make('div','nx31-chat-body');body.id='nx31ChatBody';
  old.forEach(function(n){body.appendChild(n);});root.style.position='relative';root.append(head,search,tools,body);
+ // v34.1 recovery: explicitly restore the original chat engine controls after the visual shell wraps them.
+ var chatBox=root.querySelector('#chatBox'),composerRow=root.querySelector('.input-row'),attachBar=root.querySelector('#attachBar'),limit=root.querySelector('#limitBanner');
+ body.style.cssText='position:relative;z-index:1;display:flex;flex:1 1 0;min-height:0;height:0;flex-direction:column;gap:8px;overflow:hidden;padding-top:5px;width:100%;';
+ if(chatBox){chatBox.style.display='flex';chatBox.style.flex='1 1 0';chatBox.style.minHeight='0';chatBox.style.height='0';chatBox.style.width='100%';chatBox.style.overflowY='auto';}
+ if(limit){limit.style.flex='0 0 auto';}
+ if(attachBar){attachBar.style.flex='0 0 auto';}
+ if(composerRow){composerRow.style.display='flex';composerRow.style.flex='0 0 auto';composerRow.style.width='100%';composerRow.style.minHeight='54px';composerRow.style.visibility='visible';composerRow.style.opacity='1';}
  function item(label,fn){var b=make('button','nx31-tool-item',label);b.type='button';b.onclick=function(){tools.classList.remove('open');fn();};tools.appendChild(b);}
  item('＋ নতুন কথোপকথন',function(){if(window.createNewThread)window.createNewThread();});
  item('🗂️ সব কথোপকথন / History',function(){if(window.nxUltimateNavigate)window.nxUltimateNavigate('history');else if(window.toggleDrawer)window.toggleDrawer();});
@@ -100,6 +107,9 @@ function init(){
  function runSearch(){var q=inp.value.trim().toLowerCase(),msgs=root.querySelectorAll('.msg-wrap'),shown=0;msgs.forEach(function(m){var hit=!q||m.textContent.toLowerCase().includes(q);m.classList.toggle('nx31-hidden',!hit);if(hit)shown++;});count.textContent=q?'মিলেছে: '+shown+'টি মেসেজ':'';}
  inp.oninput=runSearch;
  document.addEventListener('click',function(e){if(!tools.contains(e.target)&&!menuBtn.contains(e.target))tools.classList.remove('open');});
+ // Guard against later CSS/layout mutations hiding the composer or message list.
+ function ensureChatControls(){var cb=$('chatBox'),ir=root.querySelector('.input-row'),bb=root.querySelector('.chat-box');if(bb){bb.style.display='flex';bb.style.flex='1 1 0';bb.style.minHeight='0';}if(ir){ir.style.display='flex';ir.style.flex='0 0 auto';ir.style.visibility='visible';}if(cb&&cb.children.length===0&&window.renderChatHistory)window.renderChatHistory();}
+ ensureChatControls();setTimeout(ensureChatControls,250);setTimeout(ensureChatControls,900);
  var composer=root.querySelector('.input-row textarea');
  if(composer){composer.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,124)+'px';});composer.addEventListener('focus',function(){var cb=root.querySelector('.chat-box');if(cb&&cb.scrollHeight-cb.scrollTop-cb.clientHeight<120)cb.scrollTop=cb.scrollHeight;});}
  var quick=make('div','nx34-quick-actions');quick.innerHTML='<button type="button" data-q="image">📷 Image</button><button type="button" data-q="video">🎧 Video</button><button type="button" data-q="file">📄 File</button><button type="button" data-q="search">⌕ Search</button>';quick.querySelector('[data-q="image"]').onclick=function(){var x=$('chatImgInput');if(x)x.click();};quick.querySelector('[data-q="video"]').onclick=function(){var x=$('chatVidInput');if(x)x.click();};quick.querySelector('[data-q="file"]').onclick=function(){var x=$('chatFileInput');if(x)x.click();};quick.querySelector('[data-q="search"]').onclick=function(){var b=$('nx31SearchBox');if(b){b.classList.add('open');var i=b.querySelector('input');if(i)i.focus();}};var inputRow=root.querySelector('.input-row');if(inputRow&&inputRow.parentNode)inputRow.parentNode.insertBefore(quick,inputRow.nextSibling);
