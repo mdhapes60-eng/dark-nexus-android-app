@@ -1,4 +1,4 @@
-/* DARK NEXUS AI v32 — Premium 3D Chat Experience
+/* DARK NEXUS AI v33.2 — Complete Chat Experience
  * Visual layer only: preserves the existing chat engine, message IDs, composer and thread storage.
  */
 (function(){
@@ -43,7 +43,8 @@ function style(){
  '@media(prefers-reduced-motion:reduce){#tab-chat:before,#tab-chat .nx32-orb,#tab-chat .nx32-orb:after,#tab-chat .msg-wrap{animation:none!important;scroll-behavior:auto!important}}';
 
  s.textContent +=
- '#tab-chat.nx32-fullscreen{position:fixed!important;inset:0!important;z-index:120!important;width:100vw!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;margin:0!important;padding:calc(9px + env(safe-area-inset-top)) 12px calc(9px + env(safe-area-inset-bottom))!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% -12%,rgba(123,67,221,.30),transparent 48%),linear-gradient(160deg,#090711,#0b0b16 58%,#080a12)!important}'+
+ 'main{min-height:0!important;overflow:hidden!important}'+
+ '#tab-chat.nx32-fullscreen{position:relative!important;inset:auto!important;z-index:1!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;flex:1 1 0!important;align-self:stretch!important;margin:0!important;padding:7px 8px 8px!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% -12%,rgba(123,67,221,.30),transparent 48%),linear-gradient(160deg,#090711,#0b0b16 58%,#080a12)!important}'+
  '#tab-chat.nx32-fullscreen .nx31-chat-head{flex:0 0 auto;margin-bottom:7px}'+
  '#tab-chat.nx32-fullscreen .nx31-chat-body{width:100%;max-width:1000px;margin:0 auto;flex:1 1 auto;min-height:0;overflow:hidden}'+
  '#tab-chat.nx32-fullscreen .nx31-chat-body>.chat-bar-mini{flex:0 0 auto;max-height:104px;overflow:auto;padding:5px 7px;align-items:center;gap:6px;overscroll-behavior:contain}'+
@@ -58,6 +59,7 @@ function style(){
  '@media(max-height:560px){#tab-chat.nx32-fullscreen .nx31-chat-body>.chat-bar-mini{max-height:66px}#tab-chat.nx32-fullscreen .nx31-chat-head{padding:6px 9px}#tab-chat.nx32-fullscreen .nx32-orb{width:34px;height:34px;flex-basis:34px}}';
  document.head.appendChild(s);
 }
+function relocateLiveCall(){var card=$('liveCallCard'),target=$('tab-livecenter');if(!card||!target)return false;if(card.parentNode!==target){card.style.margin='0';card.style.width='100%';card.style.maxWidth='none';target.insertBefore(card,target.firstChild);}return true;}
 function init(){
  var root=$('tab-chat');if(!root||$('nx31ChatHead'))return;style();root.classList.add('nx32-fullscreen');
  var old=Array.from(root.children),head=make('div','nx31-chat-head');head.id='nx31ChatHead';
@@ -89,6 +91,9 @@ function init(){
  var thread=window.getCurrentThread?window.getCurrentThread():null;if(thread&&thread.title)$('nx31ThreadLabel').textContent=thread.title;
  var observer=new MutationObserver(function(){var t=window.getCurrentThread?window.getCurrentThread():null;if(t&&$('nx31ThreadLabel'))$('nx31ThreadLabel').textContent=t.title||'আপনার AI কথোপকথন';if(inp.value)runSearch();});
  observer.observe(body,{childList:true,subtree:true});
+ relocateLiveCall();
+ var liveMoveObserver=new MutationObserver(function(){if(relocateLiveCall())liveMoveObserver.disconnect();});
+ liveMoveObserver.observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
