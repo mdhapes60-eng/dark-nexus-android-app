@@ -75,9 +75,11 @@ var vr=$('voiceGenderSelect');if(vr&&vr.parentNode)dock(vr.parentNode,box);
 var test=Array.from((legacy()||document).querySelectorAll('button')).find(function(b){return (b.textContent||'').indexOf('কণ্ঠ টেস্ট করুন')>=0;});if(test)dock(test,box);
 box.append(note('উপরের বিদ্যমান Voice Engine ও Voice Gender নিয়ন্ত্রণগুলো সরাসরি ব্যবহার করুন; পরিবর্তন হলে অ্যাপের বর্তমান সেটিংস সেভ ফাংশন চলবে।'));
 }else if(id==='call'){
-box.append(note('বর্তমান Live Call engine Provider অনুযায়ী আলাদা হতে পারে। Groq Speech Recognition + TTS ভিত্তিক; Gemini/OpenAI Live WebSocket সমর্থিত হলে ব্যবহার হবে।'));
+box.append(note('Live Call Provider নির্বাচন, চালু ও বন্ধ—সব নিয়ন্ত্রণ এই অংশে। Gemini/OpenAI Native Live-এ API Key ও সমর্থিত মডেল প্রয়োজন; Groq মোড Android Speech Recognition/TTS ব্যবহার করে।'));
+var liveRow=row();liveRow.append(select('Live Call Provider','nx33SettingsLiveProvider',[['groq','Groq + Android Voice'],['gemini','Gemini 3.8 Live'],['openai','OpenAI Realtime 2.1']],read('nx33_live_provider','groq')));box.append(liveRow);
+$('nx33SettingsLiveProvider').onchange=function(){localStorage.setItem('nx33_live_provider',this.value);if($('liveCallProviderSelect'))$('liveCallProviderSelect').value=this.value;};
 var callStatus=note($('liveCallStatus')?$('liveCallStatus').textContent:'সেশন বন্ধ');callStatus.id='nx31SettingsCallStatus';box.append(callStatus);
-box.append(btn('▶ লাইভ কল চালু',function(){if(window.startLiveCallSessionUi){window.startLiveCallSessionUi();callStatus.textContent='সংযোগের চেষ্টা চলছে…';setTimeout(function(){if($('liveCallStatus'))callStatus.textContent=$('liveCallStatus').textContent;},700);}else callStatus.textContent='Live Call module পাওয়া যায়নি।';},'green'));
+box.append(btn('▶ লাইভ কল চালু',function(){var p=$('nx33SettingsLiveProvider').value;localStorage.setItem('nx33_live_provider',p);if($('liveCallProviderSelect'))$('liveCallProviderSelect').value=p;if(window.startLiveCallSessionUi){window.startLiveCallSessionUi();callStatus.textContent='সংযোগের চেষ্টা চলছে…';setTimeout(function(){if($('liveCallStatus'))callStatus.textContent=$('liveCallStatus').textContent;},700);}else callStatus.textContent='Live Call module পাওয়া যায়নি।';},'green'));
 box.append(btn('■ লাইভ কল বন্ধ',function(){if(window.stopLiveCallSessionUi)window.stopLiveCallSessionUi();callStatus.textContent=$('liveCallStatus')?$('liveCallStatus').textContent:'কল বন্ধ';}));
 }else if(id==='mood'){
 var r=row();r.append(select('পছন্দের ব্যক্তিত্ব','nx31Mood',[['friendly','বন্ধুত্বপূর্ণ'],['sweet','মিষ্টি'],['emotional','আবেগময়'],['playful','মজার'],['calm','শান্ত'],['formal','পেশাদার']],read('nx31_mood','friendly')));box.append(r);
