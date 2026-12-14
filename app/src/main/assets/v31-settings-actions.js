@@ -18,7 +18,7 @@ async function testProvider(provider,button,result){
  if(!key){result.textContent='এই Provider-এর API Key সংরক্ষিত নেই।';result.style.color='#fbbf24';return;}
  if(typeof streamSingleProvider!=='function'){result.textContent='AI streaming engine পাওয়া যায়নি।';result.style.color='#fb7185';return;}
  var defaults={gemini:'gemini-3.5-flash-lite',groq:'qwen/qwen3.8-27b',openrouter:'openrouter/free'};
- var model=(cfg.models&&cfg.models[provider])||defaults[provider],started=Date.now();
+ var model=(cfg.models&&cfg.models[provider])||((typeof DEFAULTS!=='undefined'&&DEFAULTS[provider])?DEFAULTS[provider].model:defaults[provider]),started=Date.now();
  button.disabled=true;button.textContent='পরীক্ষা চলছে…';result.textContent=provider+' সংযোগ পরীক্ষা হচ্ছে…';result.style.color='var(--muted)';
  try{
   var answer=await streamSingleProvider(provider,key,model,[{role:'user',content:'Reply with exactly: OK'}],'',[],null,function(){},false);
